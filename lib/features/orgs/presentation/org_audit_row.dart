@@ -24,7 +24,12 @@ class _AuditRow extends StatelessWidget {
       children: <Widget>[
         Icon(Icons.receipt_long_outlined, size: 18, color: scheme.primary),
         const SizedBox(width: LegalHubTheme.spaceSm),
-        Expanded(child: Text(entry.action, style: text.titleSmall)),
+        Expanded(
+          child: Text(
+            auditEventLabel(l10n, entry.action),
+            style: text.titleSmall,
+          ),
+        ),
         if (!stackOutcome) ...<Widget>[
           // Server vocabulary rendered verbatim; color is never the sole
           // carrier (the chip also names the outcome).
