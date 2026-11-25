@@ -6,35 +6,24 @@ import 'package:legalhub/features/matters/presentation/matter_create_screen.dart
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/pump_app.dart';
+
 void main() {
   tearDown(resetServiceLocator);
 
-  Future<void> pumpCreate(WidgetTester tester) async {
-    // The screen resolves MatterWriteGateway / ActiveOrgStore /
-    // OrganizationGateway from the locator (the dev fakes in env-less runs)
-    // and provides its OWN MatterCreateCubit (the MatterListScreen pattern)
-    // — pumping it bare pins that self-providing behavior (review R-1: the
-    // route must not need an external provider).
-    configureDependencies();
-    // The create intent targets the ACTIVE org (D-08 routing hint). The
-    // screen seeds the store from the session, so selecting the demo org
-    // here mirrors a hub visit.
-    serviceLocator<ActiveOrgStore>().select(
-      FakeMatterWriteGateway.demoOrganizationId,
-    );
-    tester.view.physicalSize = const Size(800, 1400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const MatterCreateScreen(),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  Future<void> pumpCreate(WidgetTester tester) => pumpApp(
+    tester,
+    size: const Size(800, 1400),
+    home: const MatterCreateScreen(),
+    // The create intent targets the ACTIVE org (D-08 routing hint); the
+    // screen seeds the store from the session, so selecting the demo org here
+    // mirrors a hub visit.
+    afterConfigure: () async {
+      serviceLocator<ActiveOrgStore>().select(
+        FakeMatterWriteGateway.demoOrganizationId,
+      );
+    },
+  );
 
   group('matter create surface (F-01 step 2 client swap, C-D6)', () {
     testWidgets('creates a matter through the fake gateway and shows the '

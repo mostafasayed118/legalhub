@@ -10,8 +10,9 @@ import 'package:legalhub/features/billing/domain/invoice.dart';
 import 'package:legalhub/features/billing/domain/payment_gateway.dart';
 import 'package:legalhub/features/billing/domain/payment_mode.dart';
 import 'package:legalhub/features/billing/presentation/billing_invoices_screen.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../support/pump_app.dart';
 
 void main() {
   tearDown(resetServiceLocator);
@@ -22,36 +23,27 @@ void main() {
     BillingGateway? billingGateway,
     PaymentGateway? paymentGateway,
     CheckoutLauncher? checkoutLauncher,
-  }) async {
-    final BillingGateway? billing = billingGateway;
-    if (billing != null) {
-      serviceLocator.registerLazySingleton<BillingGateway>(() => billing);
-    }
-    final PaymentGateway? payments = paymentGateway;
-    if (payments != null) {
-      serviceLocator.registerLazySingleton<PaymentGateway>(() => payments);
-    }
-    final CheckoutLauncher? launcher = checkoutLauncher;
-    if (launcher != null) {
-      serviceLocator.registerLazySingleton<CheckoutLauncher>(() => launcher);
-    }
-    if (!serviceLocator.isRegistered<PaymentMode>()) {
-      serviceLocator.registerSingleton<PaymentMode>(mode);
-    }
-    configureDependencies();
-    tester.view.physicalSize = const Size(800, 1600);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const BillingInvoicesScreen(),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  }) => pumpApp(
+    tester,
+    home: const BillingInvoicesScreen(),
+    setUp: () async {
+      final BillingGateway? billing = billingGateway;
+      if (billing != null) {
+        serviceLocator.registerLazySingleton<BillingGateway>(() => billing);
+      }
+      final PaymentGateway? payments = paymentGateway;
+      if (payments != null) {
+        serviceLocator.registerLazySingleton<PaymentGateway>(() => payments);
+      }
+      final CheckoutLauncher? launcher = checkoutLauncher;
+      if (launcher != null) {
+        serviceLocator.registerLazySingleton<CheckoutLauncher>(() => launcher);
+      }
+      if (!serviceLocator.isRegistered<PaymentMode>()) {
+        serviceLocator.registerSingleton<PaymentMode>(mode);
+      }
+    },
+  );
 
   String dateLabel(DateTime date) => DateFormat.yMMMd('en').format(date);
 

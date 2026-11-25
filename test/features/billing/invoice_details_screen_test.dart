@@ -2,8 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/features/billing/domain/payment_mode.dart';
 import 'package:legalhub/features/billing/presentation/invoice_details_screen.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../support/pump_app.dart';
 
 void main() {
   tearDown(resetServiceLocator);
@@ -12,29 +13,19 @@ void main() {
     WidgetTester tester, {
     String invoiceId = 'invoice-1',
     PaymentMode mode = PaymentMode.disabled,
-  }) async {
-    configureDependencies();
+  }) => pumpApp(
+    tester,
+    home: InvoiceDetailsScreen(invoiceId: invoiceId),
     // configureDependencies registers the configured mode; override it with
-    // the test's explicit mode.
-    await resetServiceLocator();
-    configureDependencies();
-    if (serviceLocator.isRegistered<PaymentMode>()) {
-      await serviceLocator.unregister<PaymentMode>();
-    }
-    serviceLocator.registerSingleton<PaymentMode>(mode);
-    tester.view.physicalSize = const Size(800, 1600);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: InvoiceDetailsScreen(invoiceId: invoiceId),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+    // the test's explicit mode after the locator is configured.
+    setUp: resetServiceLocator,
+    afterConfigure: () async {
+      if (serviceLocator.isRegistered<PaymentMode>()) {
+        await serviceLocator.unregister<PaymentMode>();
+      }
+      serviceLocator.registerSingleton<PaymentMode>(mode);
+    },
+  );
 
   testWidgets('renders the invoice metadata without card or payer data', (
     tester,
