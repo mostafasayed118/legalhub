@@ -46,11 +46,8 @@ class _TestCubit extends Cubit<_TestState>
   Future<void> loadWithSettled() =>
       loadList(fetch: _fetch!, onSettled: _onSettled);
 
-  Future<void> loadDeduped() => loadList(
-    fetch: _fetch!,
-    dedupeInFlight: true,
-    onSettled: _onSettled,
-  );
+  Future<void> loadDeduped() =>
+      loadList(fetch: _fetch!, dedupeInFlight: true, onSettled: _onSettled);
 }
 
 void main() {

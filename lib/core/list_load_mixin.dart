@@ -17,29 +17,49 @@ mixin ListLoadMixin<T, S> on Cubit<S> {
   S withView(S state, ViewState<List<T>> view);
 
   int _request = 0;
+  bool _inFlight = false;
 
+  /// [dedupeInFlight] preserves the older `_loading`-guard cubits' contract:
+  /// a second load while one is running is ignored instead of racing it.
+  /// [onSettled] runs once for a fresh response (before its state is emitted)
+  /// so hosts can keep load-scoped bookkeeping such as the active filter.
   Future<void> loadList({
     required Future<Result<List<T>>> Function() fetch,
     List<T> Function(List<T> items)? refine,
+    bool dedupeInFlight = false,
+    void Function()? onSettled,
   }) async {
-    final int request = ++_request;
-    if (viewOf(state) is! ViewLoading<List<T>>) {
-      emit(withView(state, ViewLoading<List<T>>()));
-    }
-    final Result<List<T>> result = await fetch();
-    if (isClosed || request != _request) {
+    if (dedupeInFlight && (isClosed || _inFlight)) {
       return;
     }
-    emit(
-      withView(state, switch (result) {
-        Success<List<T>>(value: final List<T> items) =>
-          items.isEmpty
-              ? ViewEmpty<List<T>>()
-              : ViewSuccess<List<T>>(refine == null ? items : refine(items)),
-        Failure<List<T>>(error: final error) => viewStateForFailure<List<T>>(
-          error,
-        ),
-      }),
-    );
+    if (dedupeInFlight) {
+      _inFlight = true;
+    }
+    final int request = ++_request;
+    try {
+      if (viewOf(state) is! ViewLoading<List<T>>) {
+        emit(withView(state, ViewLoading<List<T>>()));
+      }
+      final Result<List<T>> result = await fetch();
+      if (isClosed || request != _request) {
+        return;
+      }
+      onSettled?.call();
+      emit(
+        withView(state, switch (result) {
+          Success<List<T>>(value: final List<T> items) =>
+            items.isEmpty
+                ? ViewEmpty<List<T>>()
+                : ViewSuccess<List<T>>(refine == null ? items : refine(items)),
+          Failure<List<T>>(error: final error) => viewStateForFailure<List<T>>(
+            error,
+          ),
+        }),
+      );
+    } finally {
+      if (dedupeInFlight) {
+        _inFlight = false;
+      }
+    }
   }
 }
