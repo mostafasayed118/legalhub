@@ -16,7 +16,7 @@ import 'matter_state.dart';
 /// call the gateway directly.
 class MatterCubit extends Cubit<MatterState>
     with ListLoadMixin<Matter, MatterState> {
-  MatterCubit(this._gateway) : super(const MatterState());
+  MatterCubit(this._gateway) : super(MatterState());
 
   final MatterGateway _gateway;
 

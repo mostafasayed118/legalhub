@@ -12,15 +12,15 @@ import 'package:legalhub/features/matters/domain/matter.dart';
 ///   renders: the loaded list narrowed by [status] (D-M5 — status filter
 ///   only; no free-text search in this slice). Empty until the list loads.
 class MatterState extends Equatable {
-  const MatterState({
-    this.matters = const ViewLoading<List<Matter>>(),
-    this.status,
-  });
+  MatterState({this.matters = const ViewLoading<List<Matter>>(), this.status});
 
   final ViewState<List<Matter>> matters;
   final MatterStatus? status;
 
-  List<Matter> get visibleMatters => switch (matters) {
+  /// Computed once per state instance; a rebuild that reads the projection
+  /// twice no longer allocates twice (audit 7f). [copyWith] creates a fresh
+  /// state, so the projection invalidates with the data/filter change.
+  late final List<Matter> visibleMatters = switch (matters) {
     ViewSuccess<List<Matter>>(data: final List<Matter> list) =>
       status == null
           ? list
