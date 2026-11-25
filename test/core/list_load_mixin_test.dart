@@ -38,6 +38,19 @@ class _TestCubit extends Cubit<_TestState>
       state.copyWith(view);
 
   Future<void> load() => loadList(fetch: _fetch!);
+
+  void Function()? _onSettled;
+
+  void useOnSettled(void Function() callback) => _onSettled = callback;
+
+  Future<void> loadWithSettled() =>
+      loadList(fetch: _fetch!, onSettled: _onSettled);
+
+  Future<void> loadDeduped() => loadList(
+    fetch: _fetch!,
+    dedupeInFlight: true,
+    onSettled: _onSettled,
+  );
 }
 
 void main() {
@@ -115,6 +128,49 @@ void main() {
       expect((cubit.state.items as ViewSuccess<List<String>>).data, <String>[
         'a',
       ]);
+    });
+
+    test('dedupeInFlight ignores a second load while one is running', () async {
+      final Completer<Result<List<String>>> gate =
+          Completer<Result<List<String>>>();
+      final _TestCubit cubit = _TestCubit();
+      int calls = 0;
+      cubit.useFetch(() {
+        calls++;
+        return gate.future;
+      });
+      addTearDown(cubit.close);
+
+      final Future<void> first = cubit.loadDeduped();
+      await cubit.loadDeduped();
+      expect(calls, 1);
+      gate.complete(const Success<List<String>>(<String>['a']));
+      await first;
+
+      await cubit.loadDeduped();
+      expect(calls, 2);
+    });
+
+    test('onSettled runs once for a fresh response, not a stale one', () async {
+      final Completer<Result<List<String>>> oldRequest =
+          Completer<Result<List<String>>>();
+      final Completer<Result<List<String>>> newRequest =
+          Completer<Result<List<String>>>();
+      final _TestCubit cubit = _TestCubit();
+      int call = 0;
+      cubit.useFetch(() => call++ == 0 ? oldRequest.future : newRequest.future);
+      int settled = 0;
+      cubit.useOnSettled(() => settled++);
+      addTearDown(cubit.close);
+
+      final Future<void> first = cubit.loadWithSettled();
+      final Future<void> second = cubit.loadWithSettled();
+      oldRequest.complete(const Success<List<String>>(<String>['stale']));
+      await first;
+      newRequest.complete(const Success<List<String>>(<String>['fresh']));
+      await second;
+
+      expect(settled, 1);
     });
 
     test('a denial emits the typed ViewUnauthorized arm', () async {
