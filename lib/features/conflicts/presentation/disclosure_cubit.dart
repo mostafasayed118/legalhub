@@ -182,10 +182,18 @@ class DisclosureCubit extends Cubit<DisclosureState> {
       return;
     }
     emit(state.copyWith(step: DisclosureStep.analysis));
-    final int available = await _search.availableMatterCount();
+    // One gateway read, then in-memory refinement per party (audit Fix 2):
+    // the previous 1+N shape fetched the full list for a count and discarded
+    // it, then issued one search per party.
+    final Result<List<Matter>> result = await _matters.fetchMatters();
+    final List<Matter> matters = switch (result) {
+      Success<List<Matter>>(value: final List<Matter> value) => value,
+      Failure<List<Matter>>() => const <Matter>[],
+    };
+    final int available = matters.length;
     final List<ConflictFinding> findings = <ConflictFinding>[];
     for (final ConflictParty party in state.draft.parties) {
-      final List<Matter> matches = await _search.matchesForParty(party.name);
+      final List<Matter> matches = _search.matchesIn(matters, party.name);
       for (final Matter matter in matches) {
         findings.add(
           ConflictFinding(

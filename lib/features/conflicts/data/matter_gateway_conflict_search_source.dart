@@ -20,15 +20,24 @@ class MatterGatewayConflictSearchSource implements ConflictSearchSource {
     }
     final Result<List<Matter>> result = await _gateway.searchMatters(needle);
     if (result case Success<List<Matter>>(value: final List<Matter> matters)) {
-      return matters
-          .where(
-            (Matter matter) =>
-                matter.assignedAttorneyName.toLowerCase().contains(needle) ||
-                matter.title.toLowerCase().contains(needle),
-          )
-          .toList(growable: false);
+      return matchesIn(matters, partyName);
     }
     return const <Matter>[];
+  }
+
+  @override
+  List<Matter> matchesIn(List<Matter> matters, String partyName) {
+    final String needle = partyName.trim().toLowerCase();
+    if (needle.isEmpty) {
+      return const <Matter>[];
+    }
+    return matters
+        .where(
+          (Matter matter) =>
+              matter.assignedAttorneyName.toLowerCase().contains(needle) ||
+              matter.title.toLowerCase().contains(needle),
+        )
+        .toList(growable: false);
   }
 
   @override
