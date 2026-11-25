@@ -1,10 +1,11 @@
 # Verified links — current state
 
 Android App Links and iOS Universal Links only work after these files are
-served over HTTPS from `https://legalhub.app/.well-known/`. **That domain does
-not serve them today**, so the `com.legalhub.app://` custom scheme remains the
-only working entry point. This directory is the source of truth that gets
-deployed once hosting exists; it is not a live deployment.
+served over HTTPS from `https://legalhub-website.vercel.app/.well-known/`.
+`assetlinks.json` is now served there (HTTP 200, `application/json`) by Vercel;
+the `apple-app-site-association` stays intentionally empty until an Apple Team
+ID exists. The `com.legalhub.app://` custom scheme remains as a fallback. This
+directory is the source of truth deployed to that host.
 
 | File | State |
 |---|---|
@@ -13,7 +14,7 @@ deployed once hosting exists; it is not a live deployment.
 
 ## What is still required
 
-1. **Host this directory** at `https://legalhub.app/.well-known/`, served as
+1. **Host this directory** at `https://legalhub-website.vercel.app/.well-known/`, served as
    `application/json`. `apple-app-site-association` must be served **without a
    file extension**.
 2. **Fill `apple-app-site-association`** with `appID: <TEAM_ID>.com.legalhub.app`

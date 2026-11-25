@@ -9,7 +9,8 @@ change only the owner can provide.
 | Item | State |
 |---|---|
 | Session from URI | `initializeSupabase` sets `detectSessionInUri: false`. The provider observer no longer decides which URI may mint a session. |
-| Accepted auth callback | `lib/data/auth/auth_callback.dart` accepts **only** `com.legalhub.app://auth/v1/callback` or `https://legalhub.app/auth/v1/callback`, with a non-empty query `code`, no fragment, and no `access_token` / `refresh_token` / `provider_token` / `provider_refresh_token`. |
+| Accepted auth callback | `lib/data/auth/auth_callback.dart` accepts **only** `com.legalhub.app://auth/v1/callback` or `https://legalhub-website.vercel.app/auth/v1/callback`, with a non-empty
+  query `code`, no fragment, and no `access_token` / `refresh_token` / `provider_token` / `provider_refresh_token`. |
 | Exchange | `lib/data/auth/auth_callback_observer.dart` calls `exchangeCodeForSession` (PKCE-only, verifier-bound) and ignores everything else without logging the URI/code. Started once from `SupabaseAuthApiImpl.bind`. |
 | Tests | `test/data/auth/auth_callback_test.dart` pins accept + reject cases (not run in this change; see §7). |
 | Android custom scheme | Retained (shipped producers still emit it) but host-scoped to `accept-invite` and `auth`/`/v1/callback`. It remains hijackable by design; see §5 for the removal gate. |
@@ -48,17 +49,18 @@ signing key certificate* and add it to the `sha256_cert_fingerprints` array
 (both fingerprints may coexist). Without it, Play-installed builds fail
 `assetlinks` verification.
 
-Deploy `assetlinks.json` to `https://legalhub.app/.well-known/assetlinks.json`
+Deploy `assetlinks.json` to
+`https://legalhub-website.vercel.app/.well-known/assetlinks.json`
 (HTTP 200, `Content-Type: application/json`, no redirects), then verify on a
 device:
 
 ```bash
-curl -sS https://legalhub.app/.well-known/assetlinks.json
+curl -sS https://legalhub-website.vercel.app/.well-known/assetlinks.json
 adb shell pm get-app-links com.legalhub.app
 adb shell pm verify-app-links --re-verify com.legalhub.app
 ```
 
-Expect `legalhub.app` to report `verified` (Google may re-check
+Expect `legalhub-website.vercel.app` to report `verified` (Google may re-check
 asynchronously).
 
 ## 3. iOS Universal Links — Apple Team ID
@@ -98,7 +100,8 @@ Authentication → URL Configuration → Redirect URLs must include:
 
 - `com.legalhub.app://auth/v1/callback` — current recovery target; keep it
   while the custom-scheme filters exist.
-- `https://legalhub.app/auth/v1/callback` — required **before** switching the
+- `https://legalhub-website.vercel.app/auth/v1/callback` — required **before**
+  switching the
   recovery target to https (see §5).
 
 The Site URL is not a redirect target. A missing allowlist entry makes the
@@ -112,7 +115,8 @@ target it. Removing the filters now would break both. Sequence:
 
 1. Deploy `assetlinks.json` with every signing certificate (upload + Play app
    signing) and confirm `verified`.
-2. Add `https://legalhub.app/auth/v1/callback` to the Supabase allowlist.
+2. Add `https://legalhub-website.vercel.app/auth/v1/callback` to the Supabase
+   allowlist.
 3. Switch producers to https: use `AppLinkParser.acceptInviteHttpsUri` for the
    share link and change `_recoveryDeepLinkUri` to the https callback. Ship
    and smoke-test both links on a device.
