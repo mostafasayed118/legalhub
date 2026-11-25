@@ -10,9 +10,10 @@ import 'package:legalhub/features/messaging/domain/message_gateway.dart';
 import 'package:legalhub/features/messaging/domain/message_realtime_event.dart';
 import 'package:legalhub/features/messaging/domain/message_thread.dart';
 import 'package:legalhub/features/messaging/presentation/message_list_screen.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:legalhub/shared/widgets/matter_link_chip.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../support/pump_app.dart';
 
 void main() {
   tearDown(resetServiceLocator);
@@ -20,27 +21,15 @@ void main() {
   Future<void> pumpMessages(
     WidgetTester tester, {
     RoleCapability? capabilities,
-  }) async {
+  }) {
     // Default to the client's real capability map (the D-C4 posture: the
     // chip renders under canViewMatters, true for every bootstrap role).
     final RoleCapability effectiveCapabilities =
         capabilities ?? roleCapabilities[UserRole.client]!;
-    // MessageListScreen resolves MessageGateway/MatterGateway from the
-    // locator (the dev fakes in env-less runs).
-    configureDependencies();
-    // A tall surface so the full synthetic list builds inside the ListView.
-    tester.view.physicalSize = const Size(800, 1600);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: MessageListScreen(capabilities: effectiveCapabilities),
-      ),
+    return pumpApp(
+      tester,
+      home: MessageListScreen(capabilities: effectiveCapabilities),
     );
-    await tester.pumpAndSettle();
   }
 
   // The tiles render the last-activity date through the same locale-aware

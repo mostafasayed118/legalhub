@@ -14,24 +14,13 @@ import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:legalhub/shared/demo_labels.dart';
 import 'package:material_ui/material_ui.dart' hide Notification;
 
+import '../../support/pump_app.dart';
+
 void main() {
   tearDown(resetServiceLocator);
 
-  Future<void> pumpFeed(WidgetTester tester) async {
-    configureDependencies();
-    tester.view.physicalSize = const Size(800, 1600);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const NotificationFeedScreen(),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  Future<void> pumpFeed(WidgetTester tester) =>
+      pumpApp(tester, home: const NotificationFeedScreen());
 
   String dateLabel(DateTime date) => DateFormat.yMMMd('en').format(date);
 
