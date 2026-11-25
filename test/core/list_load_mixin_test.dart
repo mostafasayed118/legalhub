@@ -11,9 +11,9 @@ import 'package:legalhub/core/state/view_state.dart';
 class _TestState extends Equatable {
   const _TestState(this.items);
 
-  final ViewState<String> items;
+  final ViewState<List<String>> items;
 
-  _TestState copyWith(ViewState<String>? items) =>
+  _TestState copyWith(ViewState<List<String>>? items) =>
       _TestState(items ?? this.items);
 
   @override
@@ -22,18 +22,19 @@ class _TestState extends Equatable {
 
 class _TestCubit extends Cubit<_TestState>
     with ListLoadMixin<String, _TestState> {
-  _TestCubit({ViewState<String>? initial})
-    : super(_TestState(initial ?? const ViewLoading<String>()));
+  _TestCubit({ViewState<List<String>>? initial})
+    : super(_TestState(initial ?? const ViewLoading<List<String>>()));
 
   Future<Result<List<String>>> Function()? _fetch;
 
-  void useFetch(Future<Result<List<String>>> Function() fetch) => _fetch = fetch;
+  void useFetch(Future<Result<List<String>>> Function() fetch) =>
+      _fetch = fetch;
 
   @override
-  ViewState<String> viewOf(_TestState state) => state.items;
+  ViewState<List<String>> viewOf(_TestState state) => state.items;
 
   @override
-  _TestState withView(_TestState state, ViewState<String> view) =>
+  _TestState withView(_TestState state, ViewState<List<String>> view) =>
       state.copyWith(view);
 
   Future<void> load() => loadList(fetch: _fetch!);
@@ -48,13 +49,14 @@ void main() {
       cubit.useFetch(() => gate.future);
       addTearDown(cubit.close);
 
-      final int before = cubit.state.items.hashCode;
+      final ViewState<List<String>> before = cubit.state.items;
       final Future<void> pending = cubit.load();
-      await cubit.load();
-      expect(cubit.state.items.hashCode, before);
+      final Future<void> second = cubit.load();
+      expect(cubit.state.items, same(before));
 
       gate.complete(const Success<List<String>>(<String>[]));
       await pending;
+      await second;
     });
 
     test('a stale response from an older request is ignored', () async {
@@ -75,10 +77,9 @@ void main() {
       await second;
 
       expect(cubit.state.items, isA<ViewSuccess<List<String>>>());
-      expect(
-        (cubit.state.items as ViewSuccess<List<String>>).data,
-        <String>['fresh'],
-      );
+      expect((cubit.state.items as ViewSuccess<List<String>>).data, <String>[
+        'fresh',
+      ]);
     });
 
     test('a response after close is ignored', () async {
@@ -111,10 +112,9 @@ void main() {
 
       await cubit.load();
 
-      expect(
-        (cubit.state.items as ViewSuccess<List<String>>).data,
-        <String>['a'],
-      );
+      expect((cubit.state.items as ViewSuccess<List<String>>).data, <String>[
+        'a',
+      ]);
     });
 
     test('a denial emits the typed ViewUnauthorized arm', () async {

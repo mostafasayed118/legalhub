@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/list_load_mixin.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/matters/domain/matter.dart';
 import 'package:legalhub/features/matters/domain/matter_gateway.dart';
@@ -19,46 +20,24 @@ import 'video_state.dart';
 /// step; [create] / [end] return the typed [AppError] on failure and null on
 /// success so the sheet and the confirm dialog can render localized inline
 /// copy. [loadMatters] feeds the create sheet's optional matter picker.
-class VideoCubit extends Cubit<VideoState> {
+class VideoCubit extends Cubit<VideoState>
+    with ListLoadMixin<VideoSession, VideoState> {
   VideoCubit(this._gateway, this._matterGateway) : super(const VideoState());
 
   final VideoGateway _gateway;
   final MatterGateway _matterGateway;
 
-  /// Monotonic request id (the approvals/SearchCubit pattern): a reload
-  /// triggered by a write must not be overwritten by an older read.
-  int _request = 0;
-
   final WriteGate _writeGate = WriteGate();
 
-  Future<void> load() async {
-    final int request = ++_request;
-    if (state.sessions is! ViewLoading<List<VideoSession>>) {
-      emit(state.copyWith(sessions: const ViewLoading<List<VideoSession>>()));
-    }
-    final Result<List<VideoSession>> result = await _gateway.fetchSessions();
-    if (isClosed || request != _request) {
-      return;
-    }
-    switch (result) {
-      case Success<List<VideoSession>>(
-        value: final List<VideoSession> sessions,
-      ):
-        emit(
-          state.copyWith(
-            sessions: sessions.isEmpty
-                ? const ViewEmpty<List<VideoSession>>()
-                : ViewSuccess<List<VideoSession>>(_ordered(sessions)),
-          ),
-        );
-      case Failure<List<VideoSession>>(error: final AppError error):
-        emit(
-          state.copyWith(
-            sessions: viewStateForFailure<List<VideoSession>>(error),
-          ),
-        );
-    }
-  }
+  @override
+  ViewState<List<VideoSession>> viewOf(VideoState state) => state.sessions;
+
+  @override
+  VideoState withView(VideoState state, ViewState<List<VideoSession>> view) =>
+      state.copyWith(sessions: view);
+
+  Future<void> load() =>
+      loadList(fetch: _gateway.fetchSessions, refine: _ordered);
 
   Future<Result<List<Matter>>> loadMatters() => _matterGateway.fetchMatters();
 
