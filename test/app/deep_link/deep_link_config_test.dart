@@ -57,4 +57,29 @@ void main() {
       throwsArgumentError,
     );
   });
+
+  test('verified https host is the Vercel subdomain, not the old host', () {
+    expect(
+      const DeepLinkConfig.production().verifiedHost,
+      'legalhub-website.vercel.app',
+    );
+    expect(
+      const DeepLinkConfig(scheme: 'com.legalhub.app').verifiedHost,
+      'legalhub-website.vercel.app',
+    );
+
+    const parser = AppLinkParser();
+    expect(
+      parser.parse(
+        Uri.parse(
+          'https://legalhub-website.vercel.app/accept-invite?token=new-host',
+        ),
+      ),
+      isA<AcceptInviteIntent>(),
+    );
+    expect(
+      parser.parse(Uri.parse('https://legalhub.app/accept-invite?token=old')),
+      isA<NoAppLinkIntent>(),
+    );
+  });
 }
