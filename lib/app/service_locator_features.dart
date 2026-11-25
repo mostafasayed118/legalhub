@@ -218,6 +218,39 @@ void _registerVideoSeams(
     ),
     fake: FakeVideoGateway.new,
   );
+
+  // Fix 1: the room controller and its provider-owned renderer are per-call
+  // factories, and the call cubit is built per navigation from the session,
+  // token, end capability and that same controller. Presentation now owns no
+  // transport SDK and no gateway writes. Existing registrations are guarded so
+  // repeated configureDependencies() calls in tests stay harmless.
+  if (!serviceLocator.isRegistered<VideoRoomController>()) {
+    serviceLocator.registerFactory<VideoRoomController>(
+      LiveKitVideoRoomController.new,
+    );
+  }
+  if (!serviceLocator.isRegistered<VideoParticipantsViewBuilder>()) {
+    serviceLocator.registerFactoryParam<
+      VideoParticipantsViewBuilder,
+      VideoRoomController,
+      void
+    >(
+      (VideoRoomController controller, void _) =>
+          LiveKitVideoParticipantsView(controller),
+    );
+  }
+  if (!serviceLocator.isRegistered<VideoCallCubit>()) {
+    serviceLocator
+        .registerFactoryParam<VideoCallCubit, VideoCallCubitArgs, void>(
+          (VideoCallCubitArgs args, void _) => VideoCallCubit(
+            controller: args.controller,
+            gateway: serviceLocator<VideoGateway>(),
+            session: args.session,
+            token: args.token,
+            canEnd: args.canEnd,
+          ),
+        );
+  }
 }
 
 /// Registers the payments slice seams.

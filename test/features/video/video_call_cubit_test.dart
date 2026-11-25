@@ -7,15 +7,16 @@ import 'package:legalhub/features/video/domain/video_room_controller.dart';
 import 'package:legalhub/features/video/domain/video_session.dart';
 import 'package:legalhub/features/video/domain/video_token.dart';
 import 'package:legalhub/features/video/presentation/video_call_cubit.dart';
+import 'package:legalhub/features/video/presentation/video_call_state.dart';
 
 /// Records lifecycle order so the disconnect-then-dispose invariant is
 /// provable without a native WebRTC engine.
 class _SpyRoomController implements VideoRoomController {
+  _SpyRoomController({this.connectGate});
+
   final List<String> calls = <String>[];
   final Completer<void>? connectGate;
   bool failDisconnect = false;
-
-  _SpyRoomController({this.connectGate});
 
   @override
   bool get cameraEnabled => true;
@@ -109,6 +110,7 @@ VideoCallCubit _cubit(
   controller: controller,
   gateway: gateway,
   session: session ?? _session,
+  token: _token,
   canEnd: canEnd,
 );
 
@@ -128,39 +130,40 @@ void main() {
       expect(cubit.state.status, VideoCallStatus.connected);
     });
 
-    test('a scheduled session is marked live exactly once on connect', () async {
-      final _SpyVideoGateway gateway = _SpyVideoGateway();
-      final VideoCallCubit cubit = _cubit(_SpyRoomController(), gateway);
-      addTearDown(cubit.close);
+    test(
+      'a scheduled session is marked live exactly once on connect',
+      () async {
+        final _SpyVideoGateway gateway = _SpyVideoGateway();
+        final VideoCallCubit cubit = _cubit(_SpyRoomController(), gateway);
+        addTearDown(cubit.close);
 
-      await cubit.connect();
+        await cubit.connect();
 
-      expect(gateway.calls, <String>['markLive:v1']);
-    });
+        expect(gateway.calls, <String>['markLive:v1']);
+      },
+    );
 
-    test('leaving tears down the room and ends a creatable session once',
-        () async {
-      final _SpyRoomController controller = _SpyRoomController();
-      final _SpyVideoGateway gateway = _SpyVideoGateway();
-      final VideoCallCubit cubit = _cubit(
-        controller,
-        gateway,
-        canEnd: true,
-      );
-      addTearDown(cubit.close);
-      await cubit.connect();
+    test(
+      'leaving tears down the room and ends a creatable session once',
+      () async {
+        final _SpyRoomController controller = _SpyRoomController();
+        final _SpyVideoGateway gateway = _SpyVideoGateway();
+        final VideoCallCubit cubit = _cubit(controller, gateway, canEnd: true);
+        addTearDown(cubit.close);
+        await cubit.connect();
 
-      await cubit.leave();
+        await cubit.leave();
 
-      expect(gateway.calls, <String>['markLive:v1', 'end:v1']);
-      expect(controller.calls, contains('disconnect'));
-      expect(controller.calls, contains('dispose'));
-      expect(
-        controller.calls.indexOf('disconnect'),
-        lessThan(controller.calls.indexOf('dispose')),
-      );
-      expect(cubit.state.status, VideoCallStatus.leaving);
-    });
+        expect(gateway.calls, <String>['markLive:v1', 'end:v1']);
+        expect(controller.calls, contains('disconnect'));
+        expect(controller.calls, contains('dispose'));
+        expect(
+          controller.calls.indexOf('disconnect'),
+          lessThan(controller.calls.indexOf('dispose')),
+        );
+        expect(cubit.state.status, VideoCallStatus.leaving);
+      },
+    );
 
     test('leaving a session the caller cannot end does not call end', () async {
       final _SpyVideoGateway gateway = _SpyVideoGateway();
@@ -173,44 +176,48 @@ void main() {
       expect(gateway.calls, <String>['markLive:v1']);
     });
 
-    test('teardown is disconnect-then-dispose even when disconnect throws',
-        () async {
-      final _SpyRoomController controller = _SpyRoomController()
-        ..failDisconnect = true;
-      final VideoCallCubit cubit = _cubit(controller, _SpyVideoGateway());
-      addTearDown(cubit.close);
-      await cubit.connect();
+    test(
+      'teardown is disconnect-then-dispose even when disconnect throws',
+      () async {
+        final _SpyRoomController controller = _SpyRoomController()
+          ..failDisconnect = true;
+        final VideoCallCubit cubit = _cubit(controller, _SpyVideoGateway());
+        addTearDown(cubit.close);
+        await cubit.connect();
 
-      await cubit.leave();
+        await cubit.leave();
 
-      expect(controller.calls, contains('disconnect'));
-      expect(controller.calls, contains('dispose'));
-      expect(
-        controller.calls.indexOf('disconnect'),
-        lessThan(controller.calls.indexOf('dispose')),
-      );
-    });
+        expect(controller.calls, contains('disconnect'));
+        expect(controller.calls, contains('dispose'));
+        expect(
+          controller.calls.indexOf('disconnect'),
+          lessThan(controller.calls.indexOf('dispose')),
+        );
+      },
+    );
 
-    test('a failed connect renders failure and never marks the session live',
-        () async {
-      final _SpyRoomController controller = _SpyRoomController(
-        connectGate: Completer<void>(),
-      );
-      controller.connectGate!.completeError(StateError('no media'));
-      final _SpyVideoGateway gateway = _SpyVideoGateway();
-      final VideoCallCubit cubit = _cubit(controller, gateway);
-      addTearDown(cubit.close);
+    test(
+      'a failed connect renders failure and never marks the session live',
+      () async {
+        final _SpyRoomController controller = _SpyRoomController(
+          connectGate: Completer<void>(),
+        );
+        controller.connectGate!.completeError(StateError('no media'));
+        final _SpyVideoGateway gateway = _SpyVideoGateway();
+        final VideoCallCubit cubit = _cubit(controller, gateway);
+        addTearDown(cubit.close);
 
-      await cubit.connect();
+        await cubit.connect();
 
-      expect(cubit.state.status, VideoCallStatus.failed);
-      expect(gateway.calls, isEmpty);
-      expect(controller.calls, contains('disconnect'));
-      expect(controller.calls, contains('dispose'));
-      expect(
-        controller.calls.indexOf('disconnect'),
-        lessThan(controller.calls.indexOf('dispose')),
-      );
-    });
+        expect(cubit.state.status, VideoCallStatus.failed);
+        expect(gateway.calls, isEmpty);
+        expect(controller.calls, contains('disconnect'));
+        expect(controller.calls, contains('dispose'));
+        expect(
+          controller.calls.indexOf('disconnect'),
+          lessThan(controller.calls.indexOf('dispose')),
+        );
+      },
+    );
   });
 }
