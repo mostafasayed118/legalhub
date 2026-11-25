@@ -4,6 +4,7 @@ import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/observability/error_reporter.dart';
+import 'package:legalhub/core/practice_area.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/data/auth/fake_auth_gateway.dart';
 import 'package:legalhub/data/orgs/fake_membership_repository.dart';
@@ -53,6 +54,38 @@ class _FailingMatters implements MatterGateway {
   }) async => const Failure<List<Matter>>(
     AppError(code: 'matters_failed', userMessage: 'Matters failed'),
   );
+}
+
+/// Counts real gateway reads so the N+1 is measurable, not asserted from code.
+class _CountingMatters implements MatterGateway {
+  _CountingMatters(this.matters);
+
+  final List<Matter> matters;
+  final List<String> calls = <String>[];
+
+  @override
+  Future<Result<List<Matter>>> fetchMatters() async {
+    calls.add('fetchMatters');
+    return Success<List<Matter>>(matters);
+  }
+
+  @override
+  Future<Result<List<Matter>>> searchMatters(
+    String query, {
+    int limit = 30,
+  }) async {
+    calls.add('searchMatters:$query');
+    final String needle = query.trim().toLowerCase();
+    return Success<List<Matter>>(
+      matters
+          .where(
+            (Matter matter) =>
+                matter.assignedAttorneyName.toLowerCase().contains(needle) ||
+                matter.title.toLowerCase().contains(needle),
+          )
+          .toList(),
+    );
+  }
 }
 
 void main() {
@@ -217,6 +250,48 @@ void main() {
       expect(cubit.state.step, DisclosureStep.review);
       expect(cubit.state.submitStatus, DisclosureSubmitStatus.error);
       expect(cubit.state.submitError, isA<AppError>());
+    },
+  );
+
+  test(
+    'analysis uses at most two matter reads for three parties (RED Fix 2)',
+    () async {
+      final Matter matter = Matter(
+        id: 'm1',
+        title: 'Demo matter',
+        practiceArea: PracticeArea.family,
+        status: MatterStatus.open,
+        assignedAttorneyName: 'Attorney One',
+        createdAt: DateTime.utc(2026, 1, 1),
+      );
+      final _CountingMatters counting = _CountingMatters(<Matter>[matter]);
+      final DisclosureCubit cubit = DisclosureCubit(
+        matters: counting,
+        search: MatterGatewayConflictSearchSource(counting),
+        alerts: serviceLocator<ComplianceAlertsGateway>(),
+        org: serviceLocator<ActiveOrgStore>(),
+      );
+      addTearDown(cubit.close);
+      await cubit.loadMatters();
+      counting.calls.clear();
+
+      cubit.selectMatter(matter);
+      cubit.nextFromMatter();
+      for (int i = 0; i < 3; i++) {
+        cubit.addParty(
+          name: 'Attorney One',
+          role: ConflictPartyRole.adverseParty,
+          jurisdiction: 'EG',
+        );
+      }
+      await cubit.nextFromParties();
+
+      expect(
+        counting.calls.length,
+        lessThanOrEqualTo(2),
+        reason: '1+N sequential reads for 3 parties: ${counting.calls}',
+      );
+      expect(cubit.state.analysis!.findings, isNotEmpty);
     },
   );
 }
