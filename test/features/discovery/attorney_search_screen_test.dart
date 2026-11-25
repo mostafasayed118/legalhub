@@ -4,31 +4,15 @@ import 'package:legalhub/features/discovery/data/fake_attorney_gateway.dart';
 import 'package:legalhub/features/discovery/domain/attorney.dart';
 import 'package:legalhub/features/discovery/presentation/attorney_search_screen.dart';
 import 'package:legalhub/features/discovery/presentation/discovery_cubit.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../support/pump_app.dart';
 
 void main() {
   tearDown(resetServiceLocator);
 
-  Future<void> pumpSearch(WidgetTester tester) async {
-    // AttorneySearchScreen resolves AttorneyGateway from the locator (the dev
-    // fake in env-less runs).
-    configureDependencies();
-    // A tall surface so the full synthetic list builds inside the ListView
-    // (children below the fold are not built, which would hide later rows).
-    tester.view.physicalSize = const Size(800, 1600);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const AttorneySearchScreen(),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  Future<void> pumpSearch(WidgetTester tester) =>
+      pumpApp(tester, home: const AttorneySearchScreen());
 
   group('attorney search surface (Phase 6 slice 6.1)', () {
     testWidgets('lists the synthetic attorneys from the fake gateway (AC-1)', (

@@ -8,10 +8,10 @@ import 'package:legalhub/features/library/domain/legal_highlight.dart';
 import 'package:legalhub/features/library/domain/library_user_data_gateway.dart';
 import 'package:legalhub/features/library/domain/reading_history_entry.dart';
 import 'package:legalhub/features/library/presentation/library_saved_screen.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/library_user_data_stub.dart';
+import '../../support/pump_app.dart';
 
 /// The saved screen is the only place all three per-user lists meet, so it is
 /// where the empty states, the stale marker and the destructive action are
@@ -22,24 +22,18 @@ void main() {
   Future<void> pumpSaved(
     WidgetTester tester, {
     StubLibraryUserDataGateway? gateway,
-  }) async {
-    await resetServiceLocator();
-    serviceLocator.registerLazySingleton<LibraryUserDataGateway>(
-      () => gateway ?? FakeLibraryUserDataGateway(),
-    );
-    tester.view.physicalSize = const Size(900, 1800);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      const MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: LibrarySavedScreen(),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  }) => pumpApp(
+    tester,
+    configure: false,
+    size: const Size(900, 1800),
+    home: const LibrarySavedScreen(),
+    setUp: () async {
+      await resetServiceLocator();
+      serviceLocator.registerLazySingleton<LibraryUserDataGateway>(
+        () => gateway ?? FakeLibraryUserDataGateway(),
+      );
+    },
+  );
 
   LegalBookmark bookmark() => LegalBookmark(
     id: 'bm-1',
