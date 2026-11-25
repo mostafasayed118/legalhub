@@ -486,9 +486,6 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.account_circle_outlined));
-      await tester.pumpAndSettle();
-
       cubit.emit(
         cubit.state.copyWith(
           recents: <ConflictRecent>[

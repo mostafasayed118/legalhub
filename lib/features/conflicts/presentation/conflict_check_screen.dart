@@ -61,17 +61,7 @@ class _ConflictCheckSurfaceState extends State<_ConflictCheckSurface> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final Session? session = context.read<AuthCubit>().state.session;
     return Scaffold(
-      appBar: AppBar(
-        leading: const Icon(Icons.menu),
-        title: Text(l10n.conflictsCheckTitle),
-        actions: <Widget>[
-          IconButton(
-            icon: const Icon(Icons.account_circle_outlined),
-            tooltip: l10n.conflictsFilterClient,
-            onPressed: () {},
-          ),
-        ],
-      ),
+      appBar: AppBar(title: Text(l10n.conflictsCheckTitle)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsetsDirectional.all(LegalHubTheme.marginMobile),
