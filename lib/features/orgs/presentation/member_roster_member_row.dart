@@ -24,36 +24,40 @@ class _MemberRow extends StatelessWidget {
     final bool inactive =
         member.status == MembershipStatus.suspended ||
         member.status == MembershipStatus.removed;
-    return Opacity(
-      opacity: inactive ? 0.55 : 1,
-      child: ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: CircleAvatar(
-          backgroundColor: scheme.primaryContainer,
-          child: Text(
-            member.displayName.isEmpty
-                ? '?'
-                : member.displayName.substring(0, 1).toUpperCase(),
-            style: TextStyle(color: scheme.onPrimaryContainer),
-          ),
+    // Dim via text/icon colour instead of a per-row Opacity layer: a static
+    // Opacity pushes a saveLayer for every visible dimmed row (audit 7e).
+    final Color foreground = scheme.onSurface.withValues(
+      alpha: inactive ? 0.55 : 1,
+    );
+    return ListTile(
+      textColor: foreground,
+      iconColor: foreground,
+      contentPadding: EdgeInsets.zero,
+      leading: CircleAvatar(
+        backgroundColor: scheme.primaryContainer,
+        child: Text(
+          member.displayName.isEmpty
+              ? '?'
+              : member.displayName.substring(0, 1).toUpperCase(),
+          style: TextStyle(color: scheme.onPrimaryContainer),
         ),
-        title: Text(member.displayName),
-        subtitle: Wrap(
-          spacing: LegalHubTheme.spaceXs,
-          runSpacing: LegalHubTheme.spaceXs,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: <Widget>[
-            _RoleChip(role: member.role),
-            _StatusChip(status: member.status),
-          ],
-        ),
-        trailing: pending
-            ? const SizedBox.square(
-                dimension: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : _actionsMenu(context),
       ),
+      title: Text(member.displayName),
+      subtitle: Wrap(
+        spacing: LegalHubTheme.spaceXs,
+        runSpacing: LegalHubTheme.spaceXs,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: <Widget>[
+          _RoleChip(role: member.role),
+          _StatusChip(status: member.status),
+        ],
+      ),
+      trailing: pending
+          ? const SizedBox.square(
+              dimension: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : _actionsMenu(context),
     );
   }
 
