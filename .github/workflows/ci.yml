@@ -262,6 +262,28 @@ jobs:
             echo "::warning::SUPABASE_URL / SUPABASE_ANON_KEY repository secrets are not set. The release AAB is owner-gated and skipped; the debug APK ABI guard still runs."
           fi
 
+      - name: Assert Supabase key is anon
+        # Pre-build role assertion (audit 7h): the runtime guard rejects a
+        # non-anon key only after it is baked into the binary. Fail the build
+        # before that point. The key value is never printed.
+        if: env.HAVE_ENV == 'true'
+        env:
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, sys
+          key = os.environ.get("SUPABASE_ANON_KEY", "")
+          try:
+              payload = key.split(".")[1]
+              payload += "=" * (-len(payload) % 4)
+              role = json.loads(base64.urlsafe_b64decode(payload)).get("role")
+          except Exception:
+              role = None
+          if role != "anon":
+              sys.exit("SUPABASE_ANON_KEY is not an anon-role key; refusing to build.")
+          print("Anon-role assertion passed.")
+          PY
+
       - name: Build release app bundle
         # Skipped unless Prepare build environment found both secrets.
         if: env.HAVE_ENV == 'true'
