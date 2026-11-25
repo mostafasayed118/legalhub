@@ -161,6 +161,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'active_org_store.dart';
 import 'deep_link/pending_accept_invite_store.dart';
+import 'dependency_factories.dart';
 import 'flavor.dart';
 import 'localization/locale_cubit.dart';
 import 'theme/theme_cubit.dart';
@@ -186,36 +187,14 @@ final GetIt serviceLocator = GetIt.instance;
 /// any dependency is resolved. Safe to call again only in tests after
 /// [resetServiceLocator] has cleared prior registrations.
 ///
-/// [supabaseEnv] and [supabaseAuthApiFactory] are test seams: when the build
+/// [supabaseEnv] and the [DependencyFactories] overrides are test seams: when the build
 /// injects a configured URL + anon key (Batch 3.3, `--dart-define-from-file`),
 /// the real [SupabaseAuthGateway] is registered; otherwise the credential-free
 /// [FakeAuthGateway] stays, so tests and env-less local runs keep working.
 void configureDependencies({
   SharedPreferences? preferences,
   SupabaseEnv? supabaseEnv,
-  SupabaseAuthApi Function()? supabaseAuthApiFactory,
-  SupabaseOrgApi Function()? supabaseOrgApiFactory,
-  SupabasePlatformAdminApi Function()? supabasePlatformAdminApiFactory,
-  SupabaseMatterApi Function()? supabaseMatterApiFactory,
-  SupabaseMatterWriteApi Function()? supabaseMatterWriteApiFactory,
-  SupabaseDocumentApi Function()? supabaseDocumentApiFactory,
-  SupabaseMessageApi Function()? supabaseMessageApiFactory,
-  SupabaseMessageRealtimeApi Function()? supabaseMessageRealtimeApiFactory,
-  SupabaseStorageApi Function()? supabaseStorageApiFactory,
-  SupabaseBillingApi Function()? supabaseBillingApiFactory,
-  SupabasePaymentApi Function()? supabasePaymentApiFactory,
-  SupabaseNotificationApi Function()? supabaseNotificationApiFactory,
-  SupabaseTaskApi Function()? supabaseTaskApiFactory,
-  SupabaseBookingApi Function()? supabaseBookingApiFactory,
-  SupabaseAttorneyApi Function()? supabaseAttorneyApiFactory,
-  SupabaseApprovalApi Function()? supabaseApprovalApiFactory,
-  SupabaseComplianceApi Function()? supabaseComplianceApiFactory,
-  SupabaseResearchApi Function()? supabaseResearchApiFactory,
-  SupabaseVideoApi Function()? supabaseVideoApiFactory,
-  SupabaseLibraryApi Function()? supabaseLibraryApiFactory,
-  SupabaseLibraryUserDataApi Function()? supabaseLibraryUserDataApiFactory,
-  AccountApi Function()? supabaseAccountApiFactory,
-  PasswordApi Function()? supabasePasswordApiFactory,
+  DependencyFactories factories = const DependencyFactories(),
   PaymentMode? paymentMode,
 }) {
   // Lazy singleton: stateless service, created on first resolution.
@@ -232,65 +211,50 @@ void configureDependencies({
   }
 
   _registerCoreServices(preferences: preferences);
-  _registerAuthSeams(env, supabaseAuthApiFactory: supabaseAuthApiFactory);
+  _registerAuthSeams(env, supabaseAuthApiFactory: factories.auth);
   _registerOrgSeams(
     env,
-    supabaseOrgApiFactory: supabaseOrgApiFactory,
-    supabasePlatformAdminApiFactory: supabasePlatformAdminApiFactory,
+    supabaseOrgApiFactory: factories.org,
+    supabasePlatformAdminApiFactory: factories.platformAdmin,
   );
-  _registerBookingSeams(
-    env,
-    supabaseBookingApiFactory: supabaseBookingApiFactory,
-  );
-  _registerDiscoverySeams(
-    env,
-    supabaseAttorneyApiFactory: supabaseAttorneyApiFactory,
-  );
-  _registerApprovalSeams(
-    env,
-    supabaseApprovalApiFactory: supabaseApprovalApiFactory,
-  );
+  _registerBookingSeams(env, supabaseBookingApiFactory: factories.booking);
+  _registerDiscoverySeams(env, supabaseAttorneyApiFactory: factories.attorney);
+  _registerApprovalSeams(env, supabaseApprovalApiFactory: factories.approval);
   _registerComplianceSeams(
     env,
-    supabaseComplianceApiFactory: supabaseComplianceApiFactory,
+    supabaseComplianceApiFactory: factories.compliance,
   );
-  _registerResearchSeams(
-    env,
-    supabaseResearchApiFactory: supabaseResearchApiFactory,
-  );
-  _registerVideoSeams(env, supabaseVideoApiFactory: supabaseVideoApiFactory);
-  _registerLibrarySeams(
-    env,
-    supabaseLibraryApiFactory: supabaseLibraryApiFactory,
-  );
+  _registerResearchSeams(env, supabaseResearchApiFactory: factories.research);
+  _registerVideoSeams(env, supabaseVideoApiFactory: factories.video);
+  _registerLibrarySeams(env, supabaseLibraryApiFactory: factories.library);
   _registerLibraryUserDataSeams(
     env,
-    supabaseLibraryUserDataApiFactory: supabaseLibraryUserDataApiFactory,
+    supabaseLibraryUserDataApiFactory: factories.libraryUserData,
   );
   _registerAccountSeams(
     env,
-    supabaseAccountApiFactory: supabaseAccountApiFactory,
-    supabasePasswordApiFactory: supabasePasswordApiFactory,
+    supabaseAccountApiFactory: factories.account,
+    supabasePasswordApiFactory: factories.password,
   );
   _registerMatterSeams(
     env,
-    supabaseMatterApiFactory: supabaseMatterApiFactory,
-    supabaseMatterWriteApiFactory: supabaseMatterWriteApiFactory,
+    supabaseMatterApiFactory: factories.matter,
+    supabaseMatterWriteApiFactory: factories.matterWrite,
   );
   _registerContentSeams(
     env,
-    supabaseDocumentApiFactory: supabaseDocumentApiFactory,
-    supabaseMessageApiFactory: supabaseMessageApiFactory,
-    supabaseMessageRealtimeApiFactory: supabaseMessageRealtimeApiFactory,
-    supabaseStorageApiFactory: supabaseStorageApiFactory,
-    supabaseBillingApiFactory: supabaseBillingApiFactory,
-    supabaseNotificationApiFactory: supabaseNotificationApiFactory,
-    supabaseTaskApiFactory: supabaseTaskApiFactory,
+    supabaseDocumentApiFactory: factories.document,
+    supabaseMessageApiFactory: factories.message,
+    supabaseMessageRealtimeApiFactory: factories.messageRealtime,
+    supabaseStorageApiFactory: factories.storage,
+    supabaseBillingApiFactory: factories.billing,
+    supabaseNotificationApiFactory: factories.notification,
+    supabaseTaskApiFactory: factories.task,
   );
   _registerPaymentSeams(
     env,
     mode: paymentsMode,
-    supabasePaymentApiFactory: supabasePaymentApiFactory,
+    supabasePaymentApiFactory: factories.payment,
   );
   _registerAppCubits();
   _registerDemoGateways();
