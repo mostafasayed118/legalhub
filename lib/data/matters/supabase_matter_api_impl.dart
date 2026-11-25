@@ -45,7 +45,10 @@ class SupabaseMatterApiImpl implements SupabaseMatterApi {
     String needle,
     int limit,
   ) {
-    return SupabaseSeam.boundTable(table, columns);
+    // Only the page size is pushed down: a title ilike would drop the status /
+    // practice-area / localized-label hits the client matcher still finds, so
+    // the server read stays a superset and the client remains the arbiter.
+    return SupabaseSeam.boundTable(table, columns, limit: limit);
   }
 
   final MatterTableCaller _table;

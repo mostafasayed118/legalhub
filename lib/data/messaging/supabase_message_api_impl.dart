@@ -98,7 +98,9 @@ class SupabaseMessageApiImpl implements SupabaseMessageApi {
     String needle,
     int limit,
   ) {
-    return SupabaseSeam.boundTable(table, columns);
+    // Page size only: a title ilike would drop the matter-reference and
+    // participant hits the client matcher covers. The client stays the arbiter.
+    return SupabaseSeam.boundTable(table, columns, limit: limit);
   }
 
   final MessageTableCaller _table;
