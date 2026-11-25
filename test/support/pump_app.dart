@@ -17,6 +17,7 @@ Future<void> pumpApp(
   Locale? locale,
   double textScale = 1.0,
   Future<void> Function()? setUp,
+  Future<void> Function()? afterConfigure,
   bool configure = true,
   bool settle = true,
 }) async {
@@ -25,6 +26,9 @@ Future<void> pumpApp(
   }
   if (configure) {
     configureDependencies();
+  }
+  if (afterConfigure != null) {
+    await afterConfigure();
   }
   if (size != null) {
     tester.view.physicalSize = size;

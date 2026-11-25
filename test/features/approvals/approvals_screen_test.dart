@@ -10,6 +10,8 @@ import 'package:legalhub/features/approvals/presentation/approvals_screen.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/pump_app.dart';
+
 void main() {
   tearDown(resetServiceLocator);
 
@@ -453,34 +455,27 @@ Future<void> pumpApprovals(
   bool configured = false,
   Locale locale = const Locale('en'),
   String? currentUserId,
-}) async {
-  serviceLocator.registerLazySingleton<ApprovalsGateway>(() => gateway);
-  // Test isolation: a previous case may have left a configured posture in
-  // the locator. Clear it so the demo-corpus label mapping is exercised.
-  if (serviceLocator.isRegistered<BackendPosture>()) {
-    await serviceLocator.unregister<BackendPosture>();
-  }
-  if (configured) {
-    serviceLocator.registerSingleton<BackendPosture>(
-      const BackendPosture(isLocalOnly: false),
-    );
-  }
-  configureDependencies();
-  serviceLocator<ActiveOrgStore>().select('org-1');
-  tester.view.physicalSize = const Size(800, 1600);
-  tester.view.devicePixelRatio = 1.0;
-  addTearDown(tester.view.resetPhysicalSize);
-  addTearDown(tester.view.resetDevicePixelRatio);
-  await tester.pumpWidget(
-    MaterialApp(
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: ApprovalsScreen(canDecide: canDecide, currentUserId: currentUserId),
-    ),
-  );
-  await tester.pumpAndSettle();
-}
+}) => pumpApp(
+  tester,
+  locale: locale,
+  home: ApprovalsScreen(canDecide: canDecide, currentUserId: currentUserId),
+  setUp: () async {
+    serviceLocator.registerLazySingleton<ApprovalsGateway>(() => gateway);
+    // Test isolation: a previous case may have left a configured posture in
+    // the locator. Clear it so the demo-corpus label mapping is exercised.
+    if (serviceLocator.isRegistered<BackendPosture>()) {
+      await serviceLocator.unregister<BackendPosture>();
+    }
+    if (configured) {
+      serviceLocator.registerSingleton<BackendPosture>(
+        const BackendPosture(isLocalOnly: false),
+      );
+    }
+  },
+  afterConfigure: () async {
+    serviceLocator<ActiveOrgStore>().select('org-1');
+  },
+);
 
 class _StubApprovalsGateway implements ApprovalsGateway {
   _StubApprovalsGateway({

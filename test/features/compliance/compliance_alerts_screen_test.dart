@@ -11,6 +11,8 @@ import 'package:legalhub/features/compliance/presentation/compliance_alerts_scre
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/pump_app.dart';
+
 void main() {
   tearDown(resetServiceLocator);
 
@@ -402,34 +404,27 @@ Future<void> pumpAlerts(
   bool canManage = false,
   bool configured = false,
   Locale locale = const Locale('en'),
-}) async {
-  await resetServiceLocator();
-  if (gateway != null) {
-    serviceLocator.registerLazySingleton<ComplianceAlertsGateway>(
-      () => gateway,
-    );
-  }
-  if (configured) {
-    serviceLocator.registerSingleton<BackendPosture>(
-      const BackendPosture(isLocalOnly: false),
-    );
-  }
-  configureDependencies();
-  serviceLocator<ActiveOrgStore>().select('org-1');
-  tester.view.physicalSize = const Size(800, 1600);
-  tester.view.devicePixelRatio = 1.0;
-  addTearDown(tester.view.resetPhysicalSize);
-  addTearDown(tester.view.resetDevicePixelRatio);
-  await tester.pumpWidget(
-    MaterialApp(
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: ComplianceAlertsScreen(canManage: canManage),
-    ),
-  );
-  await tester.pumpAndSettle();
-}
+}) => pumpApp(
+  tester,
+  locale: locale,
+  home: ComplianceAlertsScreen(canManage: canManage),
+  setUp: () async {
+    await resetServiceLocator();
+    if (gateway != null) {
+      serviceLocator.registerLazySingleton<ComplianceAlertsGateway>(
+        () => gateway,
+      );
+    }
+    if (configured) {
+      serviceLocator.registerSingleton<BackendPosture>(
+        const BackendPosture(isLocalOnly: false),
+      );
+    }
+  },
+  afterConfigure: () async {
+    serviceLocator<ActiveOrgStore>().select('org-1');
+  },
+);
 
 class _StubComplianceGateway implements ComplianceAlertsGateway {
   _StubComplianceGateway({
