@@ -7,8 +7,8 @@ environment:
   # B1 target pins; confirm before subsequent backlog tickets.
   sdk: '>=3.12.2 <4.0.0'
   # Range, NOT an exact pin — the exact pin is deliberate at the CI layer:
-  # `.github/workflows/ci.yml` pins `flutter-version: '3.47.5'` (lines 103, 156
-  # and 226), which is where reproducibility is actually enforced. An exact pin
+  # `.github/workflows/ci.yml` pins `flutter-version: '3.50.0'` (lines 103, 163
+  # and 233), which is where reproducibility is actually enforced. An exact pin
   # HERE was tried and measured on 2026-09-22 (owner decision OI-D7.3):
   # `flutter pub get` fails with a "version solving failed" error on a
   # 3.48.0-pre local toolchain, which blocks every local gate
