@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:legalhub/app/localization/supported_locales.dart';
 import 'package:legalhub/data/local/locale_store.dart';
 import 'package:material_ui/material_ui.dart';
 

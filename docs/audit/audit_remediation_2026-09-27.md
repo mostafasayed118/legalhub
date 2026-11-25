@@ -6,7 +6,7 @@ throughout: gates green (`flutter analyze --no-pub`,
 `dart format --output=none --set-exit-if-changed lib test`, `flutter test`),
 Supabase policies versioned in git only, live dev ref
 `eutmvevpskerzpqmwplv` untouched, `features/*/presentation|domain` never
-imports `supabase_flutter` or `package:law_app/data`.
+imports `supabase_flutter` or `package:legalhub/data`.
 
 ## Phase 1 — security (S-S1…S-S7, M-1, M-4, F-06, H-1…H-8, A-3…A-6, T-P0)
 
