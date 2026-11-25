@@ -195,17 +195,15 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('SUSPENDED'), findsOneWidget);
-      final double opacity = tester
-          .widget<Opacity>(
-            find
-                .ancestor(
-                  of: find.text('new@firm.com'),
-                  matching: find.byType(Opacity),
-                )
-                .first,
-          )
-          .opacity;
-      expect(opacity, 0.55);
+      final ListTile tile = tester.widget<ListTile>(
+        find
+            .ancestor(
+              of: find.text('new@firm.com'),
+              matching: find.byType(ListTile),
+            )
+            .first,
+      );
+      expect(tile.textColor?.a, closeTo(0.55, 0.01));
     });
 
     testWidgets('removed members are visually distinct', (tester) async {
@@ -222,17 +220,15 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('REMOVED'), findsOneWidget);
-      final double opacity = tester
-          .widget<Opacity>(
-            find
-                .ancestor(
-                  of: find.text('new@firm.com'),
-                  matching: find.byType(Opacity),
-                )
-                .first,
-          )
-          .opacity;
-      expect(opacity, 0.55);
+      final ListTile tile = tester.widget<ListTile>(
+        find
+            .ancestor(
+              of: find.text('new@firm.com'),
+              matching: find.byType(ListTile),
+            )
+            .first,
+      );
+      expect(tile.textColor?.a, closeTo(0.55, 0.01));
     });
 
     testWidgets('surfaces a roster failure with a retry action', (
