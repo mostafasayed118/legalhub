@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/approvals/domain/approvals_gateway.dart';
 import 'package:legalhub/features/approvals/domain/pending_approval.dart';
@@ -28,6 +29,23 @@ class ApprovalsCubit extends Cubit<ApprovalsState>
   final MatterGateway _matterGateway;
 
   final WriteGate _writeGate = WriteGate();
+
+  /// 45 s is short enough to bound cross-device staleness but long enough to
+  /// serve a back/forward navigation from memory instead of a PostgREST read.
+  final ListReadCache<Result<List<PendingApproval>>> _cache =
+      ListReadCache<Result<List<PendingApproval>>>();
+
+  @override
+  ListReadCache<Result<List<PendingApproval>>>? get listCache => _cache;
+
+  @override
+  String? get listCacheKey => 'approvals:$state.status';
+
+  /// Own writes must never be served from the pre-write page.
+  Future<void> _reloadAfterWrite() async {
+    _cache.invalidateAll();
+    await load();
+  }
 
   @override
   ViewState<List<PendingApproval>> viewOf(ApprovalsState state) =>
@@ -70,7 +88,7 @@ class ApprovalsCubit extends Cubit<ApprovalsState>
           description: trimOrNull(draft.description),
         ),
       ),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 
@@ -81,7 +99,7 @@ class ApprovalsCubit extends Cubit<ApprovalsState>
       isClosed: () => isClosed,
       write: () =>
           _gateway.decide(id, approve: approve, note: trimOrNull(note)),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 
@@ -91,7 +109,7 @@ class ApprovalsCubit extends Cubit<ApprovalsState>
     return _writeGate.run<void>(
       isClosed: () => isClosed,
       write: () => _gateway.cancel(id),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 }

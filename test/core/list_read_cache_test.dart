@@ -30,6 +30,30 @@ void main() {
       expect(fetches, 2);
     });
 
+    test('a value rejected by shouldCache is re-fetched next time', () async {
+      final ListReadCache<String> cache = ListReadCache<String>();
+      int fetches = 0;
+      Future<String> fetch() async {
+        fetches++;
+        return fetches == 1 ? 'error' : 'ok';
+      }
+
+      await cache.read(
+        'matters',
+        fetch,
+        shouldCache: (String value) => value != 'error',
+      );
+      expect(
+        await cache.read(
+          'matters',
+          fetch,
+          shouldCache: (String value) => value != 'error',
+        ),
+        'ok',
+      );
+      expect(fetches, 2);
+    });
+
     test('an expired entry is re-fetched', () async {
       final ListReadCache<List<String>> cache = ListReadCache<List<String>>(
         ttl: Duration.zero,

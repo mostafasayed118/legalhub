@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/state/view_state.dart';
 
 /// One list-load implementation shared by every list Cubit (audit Fix 3).
@@ -18,6 +19,12 @@ mixin ListLoadMixin<T, S> on Cubit<S> {
 
   int _request = 0;
   bool _inFlight = false;
+
+  /// Optional short-TTL cache. Hosts invalidate it on every write they own.
+  ListReadCache<Result<List<T>>>? get listCache => null;
+
+  /// Identity of the current read (family + active filters).
+  String? get listCacheKey => null;
 
   /// [dedupeInFlight] preserves the older `_loading`-guard cubits' contract:
   /// a second load while one is running is ignored instead of racing it.
@@ -40,7 +47,16 @@ mixin ListLoadMixin<T, S> on Cubit<S> {
       if (viewOf(state) is! ViewLoading<List<T>>) {
         emit(withView(state, ViewLoading<List<T>>()));
       }
-      final Result<List<T>> result = await fetch();
+      final ListReadCache<Result<List<T>>>? cache = listCache;
+      final String? key = listCacheKey;
+      final Result<List<T>> result = cache != null && key != null
+          ? await cache.read(
+              key,
+              fetch,
+              // A failure must stay retryable: never cache an error page.
+              shouldCache: (Result<List<T>> value) => value is Success<List<T>>,
+            )
+          : await fetch();
       if (isClosed || request != _request) {
         return;
       }
