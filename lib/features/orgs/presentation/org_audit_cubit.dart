@@ -94,7 +94,11 @@ class OrgAuditCubit extends Cubit<OrgAuditState> {
           failure.kind == OrgFailureKind.denied
               ? const OrgAuditDenied()
               : OrgAuditFailed(
-                  _appError(failure),
+                  appErrorFromOrgFailure(
+                    failure,
+                    codePrefix: 'org.audit',
+                    fallbackMessage: 'Audit trail load failed',
+                  ),
                   failure.kind,
                   organizationId,
                 ),
@@ -110,9 +114,4 @@ class OrgAuditCubit extends Cubit<OrgAuditState> {
     }
     await load(organizationId: current.organizationId);
   }
-
-  AppError _appError(OrgFailure failure) => AppError(
-    code: 'org.audit.${failure.kind.name}',
-    userMessage: failure.message ?? 'Audit trail load failed',
-  );
 }

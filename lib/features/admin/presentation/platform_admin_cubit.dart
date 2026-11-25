@@ -97,12 +97,30 @@ class PlatformAdminCubit extends _PlatformAdminCubitBase
         ),
         _,
       ):
-        emit(PlatformAdminFailed(_appError(orgFailure), orgFailure.kind));
+        emit(
+          PlatformAdminFailed(
+            appErrorFromOrgFailure(
+              orgFailure,
+              codePrefix: 'platformAdmin',
+              fallbackMessage: 'Platform administration failed',
+            ),
+            orgFailure.kind,
+          ),
+        );
       case (
         _,
         OrgFailed<List<OrgMember>>(failure: final OrgFailure memberFailure),
       ):
-        emit(PlatformAdminFailed(_appError(memberFailure), memberFailure.kind));
+        emit(
+          PlatformAdminFailed(
+            appErrorFromOrgFailure(
+              memberFailure,
+              codePrefix: 'platformAdmin',
+              fallbackMessage: 'Platform administration failed',
+            ),
+            memberFailure.kind,
+          ),
+        );
     }
   }
 
@@ -166,7 +184,13 @@ class PlatformAdminCubit extends _PlatformAdminCubitBase
             return const Success<void>(null);
           case OrgFailed<void>(failure: final OrgFailure failure):
             failureKind = failure.kind;
-            return Failure<void>(_appError(failure));
+            return Failure<void>(
+              appErrorFromOrgFailure(
+                failure,
+                codePrefix: 'platformAdmin',
+                fallbackMessage: 'Platform administration failed',
+              ),
+            );
         }
       },
       onSuccess: load,
@@ -196,9 +220,4 @@ class PlatformAdminCubit extends _PlatformAdminCubitBase
     }
     return null;
   }
-
-  AppError _appError(OrgFailure failure) => AppError(
-    code: 'platformAdmin.${failure.kind.name}',
-    userMessage: failure.message ?? 'Platform administration failed',
-  );
 }
