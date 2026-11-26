@@ -113,6 +113,10 @@ class SupabaseAuthGateway implements AuthGateway {
   /// mapped defensively to [AuthFailureKind.invalidCredentials]. An unknown
   /// provider failure surfaces as provider-unavailable (the established
   /// sign-in error surface).
+  /// Deliberately separate from the shared [AppError] seam mapper: auth
+  /// returns `AuthFailure`, not `AppError` (ADR-0012 per-domain designs), and
+  /// its coercions are auth-specific (`emailInUse` → invalidCredentials,
+  /// `unknown` → providerUnavailable).
   AuthFailure _mapFailure(SupabaseAuthFailure failure) {
     final AuthFailureKind kind = switch (failure.kind) {
       SupabaseAuthFailureKind.invalidCredentials =>

@@ -2,6 +2,7 @@ import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/app_message_key.dart';
 import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/pagination.dart';
+import 'package:legalhub/data/seam_failure_mapper.dart';
 import 'package:legalhub/features/documents/domain/document.dart';
 import 'package:legalhub/features/documents/domain/document_gateway.dart';
 import 'supabase_document_api.dart';
@@ -136,38 +137,40 @@ class SupabaseDocumentGateway implements DocumentGateway {
   /// Maps a provider failure to a redaction-safe [AppError]. The technical
   /// message is the provider's own (denial/availability text) — document row
   /// content never crosses into errors.
-  AppError _mapFailure(SupabaseDocumentException e) {
-    final (
-      String code,
-      String userMessage,
-      AppErrorKind kind,
-      AppMessageKey? messageKey,
-    ) = switch (e.kind) {
-      SupabaseDocumentFailureKind.denied => (
-        'document_read_denied',
-        'You do not have permission to view these documents.',
-        AppErrorKind.denied,
-        null,
-      ),
-      SupabaseDocumentFailureKind.providerUnavailable => (
-        'document_read_unavailable',
-        'Documents are temporarily unavailable. Please try again.',
-        AppErrorKind.unavailable,
-        null,
-      ),
-      SupabaseDocumentFailureKind.unknown => (
-        'document_read_failed',
-        'Unable to load documents. Please try again.',
-        AppErrorKind.unknown,
-        AppMessageKey.errUnableToLoadDocumentsPleaseTryAgain,
-      ),
-    };
-    return AppError(
-      code: code,
-      userMessage: userMessage,
-      messageKey: messageKey,
-      kind: kind,
-      technicalMessage: e.message,
-    );
-  }
+  static const Map<SupabaseDocumentFailureKind, FailureCopy> _failureCopies =
+      <SupabaseDocumentFailureKind, FailureCopy>{
+        SupabaseDocumentFailureKind.denied: (
+          code: 'document_read_denied',
+          userMessage: 'You do not have permission to view these documents.',
+          kind: AppErrorKind.denied,
+          messageKey: null,
+        ),
+        SupabaseDocumentFailureKind.providerUnavailable: (
+          code: 'document_read_unavailable',
+          userMessage:
+              'Documents are temporarily unavailable. Please try again.',
+          kind: AppErrorKind.unavailable,
+          messageKey: null,
+        ),
+        SupabaseDocumentFailureKind.unknown: (
+          code: 'document_read_failed',
+          userMessage: 'Unable to load documents. Please try again.',
+          kind: AppErrorKind.unknown,
+          messageKey: AppMessageKey.errUnableToLoadDocumentsPleaseTryAgain,
+        ),
+      };
+
+  static const FailureCopy _fallbackCopy = (
+    code: 'document_read_failed',
+    userMessage: 'Unable to load documents. Please try again.',
+    kind: AppErrorKind.unknown,
+    messageKey: AppMessageKey.errUnableToLoadDocumentsPleaseTryAgain,
+  );
+
+  AppError _mapFailure(SupabaseDocumentException e) => appErrorFor(
+    e.kind,
+    _failureCopies,
+    fallback: _fallbackCopy,
+    technicalMessage: e.message,
+  );
 }

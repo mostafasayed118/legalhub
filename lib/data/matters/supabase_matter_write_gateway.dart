@@ -1,5 +1,6 @@
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/data/seam_failure_mapper.dart';
 import 'package:legalhub/features/matters/domain/matter_write_gateway.dart';
 import 'supabase_matter_write_api.dart';
 
@@ -47,48 +48,60 @@ class SupabaseMatterWriteGateway implements MatterWriteGateway {
   /// Maps a provider failure to a redaction-safe [AppError] with the C-D2
   /// code. The technical message is the provider's own (denial/refusal
   /// text) — the title never crosses into errors.
-  AppError _mapFailure(SupabaseMatterWriteException e) {
-    final (
-      String code,
-      String userMessage,
-      AppErrorKind kind,
-    ) = switch (e.kind) {
-      SupabaseMatterWriteFailureKind.denied => (
-        'matter_write_denied',
-        'You do not have permission to create matters in this organization.',
-        AppErrorKind.denied,
-      ),
-      SupabaseMatterWriteFailureKind.ownerForbidden => (
-        'matter_write_owner_forbidden',
-        'The platform owner cannot be assigned to a matter.',
-        AppErrorKind.unknown,
-      ),
-      SupabaseMatterWriteFailureKind.assigneeInvalid => (
-        'matter_write_assignee_invalid',
-        'The assigned member is not an active member of this organization.',
-        AppErrorKind.unknown,
-      ),
-      SupabaseMatterWriteFailureKind.validation => (
-        'matter_write_validation',
-        'A matter title is required.',
-        AppErrorKind.unknown,
-      ),
-      SupabaseMatterWriteFailureKind.providerUnavailable => (
-        'matter_write_unavailable',
-        'Matter creation is temporarily unavailable. Please try again.',
-        AppErrorKind.unavailable,
-      ),
-      SupabaseMatterWriteFailureKind.unknown => (
-        'matter_write_failed',
-        'Unable to create the matter. Please try again.',
-        AppErrorKind.unknown,
-      ),
-    };
-    return AppError(
-      code: code,
-      userMessage: userMessage,
-      kind: kind,
-      technicalMessage: e.message,
-    );
-  }
+  static const Map<SupabaseMatterWriteFailureKind, FailureCopy>
+  _failureCopies = <SupabaseMatterWriteFailureKind, FailureCopy>{
+    SupabaseMatterWriteFailureKind.denied: (
+      code: 'matter_write_denied',
+      userMessage:
+          'You do not have permission to create matters in this organization.',
+      kind: AppErrorKind.denied,
+      messageKey: null,
+    ),
+    SupabaseMatterWriteFailureKind.ownerForbidden: (
+      code: 'matter_write_owner_forbidden',
+      userMessage: 'The platform owner cannot be assigned to a matter.',
+      kind: AppErrorKind.unknown,
+      messageKey: null,
+    ),
+    SupabaseMatterWriteFailureKind.assigneeInvalid: (
+      code: 'matter_write_assignee_invalid',
+      userMessage:
+          'The assigned member is not an active member of this organization.',
+      kind: AppErrorKind.unknown,
+      messageKey: null,
+    ),
+    SupabaseMatterWriteFailureKind.validation: (
+      code: 'matter_write_validation',
+      userMessage: 'A matter title is required.',
+      kind: AppErrorKind.unknown,
+      messageKey: null,
+    ),
+    SupabaseMatterWriteFailureKind.providerUnavailable: (
+      code: 'matter_write_unavailable',
+      userMessage:
+          'Matter creation is temporarily unavailable. Please try again.',
+      kind: AppErrorKind.unavailable,
+      messageKey: null,
+    ),
+    SupabaseMatterWriteFailureKind.unknown: (
+      code: 'matter_write_failed',
+      userMessage: 'Unable to create the matter. Please try again.',
+      kind: AppErrorKind.unknown,
+      messageKey: null,
+    ),
+  };
+
+  static const FailureCopy _fallbackCopy = (
+    code: 'matter_write_failed',
+    userMessage: 'Unable to create the matter. Please try again.',
+    kind: AppErrorKind.unknown,
+    messageKey: null,
+  );
+
+  AppError _mapFailure(SupabaseMatterWriteException e) => appErrorFor(
+    e.kind,
+    _failureCopies,
+    fallback: _fallbackCopy,
+    technicalMessage: e.message,
+  );
 }
