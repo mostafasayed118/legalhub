@@ -121,70 +121,13 @@ class _ResearchSurfaceState extends State<_ResearchSurface> {
               previous.lastError != current.lastError,
           builder: (BuildContext context, AiResearchState state) {
             final bool loading = state.findings is ViewLoading<List<AiFinding>>;
-            final List<Widget> sections = <Widget>[
-              _AdvisoryBanner(localOnly: backendIsLocalOnly),
-              const SizedBox(height: LegalHubTheme.spaceMd),
-              LegalHubTextField(
-                controller: _question,
-                label: l10n.aiResearchQuestionLabel,
-                hint: l10n.aiResearchFieldHint,
-                prefixIcon: Icons.auto_awesome_outlined,
-                maxLength: ResearchRequest.maxQuestionLength,
-                textInputAction: TextInputAction.search,
-                validator: (String? value) => _validateQuestion(l10n, value),
-                onSubmitted: (String _) {
-                  if (!loading) {
-                    _submit();
-                  }
-                },
-              ),
-              const SizedBox(height: LegalHubTheme.spaceSm),
-              _matterPicker(l10n, state, locked: loading),
-              const SizedBox(height: LegalHubTheme.spaceMd),
-              _documentsPicker(l10n, state, locked: loading),
-              const SizedBox(height: LegalHubTheme.spaceMd),
-              if (!hasOrganization) ...<Widget>[
-                Text(
-                  l10n.aiResearchErrorNoOrg,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-                const SizedBox(height: LegalHubTheme.spaceSm),
-              ],
-              FilledButton(
-                onPressed: loading || !hasOrganization ? null : _submit,
-                child: loading
-                    ? Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          const SizedBox.square(
-                            dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          ),
-                          const SizedBox(width: LegalHubTheme.spaceSm),
-                          Text(l10n.stateLoading),
-                        ],
-                      )
-                    : Text(l10n.aiResearchGenerate),
-              ),
-              const SizedBox(height: LegalHubTheme.spaceLg),
-              _RunsHistory(
-                runs: state.runs,
-                onOpen: (ResearchRun run) =>
-                    context.read<AiResearchCubit>().loadRunFindings(run.id),
-                onRetry: () => context.read<AiResearchCubit>().loadRuns(),
-              ),
-              const SizedBox(height: LegalHubTheme.spaceLg),
-              _FindingsSection(state: state, onRetry: _submit),
-              const SizedBox(height: LegalHubTheme.spaceLg),
-              Text(
-                backendIsLocalOnly
-                    ? l10n.aiResearchLocalOnlyNote
-                    : l10n.aiResearchStoredNote,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ];
+            final List<Widget> sections = _buildSections(
+              context,
+              l10n,
+              state,
+              loading: loading,
+              hasOrganization: hasOrganization,
+            );
             return Form(
               key: _formKey,
               // Lazy list: the sections inflate on demand instead of
@@ -202,6 +145,79 @@ class _ResearchSurfaceState extends State<_ResearchSurface> {
         ),
       ),
     );
+  }
+
+  List<Widget> _buildSections(
+    BuildContext context,
+    AppLocalizations l10n,
+    AiResearchState state, {
+    required bool loading,
+    required bool hasOrganization,
+  }) {
+    return <Widget>[
+      _AdvisoryBanner(localOnly: backendIsLocalOnly),
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      LegalHubTextField(
+        controller: _question,
+        label: l10n.aiResearchQuestionLabel,
+        hint: l10n.aiResearchFieldHint,
+        prefixIcon: Icons.auto_awesome_outlined,
+        maxLength: ResearchRequest.maxQuestionLength,
+        textInputAction: TextInputAction.search,
+        validator: (String? value) => _validateQuestion(l10n, value),
+        onSubmitted: (String _) {
+          if (!loading) {
+            _submit();
+          }
+        },
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      _matterPicker(l10n, state, locked: loading),
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      _documentsPicker(l10n, state, locked: loading),
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      if (!hasOrganization) ...<Widget>[
+        Text(
+          l10n.aiResearchErrorNoOrg,
+          style: TextStyle(color: Theme.of(context).colorScheme.error),
+        ),
+        const SizedBox(height: LegalHubTheme.spaceSm),
+      ],
+      FilledButton(
+        onPressed: loading || !hasOrganization ? null : _submit,
+        child: loading
+            ? Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  const SizedBox.square(
+                    dimension: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                  const SizedBox(width: LegalHubTheme.spaceSm),
+                  Text(l10n.stateLoading),
+                ],
+              )
+            : Text(l10n.aiResearchGenerate),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceLg),
+      _RunsHistory(
+        runs: state.runs,
+        onOpen: (ResearchRun run) =>
+            context.read<AiResearchCubit>().loadRunFindings(run.id),
+        onRetry: () => context.read<AiResearchCubit>().loadRuns(),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceLg),
+      _FindingsSection(state: state, onRetry: _submit),
+      const SizedBox(height: LegalHubTheme.spaceLg),
+      Text(
+        backendIsLocalOnly
+            ? l10n.aiResearchLocalOnlyNote
+            : l10n.aiResearchStoredNote,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+    ];
   }
 
   String? _validateQuestion(AppLocalizations l10n, String? value) {
