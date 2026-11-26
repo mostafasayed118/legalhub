@@ -59,7 +59,13 @@ forbidden.
 
 ### 3. Measured reference counts at the decision point
 
-Measured on `685802f` across `lib/` and `test/` with `rg`:
+Measured on `685802f` across `lib/` and `test/` with substring matching (the
+counts include type usages such as `Result<`; word-boundary matching gives
+different numbers). Reproduce with:
+
+```powershell
+foreach($p in @('AuthOutcome|AuthSuccess|AuthFailed','OrgOutcome|OrgSuccess|OrgFailed','Result<|Success<|Failure<')){ $refs=(rg -n $p lib test | Measure-Object).Count; $files=(rg -l $p lib test | Measure-Object).Count; "$p => refs=$refs files=$files" }
+```
 
 | Type family | References | Files |
 |---|---|---|
