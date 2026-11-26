@@ -55,27 +55,13 @@ class _AdminLists extends StatelessWidget {
       itemCount: auditGap + 4, // gap, audit header, gap, audit section
       itemBuilder: (BuildContext context, int index) {
         if (index == 0) {
-          return ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.badge_outlined),
-            title: Text(l10n.attorneyAdminEntryTitle),
-            subtitle: Text(l10n.attorneyAdminEntrySubtitle),
-            trailing: DirectionalIcon(
-              icon: Icons.chevron_right,
-              mirroredIcon: Icons.chevron_left,
-              color: Theme.of(context).colorScheme.outline,
-            ),
-            onTap: () => context.push(AppRoutes.attorneysAdmin),
-          );
+          return _buildAttorneyEntry(context, l10n);
         }
         if (index == 1) {
           return const SizedBox(height: LegalHubTheme.spaceLg);
         }
         if (index == 2) {
-          return Text(
-            l10n.platformAdminOrganizations,
-            style: Theme.of(context).textTheme.headlineSmall,
-          );
+          return _sectionHeader(context, l10n.platformAdminOrganizations);
         }
         if (index == 3) {
           return const SizedBox(height: LegalHubTheme.spaceSm);
@@ -90,10 +76,7 @@ class _AdminLists extends StatelessWidget {
           return const SizedBox(height: LegalHubTheme.spaceXl);
         }
         if (index == membersHeader) {
-          return Text(
-            l10n.platformAdminMembers,
-            style: Theme.of(context).textTheme.headlineSmall,
-          );
+          return _sectionHeader(context, l10n.platformAdminMembers);
         }
         if (index == membersHeader + 1) {
           return const SizedBox(height: LegalHubTheme.spaceSm);
@@ -114,23 +97,43 @@ class _AdminLists extends StatelessWidget {
           return const SizedBox(height: LegalHubTheme.spaceXl);
         }
         if (tail == 1) {
-          return Text(
-            l10n.platformAdminAudit,
-            style: Theme.of(context).textTheme.headlineSmall,
-          );
+          return _sectionHeader(context, l10n.platformAdminAudit);
         }
         if (tail == 2) {
           return const SizedBox(height: LegalHubTheme.spaceSm);
         }
-        return _AuditSection(
-          organizations: organizations,
-          platformAudit: platformAudit,
-          orgAudit: orgAudit,
-          selectedAuditOrgId: selectedAuditOrgId,
-          auditLoading: auditLoading,
-          auditError: auditError,
-        );
+        return _buildAuditSection();
       },
+    );
+  }
+
+  Widget _buildAttorneyEntry(BuildContext context, AppLocalizations l10n) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.badge_outlined),
+      title: Text(l10n.attorneyAdminEntryTitle),
+      subtitle: Text(l10n.attorneyAdminEntrySubtitle),
+      trailing: DirectionalIcon(
+        icon: Icons.chevron_right,
+        mirroredIcon: Icons.chevron_left,
+        color: Theme.of(context).colorScheme.outline,
+      ),
+      onTap: () => context.push(AppRoutes.attorneysAdmin),
+    );
+  }
+
+  Widget _sectionHeader(BuildContext context, String label) {
+    return Text(label, style: Theme.of(context).textTheme.headlineSmall);
+  }
+
+  Widget _buildAuditSection() {
+    return _AuditSection(
+      organizations: organizations,
+      platformAudit: platformAudit,
+      orgAudit: orgAudit,
+      selectedAuditOrgId: selectedAuditOrgId,
+      auditLoading: auditLoading,
+      auditError: auditError,
     );
   }
 
