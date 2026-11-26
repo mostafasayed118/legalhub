@@ -126,89 +126,126 @@ class _AppShell extends StatelessWidget {
       // its body centered and capped at 840px on medium/expanded widths
       // instead of stretching full-bleed. On compact widths the constraint
       // is a no-op, so phone layouts are unchanged.
-      body: FocusTraversalGroup(
-        // Deterministic desktop keyboard order: the rail (leading pane),
-        // then the content column. Material's default is reading order too,
-        // but pinning it here keeps the order stable as panes are added.
-        policy: ReadingOrderTraversalPolicy(),
-        child: useRail && showNavigation
-            ? Row(
-                children: <Widget>[
-                  SafeArea(
-                    child: NavigationRail(
-                      selectedIndex: safeIndex,
-                      onDestinationSelected: selectDestination,
-                      labelType: NavigationRailLabelType.all,
-                      minWidth: 72 * railTextScale,
-                      destinations: <NavigationRailDestination>[
-                        for (final (String, NavigationDestination) destination
-                            in destinations)
-                          NavigationRailDestination(
-                            icon: destination.$2.icon,
-                            selectedIcon: destination.$2.selectedIcon,
-                            label: Text(destination.$2.label),
-                          ),
-                      ],
-                    ),
-                  ),
-                  const VerticalDivider(width: 1),
-                  Expanded(child: content),
-                ],
-              )
-            : content,
+      body: _buildBody(
+        content: content,
+        useRail: useRail,
+        showNavigation: showNavigation,
+        safeIndex: safeIndex,
+        destinations: destinations,
+        onDestinationSelected: selectDestination,
+        railTextScale: railTextScale,
       ),
-      bottomNavigationBar: !showNavigation || useRail
-          ? null
-          // Canvas chrome: a flat bar (no Material elevation) under a single
-          // hairline, with a short accent rule sitting on that hairline above
-          // the active destination. The rule is laid out in the same equal
-          // slots NavigationBar uses for its destinations, and positioned
-          // directionally so it follows the active item in RTL too.
-          : Column(
-              mainAxisSize: MainAxisSize.min,
+      bottomNavigationBar: _buildBottomBar(
+        context: context,
+        destinations: destinations,
+        safeIndex: safeIndex,
+        onDestinationSelected: selectDestination,
+        showNavigation: showNavigation,
+        useRail: useRail,
+      ),
+    );
+  }
+
+  Widget _buildBody({
+    required Widget content,
+    required bool useRail,
+    required bool showNavigation,
+    required int safeIndex,
+    required List<(String, NavigationDestination)> destinations,
+    required ValueChanged<int> onDestinationSelected,
+    required double railTextScale,
+  }) {
+    return FocusTraversalGroup(
+      // Deterministic desktop keyboard order: the rail (leading pane),
+      // then the content column. Material's default is reading order too,
+      // but pinning it here keeps the order stable as panes are added.
+      policy: ReadingOrderTraversalPolicy(),
+      child: useRail && showNavigation
+          ? Row(
               children: <Widget>[
-                Divider(
-                  height: 1,
-                  thickness: 1,
-                  color:
-                      Theme.of(context).dividerTheme.color ??
-                      Theme.of(context).colorScheme.outlineVariant,
+                SafeArea(
+                  child: NavigationRail(
+                    selectedIndex: safeIndex,
+                    onDestinationSelected: onDestinationSelected,
+                    labelType: NavigationRailLabelType.all,
+                    minWidth: 72 * railTextScale,
+                    destinations: <NavigationRailDestination>[
+                      for (final (String, NavigationDestination) destination
+                          in destinations)
+                        NavigationRailDestination(
+                          icon: destination.$2.icon,
+                          selectedIcon: destination.$2.selectedIcon,
+                          label: Text(destination.$2.label),
+                        ),
+                    ],
+                  ),
                 ),
-                LayoutBuilder(
-                  builder: (BuildContext context, BoxConstraints constraints) {
-                    final double slot =
-                        constraints.maxWidth / destinations.length;
-                    final double ruleWidth = slot * 0.55;
-                    final Color accent =
-                        Theme.of(context).navigationBarTheme.iconTheme?.resolve(
-                          <WidgetState>{WidgetState.selected},
-                        )?.color ??
-                        Theme.of(context).colorScheme.primary;
-                    return Stack(
-                      children: <Widget>[
-                        NavigationBar(
-                          selectedIndex: safeIndex,
-                          onDestinationSelected: selectDestination,
-                          destinations: <Widget>[
-                            for (final (String, NavigationDestination)
-                                destination
-                                in destinations)
-                              destination.$2,
-                          ],
-                        ),
-                        PositionedDirectional(
-                          start: (safeIndex + 0.5) * slot - ruleWidth / 2,
-                          top: 0,
-                          width: ruleWidth,
-                          height: 3,
-                          child: ColoredBox(color: accent),
-                        ),
-                      ],
-                    );
-                  },
+                const VerticalDivider(width: 1),
+                Expanded(child: content),
+              ],
+            )
+          : content,
+    );
+  }
+
+  Widget? _buildBottomBar({
+    required BuildContext context,
+    required List<(String, NavigationDestination)> destinations,
+    required int safeIndex,
+    required ValueChanged<int> onDestinationSelected,
+    required bool showNavigation,
+    required bool useRail,
+  }) {
+    if (!showNavigation || useRail) {
+      return null;
+    }
+    // Canvas chrome: a flat bar (no Material elevation) under a single
+    // hairline, with a short accent rule sitting on that hairline above
+    // the active destination. The rule is laid out in the same equal
+    // slots NavigationBar uses for its destinations, and positioned
+    // directionally so it follows the active item in RTL too.
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Divider(
+          height: 1,
+          thickness: 1,
+          color:
+              Theme.of(context).dividerTheme.color ??
+              Theme.of(context).colorScheme.outlineVariant,
+        ),
+        LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) {
+            final double slot = constraints.maxWidth / destinations.length;
+            final double ruleWidth = slot * 0.55;
+            final Color accent =
+                Theme.of(context).navigationBarTheme.iconTheme?.resolve(
+                  <WidgetState>{WidgetState.selected},
+                )?.color ??
+                Theme.of(context).colorScheme.primary;
+            return Stack(
+              children: <Widget>[
+                NavigationBar(
+                  selectedIndex: safeIndex,
+                  onDestinationSelected: onDestinationSelected,
+                  destinations: <Widget>[
+                    for (final (String, NavigationDestination) destination
+                        in destinations)
+                      destination.$2,
+                  ],
+                ),
+                PositionedDirectional(
+                  start: (safeIndex + 0.5) * slot - ruleWidth / 2,
+                  top: 0,
+                  width: ruleWidth,
+                  height: 3,
+                  child: ColoredBox(color: accent),
                 ),
               ],
-            ),
+            );
+          },
+        ),
+      ],
     );
   }
 }
