@@ -52,14 +52,7 @@ class SettingsScreen extends StatelessWidget {
     final ColorScheme colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(
-        // Serif title: the canvas chrome sets every screen heading in the
-        // display face, and AppBar's default titleLarge is the body face.
-        title: Text(
-          l10n.settingsTitle,
-          style: Theme.of(context).textTheme.headlineMedium,
-        ),
-      ),
+      appBar: _buildAppBar(context, l10n),
       body: ListView(
         padding: const EdgeInsetsDirectional.fromSTEB(
           LegalHubTheme.marginMobile,
@@ -68,129 +61,182 @@ class SettingsScreen extends StatelessWidget {
           LegalHubTheme.marginMobile,
         ),
         children: <Widget>[
-          _IdentityHeader(
-            displayName: displayName,
-            role: role,
-            notice: localOnly
-                ? l10n.demoSessionNotice
-                : l10n.sessionNoticeConfigured,
-          ),
-          const SizedBox(height: LegalHubTheme.spaceSm),
-          // Preferences: the two persisted choices, grouped in one card the
-          // way the canvas groups Language and Theme.
-          _SettingsCard(
-            children: <Widget>[
-              _PreferenceRow<Locale>(
-                icon: Icons.translate,
-                label: l10n.languageLabel,
-                value: locale,
-                items: _locales
-                    .map(
-                      (Locale value) => DropdownMenuItem<Locale>(
-                        value: value,
-                        child: Text(value.languageCode.toUpperCase()),
-                      ),
-                    )
-                    .toList(),
-                onChanged: (Locale? value) {
-                  if (value != null) {
-                    context.read<LocaleCubit>().setLocale(value);
-                  }
-                },
-              ),
-              _GroupDivider(indent: 52),
-              _PreferenceRow<ThemeMode>(
-                icon: Icons.brightness_6_outlined,
-                label: l10n.themeLabel,
-                value: themeMode,
-                items: _themeModes
-                    .map(
-                      (ThemeMode mode) => DropdownMenuItem<ThemeMode>(
-                        value: mode,
-                        child: Text(
-                          _themeModeLabel(context, mode),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    )
-                    .toList(),
-                onChanged: (ThemeMode? value) {
-                  if (value != null) {
-                    context.read<ThemeCubit>().setThemeMode(value);
-                  }
-                },
-              ),
-            ],
-          ),
-          const SizedBox(height: LegalHubTheme.spaceSm),
-          // Destinations reached from Settings. Order is unchanged from the
-          // pre-redesign list; only the chrome around the rows is new.
-          _SettingsCard(
-            children: _separated(<Widget>[
-              _SettingsTile(
-                icon: Icons.person_outline,
-                title: l10n.profileNavigation,
-                onTap: () => context.push(AppRoutes.profile),
-              ),
-              _SettingsTile(
-                icon: Icons.notifications_outlined,
-                title: l10n.notificationsTitle,
-                onTap: () => context.push(AppRoutes.notifications),
-              ),
-              _SettingsTile(
-                icon: Icons.domain_outlined,
-                title: l10n.orgTitle,
-                onTap: () => context.push(AppRoutes.organizations),
-              ),
-              _SettingsTile(
-                icon: Icons.how_to_reg_outlined,
-                title: l10n.acceptInvitationTitle,
-                onTap: () => context.push(AppRoutes.acceptInvitation),
-              ),
-              // Platform-admin entry (P3.5): a navigation hint for any
-              // authenticated user — the owner-only RPCs gate server-side, and
-              // a non-owner sees the distinct denied state, never empty
-              // success.
-              _SettingsTile(
-                icon: Icons.admin_panel_settings_outlined,
-                title: l10n.platformAdminTitle,
-                onTap: () => context.push(AppRoutes.platformAdmin),
-              ),
-              _SettingsTile(
-                icon: Icons.manage_accounts_outlined,
-                title: l10n.accountTitle,
-                onTap: () => context.push(AppRoutes.settingsAccount),
-              ),
-              _SettingsTile(
-                icon: Icons.privacy_tip_outlined,
-                title: l10n.legalPrivacyTitle,
-                onTap: () => context.push(AppRoutes.privacy),
-              ),
-              _SettingsTile(
-                icon: Icons.description_outlined,
-                title: l10n.legalTermsTitle,
-                onTap: () => context.push(AppRoutes.terms),
-              ),
-            ], indent: 52),
-          ),
-          const SizedBox(height: LegalHubTheme.spaceMd),
-          // Destructive action: error-coloured outline, as in the canvas.
-          OutlinedButton.icon(
-            onPressed: () => context.read<AuthCubit>().signOut(),
-            icon: const Icon(Icons.logout),
-            label: Text(localOnly ? l10n.signOut : l10n.signOutConfigured),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: colors.error,
-              side: BorderSide(color: colors.error.withValues(alpha: 0.55)),
-              minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(LegalHubTheme.radiusXl),
-              ),
-            ),
-          ),
+          ..._buildIdentityHeader(l10n, displayName, role, localOnly),
+          ..._buildPreferences(context, l10n, locale, themeMode),
+          ..._buildDestinations(context, l10n),
+          ..._buildSignOut(context, l10n, localOnly, colors),
         ],
       ),
     );
+  }
+
+  PreferredSizeWidget _buildAppBar(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
+    return AppBar(
+      // Serif title: the canvas chrome sets every screen heading in the
+      // display face, and AppBar's default titleLarge is the body face.
+      title: Text(
+        l10n.settingsTitle,
+        style: Theme.of(context).textTheme.headlineMedium,
+      ),
+    );
+  }
+
+  List<Widget> _buildIdentityHeader(
+    AppLocalizations l10n,
+    String? displayName,
+    UserRole? role,
+    bool localOnly,
+  ) {
+    return <Widget>[
+      _IdentityHeader(
+        displayName: displayName,
+        role: role,
+        notice: localOnly
+            ? l10n.demoSessionNotice
+            : l10n.sessionNoticeConfigured,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+    ];
+  }
+
+  List<Widget> _buildPreferences(
+    BuildContext context,
+    AppLocalizations l10n,
+    Locale locale,
+    ThemeMode themeMode,
+  ) {
+    return <Widget>[
+      // Preferences: the two persisted choices, grouped in one card the
+      // way the canvas groups Language and Theme.
+      _SettingsCard(
+        children: <Widget>[
+          _PreferenceRow<Locale>(
+            icon: Icons.translate,
+            label: l10n.languageLabel,
+            value: locale,
+            items: _locales
+                .map(
+                  (Locale value) => DropdownMenuItem<Locale>(
+                    value: value,
+                    child: Text(value.languageCode.toUpperCase()),
+                  ),
+                )
+                .toList(),
+            onChanged: (Locale? value) {
+              if (value != null) {
+                context.read<LocaleCubit>().setLocale(value);
+              }
+            },
+          ),
+          _GroupDivider(indent: 52),
+          _PreferenceRow<ThemeMode>(
+            icon: Icons.brightness_6_outlined,
+            label: l10n.themeLabel,
+            value: themeMode,
+            items: _themeModes
+                .map(
+                  (ThemeMode mode) => DropdownMenuItem<ThemeMode>(
+                    value: mode,
+                    child: Text(
+                      _themeModeLabel(context, mode),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                )
+                .toList(),
+            onChanged: (ThemeMode? value) {
+              if (value != null) {
+                context.read<ThemeCubit>().setThemeMode(value);
+              }
+            },
+          ),
+        ],
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+    ];
+  }
+
+  List<Widget> _buildDestinations(BuildContext context, AppLocalizations l10n) {
+    return <Widget>[
+      // Destinations reached from Settings. Order is unchanged from the
+      // pre-redesign list; only the chrome around the rows is new.
+      _SettingsCard(
+        children: _separated(<Widget>[
+          _SettingsTile(
+            icon: Icons.person_outline,
+            title: l10n.profileNavigation,
+            onTap: () => context.push(AppRoutes.profile),
+          ),
+          _SettingsTile(
+            icon: Icons.notifications_outlined,
+            title: l10n.notificationsTitle,
+            onTap: () => context.push(AppRoutes.notifications),
+          ),
+          _SettingsTile(
+            icon: Icons.domain_outlined,
+            title: l10n.orgTitle,
+            onTap: () => context.push(AppRoutes.organizations),
+          ),
+          _SettingsTile(
+            icon: Icons.how_to_reg_outlined,
+            title: l10n.acceptInvitationTitle,
+            onTap: () => context.push(AppRoutes.acceptInvitation),
+          ),
+          // Platform-admin entry (P3.5): a navigation hint for any
+          // authenticated user — the owner-only RPCs gate server-side, and
+          // a non-owner sees the distinct denied state, never empty
+          // success.
+          _SettingsTile(
+            icon: Icons.admin_panel_settings_outlined,
+            title: l10n.platformAdminTitle,
+            onTap: () => context.push(AppRoutes.platformAdmin),
+          ),
+          _SettingsTile(
+            icon: Icons.manage_accounts_outlined,
+            title: l10n.accountTitle,
+            onTap: () => context.push(AppRoutes.settingsAccount),
+          ),
+          _SettingsTile(
+            icon: Icons.privacy_tip_outlined,
+            title: l10n.legalPrivacyTitle,
+            onTap: () => context.push(AppRoutes.privacy),
+          ),
+          _SettingsTile(
+            icon: Icons.description_outlined,
+            title: l10n.legalTermsTitle,
+            onTap: () => context.push(AppRoutes.terms),
+          ),
+        ], indent: 52),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceMd),
+    ];
+  }
+
+  List<Widget> _buildSignOut(
+    BuildContext context,
+    AppLocalizations l10n,
+    bool localOnly,
+    ColorScheme colors,
+  ) {
+    return <Widget>[
+      // Destructive action: error-coloured outline, as in the canvas.
+      OutlinedButton.icon(
+        onPressed: () => context.read<AuthCubit>().signOut(),
+        icon: const Icon(Icons.logout),
+        label: Text(localOnly ? l10n.signOut : l10n.signOutConfigured),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: colors.error,
+          side: BorderSide(color: colors.error.withValues(alpha: 0.55)),
+          minimumSize: const Size.fromHeight(52),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(LegalHubTheme.radiusXl),
+          ),
+        ),
+      ),
+    ];
   }
 
   static String _themeModeLabel(BuildContext context, ThemeMode mode) {
