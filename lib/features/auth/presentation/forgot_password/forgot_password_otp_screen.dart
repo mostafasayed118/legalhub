@@ -112,114 +112,138 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Text(
-                l10n.verifyEmailTitle,
-                textAlign: TextAlign.center,
-                style: text.displaySmall,
-              ),
-              const SizedBox(height: LegalHubTheme.spaceSm),
-              Text(
-                l10n.verifyEmailBody,
-                textAlign: TextAlign.center,
-                style: text.bodyMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: LegalHubTheme.spaceXl * 1.5),
-              OtpFieldRow(key: _otpKey, completionNotifier: _complete),
-              const SizedBox(height: LegalHubTheme.spaceXl * 1.5),
-              ValueListenableBuilder<bool>(
-                valueListenable: _complete,
-                builder: (BuildContext context, bool complete, Widget? _) {
-                  return BlocBuilder<PasswordRecoveryCubit, ViewState<void>>(
-                    builder: (BuildContext context, ViewState<void> state) {
-                      final bool loading = state is ViewLoading<void>;
-                      final bool error = state is ViewError<void>;
-                      final ViewState<void> localized = localizeRecoveryError(
-                        state,
-                        l10n,
-                      );
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: <Widget>[
-                          if (error)
-                            Padding(
-                              padding: const EdgeInsetsDirectional.only(
-                                bottom: LegalHubTheme.spaceMd,
-                              ),
-                              child: ViewStateView<void>(
-                                state: localized,
-                                errorFallback: localized is ViewError<void>
-                                    ? localized.error.userMessage
-                                    : null,
-                                onRetry: () => context
-                                    .read<PasswordRecoveryCubit>()
-                                    .resetToEmpty(),
-                              ),
-                            ),
-                          ElevatedButton(
-                            onPressed: (complete && !loading)
-                                ? () => _verify(context, incoming)
-                                : null,
-                            style: authPrimaryButtonStyle(context),
-                            child: loading
-                                ? const SizedBox.square(
-                                    dimension: 18,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : Text(l10n.verifyAndContinueButton),
-                          ),
-                          // R2 (2026-09-24): the disabled state is
-                          // intentional (no partial-code submit) — make the
-                          // intent visible instead of a silent dead button.
-                          if (!complete && !loading)
-                            Padding(
-                              padding: const EdgeInsetsDirectional.only(
-                                top: LegalHubTheme.spaceXs,
-                              ),
-                              child: Text(
-                                l10n.otpIncompleteHint,
-                                textAlign: TextAlign.center,
-                                style: text.bodySmall?.copyWith(
-                                  color: scheme.onSurfaceVariant,
-                                ),
-                              ),
-                            ),
-                        ],
-                      );
-                    },
-                  );
-                },
-              ),
-              const SizedBox(height: LegalHubTheme.spaceLg),
-              // P3.1: the resend action is wired to sendCode (the single place
-              // the plan reserved for it). Generic acknowledgement only.
-              // Builder scopes the context below the [BlocProvider] so
-              // `_resend` can resolve the cubit (the State's own context
-              // sits above it).
-              Center(
-                child: Builder(
-                  builder: (BuildContext builderContext) => TextButton(
-                    onPressed: () => _resend(builderContext, incoming),
-                    child: Text(l10n.resendCode),
-                  ),
-                ),
-              ),
-              const SizedBox(height: LegalHubTheme.spaceMd),
-              Center(
-                child: Text(
-                  l10n.resendHelp,
-                  textAlign: TextAlign.center,
-                  style: text.bodySmall,
-                ),
-              ),
+              ..._buildHeader(l10n, scheme, text),
+              ..._buildOtpField(),
+              ..._buildActions(context, l10n, scheme, text, incoming),
             ],
           ),
         ),
       ),
     );
+  }
+
+  List<Widget> _buildHeader(
+    AppLocalizations l10n,
+    ColorScheme scheme,
+    TextTheme text,
+  ) {
+    return <Widget>[
+      Text(
+        l10n.verifyEmailTitle,
+        textAlign: TextAlign.center,
+        style: text.displaySmall,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      Text(
+        l10n.verifyEmailBody,
+        textAlign: TextAlign.center,
+        style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceXl * 1.5),
+    ];
+  }
+
+  List<Widget> _buildOtpField() {
+    return <Widget>[
+      OtpFieldRow(key: _otpKey, completionNotifier: _complete),
+      const SizedBox(height: LegalHubTheme.spaceXl * 1.5),
+    ];
+  }
+
+  List<Widget> _buildActions(
+    BuildContext context,
+    AppLocalizations l10n,
+    ColorScheme scheme,
+    TextTheme text,
+    RecoveryRoutingContext incoming,
+  ) {
+    return <Widget>[
+      ValueListenableBuilder<bool>(
+        valueListenable: _complete,
+        builder: (BuildContext context, bool complete, Widget? _) {
+          return BlocBuilder<PasswordRecoveryCubit, ViewState<void>>(
+            builder: (BuildContext context, ViewState<void> state) {
+              final bool loading = state is ViewLoading<void>;
+              final bool error = state is ViewError<void>;
+              final ViewState<void> localized = localizeRecoveryError(
+                state,
+                l10n,
+              );
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  if (error)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        bottom: LegalHubTheme.spaceMd,
+                      ),
+                      child: ViewStateView<void>(
+                        state: localized,
+                        errorFallback: localized is ViewError<void>
+                            ? localized.error.userMessage
+                            : null,
+                        onRetry: () => context
+                            .read<PasswordRecoveryCubit>()
+                            .resetToEmpty(),
+                      ),
+                    ),
+                  ElevatedButton(
+                    onPressed: (complete && !loading)
+                        ? () => _verify(context, incoming)
+                        : null,
+                    style: authPrimaryButtonStyle(context),
+                    child: loading
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Text(l10n.verifyAndContinueButton),
+                  ),
+                  // R2 (2026-09-24): the disabled state is
+                  // intentional (no partial-code submit) — make the
+                  // intent visible instead of a silent dead button.
+                  if (!complete && !loading)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        top: LegalHubTheme.spaceXs,
+                      ),
+                      child: Text(
+                        l10n.otpIncompleteHint,
+                        textAlign: TextAlign.center,
+                        style: text.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          );
+        },
+      ),
+      const SizedBox(height: LegalHubTheme.spaceLg),
+      // P3.1: the resend action is wired to sendCode (the single place
+      // the plan reserved for it). Generic acknowledgement only.
+      // Builder scopes the context below the [BlocProvider] so
+      // `_resend` can resolve the cubit (the State's own context
+      // sits above it).
+      Center(
+        child: Builder(
+          builder: (BuildContext builderContext) => TextButton(
+            onPressed: () => _resend(builderContext, incoming),
+            child: Text(l10n.resendCode),
+          ),
+        ),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      Center(
+        child: Text(
+          l10n.resendHelp,
+          textAlign: TextAlign.center,
+          style: text.bodySmall,
+        ),
+      ),
+    ];
   }
 
   /// [context] must be a builder context below the [BlocProvider] so the
