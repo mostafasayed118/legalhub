@@ -112,89 +112,9 @@ class _ForgotPasswordResetScreenState extends State<ForgotPasswordResetScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(l10n.resetPasswordTitle, style: text.displaySmall),
-                    const SizedBox(height: LegalHubTheme.spaceXl),
-                    PasswordField(
-                      controller: _password,
-                      label: l10n.newPasswordLabel,
-                      hint: l10n.passwordPlaceholder,
-                      // Same strong-password policy as sign-up (NIST
-                      // 800-63B / OWASP): min 12 chars, 3 of 4 classes,
-                      // no email inclusion against the threaded email.
-                      validator: LegalHubValidators.strongPassword(
-                        l10n,
-                        email: routing.email,
-                      ),
-                    ),
-                    // Live strength tier (icon + label, never color alone).
-                    ValueListenableBuilder<TextEditingValue>(
-                      valueListenable: _password,
-                      builder:
-                          (BuildContext context, TextEditingValue value, _) {
-                            return Padding(
-                              padding: const EdgeInsetsDirectional.only(
-                                top: LegalHubTheme.spaceXs,
-                                start: LegalHubTheme.spaceXs,
-                              ),
-                              child: Align(
-                                alignment: AlignmentDirectional.centerStart,
-                                child: PasswordStrengthIndicator(
-                                  value: value.text,
-                                ),
-                              ),
-                            );
-                          },
-                    ),
-                    const SizedBox(height: LegalHubTheme.spaceMd),
-                    PasswordField(
-                      controller: _confirm,
-                      label: l10n.confirmPasswordLabel,
-                      hint: l10n.passwordPlaceholder,
-                      validator: (value) => LegalHubValidators.matches(
-                        l10n,
-                        _password.text,
-                      )(value),
-                    ),
-                    const SizedBox(height: LegalHubTheme.spaceXl),
-                    BlocBuilder<PasswordRecoveryCubit, ViewState<void>>(
-                      builder: (BuildContext context, ViewState<void> state) {
-                        final bool loading = state is ViewLoading<void>;
-                        final bool error = state is ViewError<void>;
-                        final ViewState<void> localized = localizeRecoveryError(
-                          state,
-                          l10n,
-                        );
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            if (error)
-                              Padding(
-                                padding: const EdgeInsetsDirectional.only(
-                                  bottom: LegalHubTheme.spaceMd,
-                                ),
-                                child: ViewStateView<void>(
-                                  state: localized,
-                                  errorFallback: localized is ViewError<void>
-                                      ? localized.error.userMessage
-                                      : null,
-                                  onRetry: () => context
-                                      .read<PasswordRecoveryCubit>()
-                                      .resetToEmpty(),
-                                ),
-                              ),
-                            LoadingElevatedButton(
-                              onPressed: loading
-                                  ? null
-                                  : () => _submit(context, routing),
-                              label: l10n.resetPasswordButton,
-                              loading: loading,
-                              icon: Icons.lock_outline,
-                              style: authPrimaryButtonStyle(context),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
+                    ..._buildHeader(l10n, text),
+                    ..._buildFields(l10n, routing),
+                    ..._buildSubmit(context, l10n, routing),
                   ],
                 ),
               ),
@@ -203,6 +123,100 @@ class _ForgotPasswordResetScreenState extends State<ForgotPasswordResetScreen> {
         },
       ),
     );
+  }
+
+  List<Widget> _buildHeader(AppLocalizations l10n, TextTheme text) {
+    return <Widget>[
+      Text(l10n.resetPasswordTitle, style: text.displaySmall),
+      const SizedBox(height: LegalHubTheme.spaceXl),
+    ];
+  }
+
+  List<Widget> _buildFields(
+    AppLocalizations l10n,
+    RecoveryRoutingContext routing,
+  ) {
+    return <Widget>[
+      PasswordField(
+        controller: _password,
+        label: l10n.newPasswordLabel,
+        hint: l10n.passwordPlaceholder,
+        // Same strong-password policy as sign-up (NIST 800-63B / OWASP):
+        // min 12 chars, 3 of 4 classes, no email inclusion against the
+        // threaded email.
+        validator: LegalHubValidators.strongPassword(
+          l10n,
+          email: routing.email,
+        ),
+      ),
+      // Live strength tier (icon + label, never color alone).
+      ValueListenableBuilder<TextEditingValue>(
+        valueListenable: _password,
+        builder: (BuildContext context, TextEditingValue value, _) {
+          return Padding(
+            padding: const EdgeInsetsDirectional.only(
+              top: LegalHubTheme.spaceXs,
+              start: LegalHubTheme.spaceXs,
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: PasswordStrengthIndicator(value: value.text),
+            ),
+          );
+        },
+      ),
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      PasswordField(
+        controller: _confirm,
+        label: l10n.confirmPasswordLabel,
+        hint: l10n.passwordPlaceholder,
+        validator: (value) =>
+            LegalHubValidators.matches(l10n, _password.text)(value),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceXl),
+    ];
+  }
+
+  List<Widget> _buildSubmit(
+    BuildContext context,
+    AppLocalizations l10n,
+    RecoveryRoutingContext routing,
+  ) {
+    return <Widget>[
+      BlocBuilder<PasswordRecoveryCubit, ViewState<void>>(
+        builder: (BuildContext context, ViewState<void> state) {
+          final bool loading = state is ViewLoading<void>;
+          final bool error = state is ViewError<void>;
+          final ViewState<void> localized = localizeRecoveryError(state, l10n);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              if (error)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    bottom: LegalHubTheme.spaceMd,
+                  ),
+                  child: ViewStateView<void>(
+                    state: localized,
+                    errorFallback: localized is ViewError<void>
+                        ? localized.error.userMessage
+                        : null,
+                    onRetry: () =>
+                        context.read<PasswordRecoveryCubit>().resetToEmpty(),
+                  ),
+                ),
+              LoadingElevatedButton(
+                onPressed: loading ? null : () => _submit(context, routing),
+                label: l10n.resetPasswordButton,
+                loading: loading,
+                icon: Icons.lock_outline,
+                style: authPrimaryButtonStyle(context),
+              ),
+            ],
+          );
+        },
+      ),
+    ];
   }
 
   void _submit(BuildContext context, RecoveryRoutingContext routing) {
