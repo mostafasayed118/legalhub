@@ -6,7 +6,7 @@ import 'package:legalhub/data/seam_failure_mapper.dart';
 enum _Kind { denied, unavailable, unknown, other }
 
 void main() {
-  group('seam failure mapper (RED — Fix 3)', () {
+  group('seam failure mapper (Fix 3)', () {
     const Map<_Kind, FailureCopy> copies = <_Kind, FailureCopy>{
       _Kind.denied: (
         code: 'x_denied',
