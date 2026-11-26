@@ -87,110 +87,124 @@ class _ForgotPasswordEmailScreenState extends State<ForgotPasswordEmailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Center(
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.only(
-                      bottom: LegalHubTheme.spaceXl,
-                    ),
-                    child: const IconHeroBadge(
-                      icon: Icons.lock_reset_outlined,
-                      iconSize: 48,
-                    ),
-                  ),
-                ),
-                Text(
-                  l10n.recoverPasswordTitle,
-                  textAlign: TextAlign.center,
-                  style: text.displaySmall,
-                ),
-                const SizedBox(height: LegalHubTheme.spaceSm),
-                Text(
-                  l10n.recoverPasswordBody,
-                  textAlign: TextAlign.center,
-                  style: text.bodyMedium?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: LegalHubTheme.spaceXl),
-                LegalHubTextField(
-                  controller: _email,
-                  hint: l10n.emailPlaceholder,
-                  prefixIcon: Icons.mail_outline,
-                  keyboardType: TextInputType.emailAddress,
-                  validator: (v) => LegalHubValidators.email(l10n, v),
-                ),
-                const SizedBox(height: LegalHubTheme.spaceLg),
-                BlocBuilder<PasswordRecoveryCubit, ViewState<void>>(
-                  builder: (BuildContext context, ViewState<void> state) {
-                    final bool loading = state is ViewLoading<void>;
-                    final bool error = state is ViewError<void>;
-                    final ViewState<void> localized = localizeRecoveryError(
-                      state,
-                      l10n,
-                    );
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: <Widget>[
-                        if (error)
-                          Padding(
-                            padding: const EdgeInsetsDirectional.only(
-                              bottom: LegalHubTheme.spaceMd,
-                            ),
-                            child: ViewStateView<void>(
-                              state: localized,
-                              errorFallback: localized is ViewError<void>
-                                  ? localized.error.userMessage
-                                  : null,
-                              onRetry: () => context
-                                  .read<PasswordRecoveryCubit>()
-                                  .resetToEmpty(),
-                            ),
-                          ),
-                        ElevatedButton.icon(
-                          onPressed: loading ? null : () => _submit(context),
-                          style: authPrimaryButtonStyle(context),
-                          icon: const DirectionalIcon(
-                            icon: Icons.arrow_forward,
-                            mirroredIcon: Icons.arrow_back,
-                            size: 18,
-                          ),
-                          label: loading
-                              ? const SizedBox.square(
-                                  dimension: 18,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : Text(l10n.sendCodeButton),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-                const SizedBox(height: LegalHubTheme.spaceXl),
-                Center(
-                  child: TextButton.icon(
-                    onPressed: () {
-                      if (context.canPop()) {
-                        context.pop();
-                      } else {
-                        context.go(AppRoutes.signIn);
-                      }
-                    },
-                    icon: const DirectionalIcon(
-                      icon: Icons.arrow_back,
-                      mirroredIcon: Icons.arrow_forward,
-                      size: 18,
-                    ),
-                    label: Text(l10n.backToSignIn),
-                  ),
-                ),
+                ..._buildHeader(l10n, scheme, text),
+                ..._buildFields(context, l10n),
+                ..._buildFooter(context, l10n),
               ],
             ),
           ),
         ),
       ),
     );
+  }
+
+  List<Widget> _buildHeader(
+    AppLocalizations l10n,
+    ColorScheme scheme,
+    TextTheme text,
+  ) {
+    return <Widget>[
+      Center(
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(
+            bottom: LegalHubTheme.spaceXl,
+          ),
+          child: const IconHeroBadge(
+            icon: Icons.lock_reset_outlined,
+            iconSize: 48,
+          ),
+        ),
+      ),
+      Text(
+        l10n.recoverPasswordTitle,
+        textAlign: TextAlign.center,
+        style: text.displaySmall,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      Text(
+        l10n.recoverPasswordBody,
+        textAlign: TextAlign.center,
+        style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceXl),
+    ];
+  }
+
+  List<Widget> _buildFields(BuildContext context, AppLocalizations l10n) {
+    return <Widget>[
+      LegalHubTextField(
+        controller: _email,
+        hint: l10n.emailPlaceholder,
+        prefixIcon: Icons.mail_outline,
+        keyboardType: TextInputType.emailAddress,
+        validator: (v) => LegalHubValidators.email(l10n, v),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceLg),
+      BlocBuilder<PasswordRecoveryCubit, ViewState<void>>(
+        builder: (BuildContext context, ViewState<void> state) {
+          final bool loading = state is ViewLoading<void>;
+          final bool error = state is ViewError<void>;
+          final ViewState<void> localized = localizeRecoveryError(state, l10n);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              if (error)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    bottom: LegalHubTheme.spaceMd,
+                  ),
+                  child: ViewStateView<void>(
+                    state: localized,
+                    errorFallback: localized is ViewError<void>
+                        ? localized.error.userMessage
+                        : null,
+                    onRetry: () =>
+                        context.read<PasswordRecoveryCubit>().resetToEmpty(),
+                  ),
+                ),
+              ElevatedButton.icon(
+                onPressed: loading ? null : () => _submit(context),
+                style: authPrimaryButtonStyle(context),
+                icon: const DirectionalIcon(
+                  icon: Icons.arrow_forward,
+                  mirroredIcon: Icons.arrow_back,
+                  size: 18,
+                ),
+                label: loading
+                    ? const SizedBox.square(
+                        dimension: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.sendCodeButton),
+              ),
+            ],
+          );
+        },
+      ),
+    ];
+  }
+
+  List<Widget> _buildFooter(BuildContext context, AppLocalizations l10n) {
+    return <Widget>[
+      const SizedBox(height: LegalHubTheme.spaceXl),
+      Center(
+        child: TextButton.icon(
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go(AppRoutes.signIn);
+            }
+          },
+          icon: const DirectionalIcon(
+            icon: Icons.arrow_back,
+            mirroredIcon: Icons.arrow_forward,
+            size: 18,
+          ),
+          label: Text(l10n.backToSignIn),
+        ),
+      ),
+    ];
   }
 
   /// [context] must be a builder context below the [BlocProvider] so the
