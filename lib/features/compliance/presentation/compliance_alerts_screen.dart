@@ -48,21 +48,7 @@ class _ComplianceAlertsScreenState extends State<ComplianceAlertsScreen> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final bool localOnly = backendIsLocalOnly;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.alertsTitle),
-        actions: <Widget>[
-          IconButton(
-            icon: const Icon(Icons.search),
-            tooltip: l10n.conflictsCheckEntry,
-            onPressed: () => context.go(AppRoutes.conflictsCheck),
-          ),
-          IconButton(
-            icon: const Icon(Icons.gavel_outlined),
-            tooltip: l10n.conflictsNewDisclosure,
-            onPressed: () => context.go(AppRoutes.conflictsDisclose),
-          ),
-        ],
-      ),
+      appBar: _buildAppBar(context, l10n),
       floatingActionButton: widget.canManage
           ? FloatingActionButton.extended(
               onPressed: _openCreate,
@@ -85,78 +71,95 @@ class _ComplianceAlertsScreenState extends State<ComplianceAlertsScreen> {
                   localOnly: localOnly,
                   onTap: () => _openDetail(alert),
                 ),
-            header: <Widget>[
-              BlocBuilder<ComplianceAlertsCubit, ComplianceAlertsState>(
-                buildWhen:
-                    (
-                      ComplianceAlertsState previous,
-                      ComplianceAlertsState next,
-                    ) => previous.alerts != next.alerts,
-                builder: (BuildContext context, ComplianceAlertsState state) {
-                  final List<ComplianceAlert> loaded = switch (state.alerts) {
-                    ViewSuccess<List<ComplianceAlert>>(
-                      data: final List<ComplianceAlert> alerts,
-                    ) =>
-                      alerts,
-                    _ => const <ComplianceAlert>[],
-                  };
-                  return _AlertsSummary(alerts: loaded);
-                },
-              ),
-              BlocBuilder<ComplianceAlertsCubit, ComplianceAlertsState>(
-                buildWhen:
-                    (
-                      ComplianceAlertsState previous,
-                      ComplianceAlertsState next,
-                    ) => previous.status != next.status,
-                builder: (BuildContext context, ComplianceAlertsState state) {
-                  return AppFilterChips<AlertStatus>(
-                    values: AlertStatus.values,
-                    selected: state.status,
-                    allLabel: l10n.alertsFilterAll,
-                    labelOf: (AlertStatus status) =>
-                        alertStatusLabel(l10n, status),
-                    onSelected: _cubit.setStatus,
-                  );
-                },
-              ),
-              const SizedBox(height: LegalHubTheme.spaceSm),
-              BlocBuilder<ComplianceAlertsCubit, ComplianceAlertsState>(
-                buildWhen:
-                    (
-                      ComplianceAlertsState previous,
-                      ComplianceAlertsState next,
-                    ) => previous.severity != next.severity,
-                builder: (BuildContext context, ComplianceAlertsState state) {
-                  return AppFilterChips<AlertSeverity>(
-                    values: AlertSeverity.values,
-                    selected: state.severity,
-                    allLabel: l10n.alertsFilterAll,
-                    labelOf: (AlertSeverity severity) =>
-                        alertSeverityLabel(l10n, severity),
-                    onSelected: _cubit.setSeverity,
-                  );
-                },
-              ),
-              const SizedBox(height: LegalHubTheme.spaceLg),
-            ],
+            header: _buildHeader(l10n),
             empty: (BuildContext context, ComplianceAlertsState state) =>
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    top: LegalHubTheme.spaceMd,
-                  ),
-                  child: Text(
-                    l10n.alertsEmptyFiltered,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
+                _buildEmpty(context, l10n),
             errorCopy: l10n.alertsError,
             localOnlyNote: localOnly
                 ? l10n.alertsLocalOnlyNote
                 : l10n.alertsStoredNote,
           ),
+    );
+  }
+
+  AppBar _buildAppBar(BuildContext context, AppLocalizations l10n) {
+    return AppBar(
+      title: Text(l10n.alertsTitle),
+      actions: <Widget>[
+        IconButton(
+          icon: const Icon(Icons.search),
+          tooltip: l10n.conflictsCheckEntry,
+          onPressed: () => context.go(AppRoutes.conflictsCheck),
+        ),
+        IconButton(
+          icon: const Icon(Icons.gavel_outlined),
+          tooltip: l10n.conflictsNewDisclosure,
+          onPressed: () => context.go(AppRoutes.conflictsDisclose),
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _buildHeader(AppLocalizations l10n) {
+    return <Widget>[
+      BlocBuilder<ComplianceAlertsCubit, ComplianceAlertsState>(
+        buildWhen:
+            (ComplianceAlertsState previous, ComplianceAlertsState next) =>
+                previous.alerts != next.alerts,
+        builder: (BuildContext context, ComplianceAlertsState state) {
+          final List<ComplianceAlert> loaded = switch (state.alerts) {
+            ViewSuccess<List<ComplianceAlert>>(
+              data: final List<ComplianceAlert> alerts,
+            ) =>
+              alerts,
+            _ => const <ComplianceAlert>[],
+          };
+          return _AlertsSummary(alerts: loaded);
+        },
+      ),
+      BlocBuilder<ComplianceAlertsCubit, ComplianceAlertsState>(
+        buildWhen:
+            (ComplianceAlertsState previous, ComplianceAlertsState next) =>
+                previous.status != next.status,
+        builder: (BuildContext context, ComplianceAlertsState state) {
+          return AppFilterChips<AlertStatus>(
+            values: AlertStatus.values,
+            selected: state.status,
+            allLabel: l10n.alertsFilterAll,
+            labelOf: (AlertStatus status) => alertStatusLabel(l10n, status),
+            onSelected: _cubit.setStatus,
+          );
+        },
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      BlocBuilder<ComplianceAlertsCubit, ComplianceAlertsState>(
+        buildWhen:
+            (ComplianceAlertsState previous, ComplianceAlertsState next) =>
+                previous.severity != next.severity,
+        builder: (BuildContext context, ComplianceAlertsState state) {
+          return AppFilterChips<AlertSeverity>(
+            values: AlertSeverity.values,
+            selected: state.severity,
+            allLabel: l10n.alertsFilterAll,
+            labelOf: (AlertSeverity severity) =>
+                alertSeverityLabel(l10n, severity),
+            onSelected: _cubit.setSeverity,
+          );
+        },
+      ),
+      const SizedBox(height: LegalHubTheme.spaceLg),
+    ];
+  }
+
+  Widget _buildEmpty(BuildContext context, AppLocalizations l10n) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(top: LegalHubTheme.spaceMd),
+      child: Text(
+        l10n.alertsEmptyFiltered,
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
     );
   }
 
