@@ -140,109 +140,139 @@ class _ComplianceAlertDetailSheetState
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Text(
-                labels.alertTitle(alert.title),
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: LegalHubTheme.spaceSm),
-              _stateLine(
-                icon: alertSeverityIcon(alert.severity),
-                label:
-                    '${l10n.alertDetailSeverity}: '
-                    '${alertSeverityLabel(l10n, alert.severity)}',
-              ),
-              const SizedBox(height: LegalHubTheme.spaceXs),
-              _stateLine(
-                icon: alertStatusIcon(alert.status),
-                label: alertStatusLabel(l10n, alert.status),
-              ),
-              const SizedBox(height: LegalHubTheme.spaceMd),
-              Text(
-                '${l10n.alertDetailKind}: '
-                '${alertKindLabel(l10n, alert.kind)}',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: LegalHubTheme.spaceSm),
-              Text(
-                '${l10n.alertDetailCreated}: '
-                '${formatMediumDate(l10n, alert.createdAt.toLocal())}',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              if (alert.dueAt != null)
-                Text(
-                  '${l10n.alertDetailDue}: '
-                  '${formatMediumDate(l10n, alert.dueAt!.toLocal())}',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              if (alert.description != null) ...<Widget>[
-                const SizedBox(height: LegalHubTheme.spaceMd),
-                Text(
-                  l10n.alertDetailDescription,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const SizedBox(height: LegalHubTheme.spaceXs),
-                Text(labels.alertDescription(alert.description!)),
-              ],
-              if (alert.acknowledgedAt != null)
-                _timestampLine(
-                  l10n.alertDetailAcknowledged,
-                  alert.acknowledgedAt!,
-                ),
-              if (alert.resolvedAt != null)
-                _timestampLine(l10n.alertDetailResolved, alert.resolvedAt!),
-              if (_canResolve) ...<Widget>[
-                const SizedBox(height: LegalHubTheme.spaceLg),
-                TextField(
-                  controller: _note,
-                  enabled: !_submitting,
-                  maxLines: 3,
-                  maxLength: kDecisionNoteMaxLength,
-                  decoration: InputDecoration(
-                    labelText: l10n.alertResolveNoteLabel,
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-              ],
-              if (!_submitting) ...<Widget>[
-                const SizedBox(height: LegalHubTheme.spaceLg),
-                OutlinedButton.icon(
-                  onPressed: () =>
-                      showComplianceTakeActionSheet(context, alert: alert),
-                  icon: const Icon(Icons.gavel_outlined),
-                  label: Text(l10n.alertTakeAction),
-                ),
-              ],
-              if (_canAcknowledge) ...<Widget>[
-                const SizedBox(height: LegalHubTheme.spaceLg),
-                OutlinedButton(
-                  onPressed: _submitting ? null : _acknowledge,
-                  child: Text(l10n.alertAcknowledgeAction),
-                ),
-              ],
-              if (_canResolve) ...<Widget>[
-                const SizedBox(height: LegalHubTheme.spaceSm),
-                FilledButton(
-                  onPressed: _submitting ? null : _resolve,
-                  child: _submitting
-                      ? const SizedBox.square(
-                          dimension: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(l10n.alertResolveAction),
-                ),
-              ],
-              if (_actionError != null) ...<Widget>[
-                const SizedBox(height: LegalHubTheme.spaceMd),
-                Text(
-                  alertErrorMessage(l10n, _actionError!),
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-              ],
+              ..._buildHeader(context, l10n, labels, alert),
+              ..._buildDescription(l10n, labels, alert),
+              ..._buildTimestamps(l10n, alert),
+              ..._buildActions(context, l10n),
             ],
           ),
         ),
       ),
     );
+  }
+
+  List<Widget> _buildHeader(
+    BuildContext context,
+    AppLocalizations l10n,
+    DemoLabels labels,
+    ComplianceAlert alert,
+  ) {
+    return <Widget>[
+      Text(
+        labels.alertTitle(alert.title),
+        style: Theme.of(context).textTheme.titleLarge,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      _stateLine(
+        icon: alertSeverityIcon(alert.severity),
+        label:
+            '${l10n.alertDetailSeverity}: '
+            '${alertSeverityLabel(l10n, alert.severity)}',
+      ),
+      const SizedBox(height: LegalHubTheme.spaceXs),
+      _stateLine(
+        icon: alertStatusIcon(alert.status),
+        label: alertStatusLabel(l10n, alert.status),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      Text(
+        '${l10n.alertDetailKind}: ${alertKindLabel(l10n, alert.kind)}',
+        style: Theme.of(context).textTheme.bodyMedium,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      Text(
+        '${l10n.alertDetailCreated}: '
+        '${formatMediumDate(l10n, alert.createdAt.toLocal())}',
+        style: Theme.of(context).textTheme.bodyMedium,
+      ),
+      if (alert.dueAt != null)
+        Text(
+          '${l10n.alertDetailDue}: '
+          '${formatMediumDate(l10n, alert.dueAt!.toLocal())}',
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+    ];
+  }
+
+  List<Widget> _buildDescription(
+    AppLocalizations l10n,
+    DemoLabels labels,
+    ComplianceAlert alert,
+  ) {
+    if (alert.description == null) {
+      return const <Widget>[];
+    }
+    return <Widget>[
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      Text(
+        l10n.alertDetailDescription,
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceXs),
+      Text(labels.alertDescription(alert.description!)),
+    ];
+  }
+
+  List<Widget> _buildTimestamps(AppLocalizations l10n, ComplianceAlert alert) {
+    return <Widget>[
+      if (alert.acknowledgedAt != null)
+        _timestampLine(l10n.alertDetailAcknowledged, alert.acknowledgedAt!),
+      if (alert.resolvedAt != null)
+        _timestampLine(l10n.alertDetailResolved, alert.resolvedAt!),
+    ];
+  }
+
+  List<Widget> _buildActions(BuildContext context, AppLocalizations l10n) {
+    return <Widget>[
+      if (_canResolve) ...<Widget>[
+        const SizedBox(height: LegalHubTheme.spaceLg),
+        TextField(
+          controller: _note,
+          enabled: !_submitting,
+          maxLines: 3,
+          maxLength: kDecisionNoteMaxLength,
+          decoration: InputDecoration(
+            labelText: l10n.alertResolveNoteLabel,
+            border: const OutlineInputBorder(),
+          ),
+        ),
+      ],
+      if (!_submitting) ...<Widget>[
+        const SizedBox(height: LegalHubTheme.spaceLg),
+        OutlinedButton.icon(
+          onPressed: () =>
+              showComplianceTakeActionSheet(context, alert: widget.alert),
+          icon: const Icon(Icons.gavel_outlined),
+          label: Text(l10n.alertTakeAction),
+        ),
+      ],
+      if (_canAcknowledge) ...<Widget>[
+        const SizedBox(height: LegalHubTheme.spaceLg),
+        OutlinedButton(
+          onPressed: _submitting ? null : _acknowledge,
+          child: Text(l10n.alertAcknowledgeAction),
+        ),
+      ],
+      if (_canResolve) ...<Widget>[
+        const SizedBox(height: LegalHubTheme.spaceSm),
+        FilledButton(
+          onPressed: _submitting ? null : _resolve,
+          child: _submitting
+              ? const SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(l10n.alertResolveAction),
+        ),
+      ],
+      if (_actionError != null) ...<Widget>[
+        const SizedBox(height: LegalHubTheme.spaceMd),
+        Text(
+          alertErrorMessage(l10n, _actionError!),
+          style: TextStyle(color: Theme.of(context).colorScheme.error),
+        ),
+      ],
+    ];
   }
 
   Widget _stateLine({required IconData icon, required String label}) {
