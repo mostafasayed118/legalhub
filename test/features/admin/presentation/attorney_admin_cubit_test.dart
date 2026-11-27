@@ -27,11 +27,15 @@ class _ControllableGateway implements AttorneyAdminGateway {
   final List<Completer<Result<List<Attorney>>>> _reads =
       <Completer<Result<List<Attorney>>>>[];
   int fetchCalls = 0;
+  bool throwOnFetch = false;
   AppError? writeError;
 
   @override
   Future<Result<List<Attorney>>> fetchAll() {
     fetchCalls += 1;
+    if (throwOnFetch) {
+      throw StateError('test fetch throw');
+    }
     final Completer<Result<List<Attorney>>> completer =
         Completer<Result<List<Attorney>>>();
     _reads.add(completer);
@@ -264,4 +268,26 @@ void main() {
       await subscription.cancel();
     },
   );
+
+  test('after a throwing fetch, a subsequent load is not ignored', () async {
+    gateway.throwOnFetch = true;
+    await expectLater(cubit.load(), throwsA(isA<StateError>()));
+    expect(gateway.fetchCalls, 1);
+
+    gateway.throwOnFetch = false;
+    final Future<void> second = cubit.load();
+    expect(
+      gateway.fetchCalls,
+      2,
+      reason: 'the in-flight guard must be released after a throw',
+    );
+
+    await gateway.completeRead(
+      Result<List<Attorney>>.success(<Attorney>[
+        _attorney('77777777-7777-4777-8777-777777777777', 'Mona Kamal'),
+      ]),
+    );
+    await second;
+    expect(cubit.state.attorneys, isA<ViewSuccess<List<Attorney>>>());
+  });
 }
