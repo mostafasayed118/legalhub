@@ -50,6 +50,77 @@ class _ComposerState extends State<_Composer> {
     );
   }
 
+  Widget _buildInputRow(
+    BuildContext context,
+    AppLocalizations l10n,
+    MessageThreadDetailState state,
+  ) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: <Widget>[
+        Expanded(
+          child: TextField(
+            controller: _controller,
+            focusNode: _focusNode,
+            minLines: 1,
+            maxLines: 4,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              hintText: l10n.messageComposerHint,
+              border: OutlineInputBorder(
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(LegalHubTheme.radiusLg),
+                ),
+              ),
+              contentPadding: const EdgeInsetsDirectional.symmetric(
+                horizontal: LegalHubTheme.spaceMd,
+                vertical: LegalHubTheme.spaceSm,
+              ),
+            ),
+            onSubmitted: (_) => _send(context),
+          ),
+        ),
+        const SizedBox(width: LegalHubTheme.spaceSm),
+        // Only the send affordance listens to the draft text:
+        // typing rebuilds this button, not the composer or the
+        // thread list.
+        ValueListenableBuilder<TextEditingValue>(
+          valueListenable: _controller,
+          builder:
+              (BuildContext context, TextEditingValue value, Widget? child) {
+                final bool canSend =
+                    value.text.trim().isNotEmpty && !state.sending;
+                return IconButton.filled(
+                  onPressed: canSend ? () => _send(context) : null,
+                  tooltip: l10n.messageSend,
+                  icon: state.sending
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.send),
+                );
+              },
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _buildSendError(
+    ColorScheme scheme,
+    TextTheme text,
+    String? errorMessage,
+  ) {
+    if (errorMessage == null) {
+      return const <Widget>[];
+    }
+    return <Widget>[
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      Text(errorMessage, style: text.bodySmall?.copyWith(color: scheme.error)),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
@@ -83,69 +154,14 @@ class _ComposerState extends State<_Composer> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: <Widget>[
-                    Expanded(
-                      child: TextField(
-                        controller: _controller,
-                        focusNode: _focusNode,
-                        minLines: 1,
-                        maxLines: 4,
-                        textCapitalization: TextCapitalization.sentences,
-                        decoration: InputDecoration(
-                          hintText: l10n.messageComposerHint,
-                          border: OutlineInputBorder(
-                            borderRadius: const BorderRadius.all(
-                              Radius.circular(LegalHubTheme.radiusLg),
-                            ),
-                          ),
-                          contentPadding: const EdgeInsetsDirectional.symmetric(
-                            horizontal: LegalHubTheme.spaceMd,
-                            vertical: LegalHubTheme.spaceSm,
-                          ),
-                        ),
-                        onSubmitted: (_) => _send(context),
-                      ),
-                    ),
-                    const SizedBox(width: LegalHubTheme.spaceSm),
-                    // Only the send affordance listens to the draft text:
-                    // typing rebuilds this button, not the composer or the
-                    // thread list.
-                    ValueListenableBuilder<TextEditingValue>(
-                      valueListenable: _controller,
-                      builder:
-                          (
-                            BuildContext context,
-                            TextEditingValue value,
-                            Widget? child,
-                          ) {
-                            final bool canSend =
-                                value.text.trim().isNotEmpty && !state.sending;
-                            return IconButton.filled(
-                              onPressed: canSend ? () => _send(context) : null,
-                              tooltip: l10n.messageSend,
-                              icon: state.sending
-                                  ? const SizedBox(
-                                      width: 18,
-                                      height: 18,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                      ),
-                                    )
-                                  : const Icon(Icons.send),
-                            );
-                          },
-                    ),
-                  ],
+                _buildInputRow(context, l10n, state),
+                ..._buildSendError(
+                  scheme,
+                  text,
+                  state.sendError == null
+                      ? null
+                      : messageSendErrorMessage(l10n, state.sendError!),
                 ),
-                if (state.sendError != null) ...<Widget>[
-                  const SizedBox(height: LegalHubTheme.spaceSm),
-                  Text(
-                    messageSendErrorMessage(l10n, state.sendError!),
-                    style: text.bodySmall?.copyWith(color: scheme.error),
-                  ),
-                ],
               ],
             ),
           ),
