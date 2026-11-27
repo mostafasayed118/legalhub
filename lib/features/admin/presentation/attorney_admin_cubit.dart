@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:legalhub/core/errors/app_error.dart';
-import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/list_load_mixin.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/discovery/domain/attorney.dart';
 import 'package:legalhub/features/discovery/domain/attorney_admin_gateway.dart';
@@ -15,40 +15,30 @@ import 'attorney_admin_state.dart';
 /// typed [AppError] stays on [AttorneyAdminState.actionError] for the form to
 /// render. The server re-asserts the owner gate, so a denial is rendered as
 /// the unauthorized arm, never an empty success.
-class AttorneyAdminCubit extends Cubit<AttorneyAdminState> {
+class AttorneyAdminCubit extends Cubit<AttorneyAdminState>
+    with ListLoadMixin<Attorney, AttorneyAdminState> {
   AttorneyAdminCubit(this._gateway) : super(const AttorneyAdminState());
 
   final AttorneyAdminGateway _gateway;
-  bool _loading = false;
 
-  Future<void> load() async {
-    if (isClosed || _loading) {
-      return;
-    }
-    _loading = true;
-    if (state.attorneys is! ViewLoading<List<Attorney>>) {
-      emit(state.copyWith(attorneys: const ViewLoading<List<Attorney>>()));
-    }
-    final Result<List<Attorney>> result = await _gateway.fetchAll();
-    _loading = false;
-    if (isClosed) {
-      return;
-    }
-    switch (result) {
-      case Success<List<Attorney>>(value: final List<Attorney> attorneys):
-        emit(
-          state.copyWith(
-            attorneys: attorneys.isEmpty
-                ? const ViewEmpty<List<Attorney>>()
-                : ViewSuccess<List<Attorney>>(attorneys),
-            clearActionError: true,
-          ),
-        );
-      case Failure<List<Attorney>>(error: final AppError error):
-        emit(
-          state.copyWith(attorneys: viewStateForFailure<List<Attorney>>(error)),
-        );
-    }
+  @override
+  ViewState<List<Attorney>> viewOf(AttorneyAdminState state) => state.attorneys;
+
+  @override
+  AttorneyAdminState withView(
+    AttorneyAdminState state,
+    ViewState<List<Attorney>> view,
+  ) {
+    return state.copyWith(
+      attorneys: view,
+      clearActionError:
+          view is ViewSuccess<List<Attorney>> ||
+          view is ViewEmpty<List<Attorney>>,
+    );
+  }
+
+  Future<void> load() {
+    return loadList(fetch: _gateway.fetchAll, dedupeInFlight: true);
   }
 
   Future<bool> create(AttorneyDraft draft) {
