@@ -69,6 +69,47 @@ class _ControllableGateway implements AttorneyAdminGateway {
   }
 }
 
+/// Resolves reads immediately and counts them, so a cache hit is provable as
+/// an unchanged [fetches] count (the cache tests' spy shape).
+class _CountingGateway implements AttorneyAdminGateway {
+  _CountingGateway({this.rows = const <Attorney>[]});
+
+  final List<Attorney> rows;
+  int fetches = 0;
+  AppError? readError;
+  AppError? writeError;
+
+  @override
+  Future<Result<List<Attorney>>> fetchAll() async {
+    fetches += 1;
+    final AppError? error = readError;
+    return error == null
+        ? Result<List<Attorney>>.success(rows)
+        : Result<List<Attorney>>.failure(error);
+  }
+
+  @override
+  Future<Result<String>> create(AttorneyDraft draft) async {
+    return writeError == null
+        ? const Result<String>.success('created-id')
+        : Result<String>.failure(writeError!);
+  }
+
+  @override
+  Future<Result<void>> update(String id, AttorneyDraft draft) async {
+    return writeError == null
+        ? const Result<void>.success(null)
+        : Result<void>.failure(writeError!);
+  }
+
+  @override
+  Future<Result<void>> deactivate(String id) async {
+    return writeError == null
+        ? const Result<void>.success(null)
+        : Result<void>.failure(writeError!);
+  }
+}
+
 Attorney _attorney(String id, String name) => Attorney(
   id: id,
   name: name,
@@ -99,29 +140,6 @@ void main() {
 
   Future<void> settle() => Future<void>.delayed(Duration.zero);
 
-  Future<void> seedLoaded() async {
-    final Future<void> load = cubit.load();
-    await settle();
-    await gateway.completeRead(
-      Result<List<Attorney>>.success(<Attorney>[
-        _attorney('11111111-1111-4111-8111-111111111111', 'Layla Mansour'),
-      ]),
-    );
-    await load;
-    expect(cubit.state.attorneys, isA<ViewSuccess<List<Attorney>>>());
-  }
-
-  Future<AppError> seedActionError() async {
-    await seedLoaded();
-    gateway.writeError = _writeFailed;
-    final bool landed = await cubit.create(
-      const AttorneyDraft(displayName: 'New Attorney'),
-    );
-    expect(landed, isFalse);
-    expect(cubit.state.actionError, _writeFailed);
-    return _writeFailed;
-  }
-
   test('a second load while one is in flight is ignored (dedupe)', () async {
     final Future<void> first = cubit.load();
     await settle();
@@ -148,96 +166,111 @@ void main() {
   test(
     'the loading emit does not clear a previously set actionError',
     () async {
-      final AppError actionError = await seedActionError();
-
-      final Future<void> load = cubit.load();
-      await settle();
-
-      expect(cubit.state.attorneys, isA<ViewLoading<List<Attorney>>>());
-      expect(cubit.state.actionError, actionError);
-
-      await gateway.completeRead(
-        Result<List<Attorney>>.success(<Attorney>[
+      final _CountingGateway spy = _CountingGateway(
+        rows: <Attorney>[
           _attorney('33333333-3333-4333-8333-333333333333', 'Nour Adel'),
-        ]),
+        ],
       );
-      await load;
+      final AttorneyAdminCubit subject = AttorneyAdminCubit(spy);
+      addTearDown(subject.close);
+
+      await subject.load();
+      spy.writeError = _writeFailed;
+      await subject.create(const AttorneyDraft(displayName: 'New Attorney'));
+      expect(subject.state.actionError, _writeFailed);
+
+      final List<AttorneyAdminState> seen = <AttorneyAdminState>[];
+      final StreamSubscription<AttorneyAdminState> subscription = subject.stream
+          .listen(seen.add);
+      await subject.load();
+      await subscription.cancel();
+
+      expect(spy.fetches, 1, reason: 'the second load is served from cache');
+      final AttorneyAdminState loading = seen.firstWhere(
+        (AttorneyAdminState state) =>
+            state.attorneys is ViewLoading<List<Attorney>>,
+      );
+      expect(loading.actionError, _writeFailed);
     },
   );
 
   test('an empty success clears the action error', () async {
-    await seedActionError();
+    final _CountingGateway spy = _CountingGateway();
+    final AttorneyAdminCubit subject = AttorneyAdminCubit(spy);
+    addTearDown(subject.close);
 
-    final Future<void> load = cubit.load();
-    await settle();
-    await gateway.completeRead(
-      Result<List<Attorney>>.success(const <Attorney>[]),
-    );
-    await load;
+    await subject.load();
+    expect(subject.state.attorneys, isA<ViewEmpty<List<Attorney>>>());
 
-    expect(cubit.state.attorneys, isA<ViewEmpty<List<Attorney>>>());
-    expect(cubit.state.actionError, isNull);
+    spy.writeError = _writeFailed;
+    await subject.create(const AttorneyDraft(displayName: 'New Attorney'));
+    expect(subject.state.actionError, _writeFailed);
+
+    await subject.load();
+    expect(spy.fetches, 1, reason: 'the cached empty success is served');
+    expect(subject.state.attorneys, isA<ViewEmpty<List<Attorney>>>());
+    expect(subject.state.actionError, isNull);
   });
 
   test(
     'a failure maps through viewStateForFailure and preserves the action error',
     () async {
-      final AppError actionError = await seedActionError();
+      final _CountingGateway spy = _CountingGateway(
+        rows: <Attorney>[
+          _attorney('33333333-3333-4333-8333-333333333333', 'Nour Adel'),
+        ],
+      );
+      final AttorneyAdminCubit subject = AttorneyAdminCubit(spy);
+      addTearDown(subject.close);
 
-      final Future<void> load = cubit.load();
-      await settle();
-      await gateway.completeRead(const Result<List<Attorney>>.failure(_denied));
-      await load;
+      spy.writeError = _writeFailed;
+      await subject.create(const AttorneyDraft(displayName: 'New Attorney'));
+      expect(subject.state.actionError, _writeFailed);
+
+      spy.writeError = null;
+      spy.readError = _denied;
+      await subject.load();
 
       expect(
-        cubit.state.attorneys,
+        subject.state.attorneys,
         viewStateForFailure<List<Attorney>>(_denied),
       );
-      expect(cubit.state.attorneys, isA<ViewUnauthorized<List<Attorney>>>());
-      expect(cubit.state.actionError, actionError);
+      expect(subject.state.attorneys, isA<ViewUnauthorized<List<Attorney>>>());
+      expect(subject.state.actionError, _writeFailed);
+
+      // A failed page is never cached: the next success is fetched once and
+      // then served from memory.
+      spy.readError = null;
+      await subject.load();
+      await subject.load();
+      expect(spy.fetches, 2);
     },
   );
 
   test('the loading emit happens before the fetch resolves, and only when '
       'attorneys is not already ViewLoading', () async {
+    final _CountingGateway spy = _CountingGateway(
+      rows: <Attorney>[
+        _attorney('44444444-4444-4444-8444-444444444444', 'Hana Samir'),
+      ],
+    );
+    final AttorneyAdminCubit subject = AttorneyAdminCubit(spy);
+    addTearDown(subject.close);
     final List<ViewState<List<Attorney>>> seen = <ViewState<List<Attorney>>>[];
-    final StreamSubscription<AttorneyAdminState> subscription = cubit.stream
+    final StreamSubscription<AttorneyAdminState> subscription = subject.stream
         .listen((AttorneyAdminState state) => seen.add(state.attorneys));
 
-    expect(cubit.state, const AttorneyAdminState());
-    expect(cubit.state.attorneys, isA<ViewLoading<List<Attorney>>>());
+    expect(subject.state.attorneys, isA<ViewLoading<List<Attorney>>>());
 
-    final Future<void> first = cubit.load();
-    await settle();
-    expect(
-      seen,
-      isEmpty,
-      reason: 'the initial ViewLoading state is not re-emitted',
-    );
-
-    await gateway.completeRead(
-      Result<List<Attorney>>.success(<Attorney>[
-        _attorney('44444444-4444-4444-8444-444444444444', 'Hana Samir'),
-      ]),
-    );
-    await first;
+    await subject.load();
+    expect(seen.length, 1, reason: 'the initial ViewLoading is not re-emitted');
     expect(seen.single, isA<ViewSuccess<List<Attorney>>>());
 
-    final Future<void> second = cubit.load();
-    await settle();
-    expect(
-      seen.last,
-      isA<ViewLoading<List<Attorney>>>(),
-      reason: 'a non-loading state flips to loading before the fetch resolves',
-    );
-
-    await gateway.completeRead(
-      Result<List<Attorney>>.success(<Attorney>[
-        _attorney('55555555-5555-4555-8555-555555555555', 'Tarek Nabil'),
-      ]),
-    );
-    await second;
-    expect(seen.last, isA<ViewSuccess<List<Attorney>>>());
+    await subject.load();
+    expect(spy.fetches, 1, reason: 'the second load is served from cache');
+    expect(seen.length, 3);
+    expect(seen[1], isA<ViewLoading<List<Attorney>>>());
+    expect(seen[2], isA<ViewSuccess<List<Attorney>>>());
 
     await subscription.cancel();
   });
