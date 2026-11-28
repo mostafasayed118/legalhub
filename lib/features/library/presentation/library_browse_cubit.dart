@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/library/domain/legal_document.dart';
 import 'package:legalhub/features/library/domain/legal_enums.dart';
@@ -17,6 +19,18 @@ class LibraryBrowseCubit extends Cubit<LibraryBrowseState>
   LibraryBrowseCubit(this._gateway) : super(const LibraryBrowseState());
 
   final LibraryGateway _gateway;
+
+  /// 45 s bounds cross-device staleness while serving a re-navigation from
+  /// memory (the approvals reference). The category chip is the only
+  /// server-side filter and is part of the key.
+  final ListReadCache<Result<List<LegalDocument>>> _cache =
+      ListReadCache<Result<List<LegalDocument>>>();
+
+  @override
+  ListReadCache<Result<List<LegalDocument>>>? get listCache => _cache;
+
+  @override
+  String? get listCacheKey => 'library_browse:$state.category';
 
   /// The category the current list was fetched with, so a settled load can
   /// detect that the chip moved on while it was in flight.
