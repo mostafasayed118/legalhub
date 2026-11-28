@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/documents/domain/document.dart';
 import 'package:legalhub/features/documents/domain/document_gateway.dart';
@@ -18,6 +20,17 @@ class DocumentCubit extends Cubit<DocumentState>
   DocumentCubit(this._gateway) : super(const DocumentState());
 
   final DocumentGateway _gateway;
+
+  /// 45 s bounds cross-device staleness while serving a re-navigation from
+  /// memory (the approvals reference).
+  final ListReadCache<Result<List<Document>>> _cache =
+      ListReadCache<Result<List<Document>>>();
+
+  @override
+  ListReadCache<Result<List<Document>>>? get listCache => _cache;
+
+  @override
+  String? get listCacheKey => 'document';
 
   @override
   ViewState<List<Document>> viewOf(DocumentState state) => state.documents;

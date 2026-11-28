@@ -6,6 +6,7 @@ import 'package:legalhub/app/legalhub_motion.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/practice_area.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/discovery/domain/attorney.dart';
@@ -30,6 +31,18 @@ class DiscoveryCubit extends Cubit<DiscoveryState>
   static const Duration searchDebounce = LegalHubMotion.debounce;
 
   final AttorneyGateway _gateway;
+
+  /// 45 s bounds cross-device staleness while serving a re-navigation from
+  /// memory (the approvals reference). The key carries the server-side
+  /// query verbatim (trimmed exactly as the fetch does).
+  final ListReadCache<Result<List<Attorney>>> _cache =
+      ListReadCache<Result<List<Attorney>>>();
+
+  @override
+  ListReadCache<Result<List<Attorney>>>? get listCache => _cache;
+
+  @override
+  String? get listCacheKey => 'discovery:${state.query.trim()}';
 
   /// In-flight guards. The initial list state IS loading, so a naive
   /// `if (loading) return` would abort the first load — these flags
