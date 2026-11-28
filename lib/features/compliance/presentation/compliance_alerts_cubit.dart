@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:legalhub/core/errors/app_error.dart';
+import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/compliance/domain/compliance_alert.dart';
 import 'package:legalhub/features/compliance/domain/compliance_gateway.dart';
@@ -24,6 +26,25 @@ class ComplianceAlertsCubit extends Cubit<ComplianceAlertsState>
   final ComplianceAlertsGateway _gateway;
 
   final WriteGate _writeGate = WriteGate();
+
+  /// 45 s bounds cross-device staleness while serving a re-navigation from
+  /// memory (the approvals reference).
+  final ListReadCache<Result<List<ComplianceAlert>>> _cache =
+      ListReadCache<Result<List<ComplianceAlert>>>();
+
+  @override
+  ListReadCache<Result<List<ComplianceAlert>>>? get listCache => _cache;
+
+  @override
+  String? get listCacheKey =>
+      'compliance:${state.status?.name ?? 'all'}:'
+      '${state.severity?.name ?? 'all'}';
+
+  /// Own writes must never be served from the pre-write page.
+  Future<void> _reloadAfterWrite() async {
+    _cache.invalidateAll();
+    await load();
+  }
 
   @override
   ViewState<List<ComplianceAlert>> viewOf(ComplianceAlertsState state) =>
@@ -77,7 +98,7 @@ class ComplianceAlertsCubit extends Cubit<ComplianceAlertsState>
           dueAt: draft.dueAt,
         ),
       ),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 
@@ -87,7 +108,7 @@ class ComplianceAlertsCubit extends Cubit<ComplianceAlertsState>
     return _writeGate.run<void>(
       isClosed: () => isClosed,
       write: () => _gateway.acknowledge(id),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 
@@ -97,7 +118,7 @@ class ComplianceAlertsCubit extends Cubit<ComplianceAlertsState>
     return _writeGate.run<void>(
       isClosed: () => isClosed,
       write: () => _gateway.resolve(id, note: trimOrNull(note)),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 }

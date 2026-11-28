@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/library/domain/library_user_data_gateway.dart';
 import 'package:legalhub/features/library/domain/reading_history_entry.dart';
@@ -15,6 +16,17 @@ class LibraryHistoryCubit extends Cubit<LibraryHistoryState>
   LibraryHistoryCubit(this._gateway) : super(const LibraryHistoryState());
 
   final LibraryUserDataGateway _gateway;
+
+  /// 45 s bounds cross-device staleness while serving a re-navigation from
+  /// memory (the approvals reference).
+  final ListReadCache<Result<List<ReadingHistoryEntry>>> _cache =
+      ListReadCache<Result<List<ReadingHistoryEntry>>>();
+
+  @override
+  ListReadCache<Result<List<ReadingHistoryEntry>>>? get listCache => _cache;
+
+  @override
+  String? get listCacheKey => 'library_history';
 
   @override
   ViewState<List<ReadingHistoryEntry>> viewOf(LibraryHistoryState state) =>
@@ -43,6 +55,7 @@ class LibraryHistoryCubit extends Cubit<LibraryHistoryState>
     }
     switch (result) {
       case Success<int>():
+        _cache.invalidateAll();
         emit(
           state.copyWith(
             clearing: false,
