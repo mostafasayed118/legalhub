@@ -263,10 +263,12 @@ void main() {
     expect(subject.state.attorneys, isA<ViewLoading<List<Attorney>>>());
 
     await subject.load();
+    await settle();
     expect(seen.length, 1, reason: 'the initial ViewLoading is not re-emitted');
     expect(seen.single, isA<ViewSuccess<List<Attorney>>>());
 
     await subject.load();
+    await settle();
     expect(spy.fetches, 1, reason: 'the second load is served from cache');
     expect(seen.length, 3);
     expect(seen[1], isA<ViewLoading<List<Attorney>>>());
