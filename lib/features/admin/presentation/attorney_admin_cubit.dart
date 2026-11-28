@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:legalhub/core/errors/app_error.dart';
+import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/discovery/domain/attorney.dart';
 import 'package:legalhub/features/discovery/domain/attorney_admin_gateway.dart';
@@ -20,6 +22,17 @@ class AttorneyAdminCubit extends Cubit<AttorneyAdminState>
   AttorneyAdminCubit(this._gateway) : super(const AttorneyAdminState());
 
   final AttorneyAdminGateway _gateway;
+
+  /// 45 s bounds cross-device staleness while serving a re-navigation from
+  /// memory (the approvals reference).
+  final ListReadCache<Result<List<Attorney>>> _cache =
+      ListReadCache<Result<List<Attorney>>>();
+
+  @override
+  ListReadCache<Result<List<Attorney>>>? get listCache => _cache;
+
+  @override
+  String? get listCacheKey => 'attorney_admin';
 
   @override
   ViewState<List<Attorney>> viewOf(AttorneyAdminState state) => state.attorneys;
@@ -69,6 +82,7 @@ class AttorneyAdminCubit extends Cubit<AttorneyAdminState>
       return false;
     }
     emit(state.copyWith(pending: false));
+    _cache.invalidateAll();
     await load();
     return true;
   }
