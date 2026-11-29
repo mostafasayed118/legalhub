@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/matters/domain/matter.dart';
 import 'package:legalhub/features/matters/domain/matter_gateway.dart';
@@ -28,6 +29,23 @@ class VideoCubit extends Cubit<VideoState>
   final MatterGateway _matterGateway;
 
   final WriteGate _writeGate = WriteGate();
+
+  /// 45 s bounds cross-device staleness while serving a re-navigation from
+  /// memory (the approvals reference).
+  final ListReadCache<Result<List<VideoSession>>> _cache =
+      ListReadCache<Result<List<VideoSession>>>();
+
+  @override
+  ListReadCache<Result<List<VideoSession>>>? get listCache => _cache;
+
+  @override
+  String? get listCacheKey => 'video';
+
+  /// Own writes must never be served from the pre-write page.
+  Future<void> _reloadAfterWrite() async {
+    _cache.invalidateAll();
+    await load();
+  }
 
   @override
   ViewState<List<VideoSession>> viewOf(VideoState state) => state.sessions;
@@ -57,7 +75,7 @@ class VideoCubit extends Cubit<VideoState>
         bookingId: trimOrNull(bookingId),
         scheduledAt: scheduledAt,
       ),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 
@@ -66,7 +84,7 @@ class VideoCubit extends Cubit<VideoState>
     return _writeGate.run<void>(
       isClosed: () => isClosed,
       write: () => _gateway.end(id),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 

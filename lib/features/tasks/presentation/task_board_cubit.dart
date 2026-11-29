@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/organizations/organization_gateway.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/matters/domain/matter.dart';
@@ -39,6 +40,18 @@ class TaskBoardCubit extends Cubit<TaskBoardState>
   final OrganizationGateway _organizationGateway;
 
   final WriteGate _writeGate = WriteGate();
+
+  /// 45 s bounds cross-device staleness while serving a re-navigation from
+  /// memory (the approvals reference). Every own write patches the returned
+  /// row in place, so a success must invalidate before the next read.
+  final ListReadCache<Result<List<TaskItem>>> _cache =
+      ListReadCache<Result<List<TaskItem>>>();
+
+  @override
+  ListReadCache<Result<List<TaskItem>>>? get listCache => _cache;
+
+  @override
+  String? get listCacheKey => 'task_board';
 
   @override
   ViewState<List<TaskItem>> viewOf(TaskBoardState state) => state.tasks;
@@ -130,6 +143,7 @@ class TaskBoardCubit extends Cubit<TaskBoardState>
         onSuccess: () async {
           final Result<TaskItem>? result = writeResult;
           if (result is Success<TaskItem>) {
+            _cache.invalidateAll();
             emit(
               state.copyWith(
                 tasks: _patchedTasks(result.value),
