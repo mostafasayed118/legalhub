@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:legalhub/core/admin/platform_admin_gateway.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/shared/state/write_gate.dart';
 part 'platform_admin_state.dart';
 part 'platform_admin_cubit_base.dart';
@@ -27,6 +28,20 @@ class PlatformAdminCubit extends _PlatformAdminCubitBase
   PlatformAdminCubit(super._gateway);
 
   final WriteGate _writeGate = WriteGate();
+
+  /// 45 s caches for the two metadata lists, keyed separately by family.
+  /// An own action invalidates both before the reload; failures are never
+  /// cached, so a denial stays retryable.
+  final ListReadCache<OrgOutcome<List<OrganizationSummary>>> _orgsCache =
+      ListReadCache<OrgOutcome<List<OrganizationSummary>>>();
+  final ListReadCache<OrgOutcome<List<OrgMember>>> _membersCache =
+      ListReadCache<OrgOutcome<List<OrgMember>>>();
+
+  Future<void> _reloadAfterWrite() async {
+    _orgsCache.invalidateAll();
+    _membersCache.invalidateAll();
+    await load();
+  }
 
   /// Loads both metadata lists in parallel. A `denied` response from either
   /// list becomes [PlatformAdminDenied] — never empty success (AC-7). The
@@ -60,8 +75,16 @@ class PlatformAdminCubit extends _PlatformAdminCubitBase
       OrgOutcome<List<OrganizationSummary>> orgs,
       OrgOutcome<List<OrgMember>> members,
     ) = await (
-      _gateway.listOrganizations(),
-      _gateway.listMembers(),
+      _orgsCache.read(
+        'platform_admin:orgs',
+        _gateway.listOrganizations,
+        shouldCache: (value) => value is OrgSuccess<List<OrganizationSummary>>,
+      ),
+      _membersCache.read(
+        'platform_admin:members',
+        _gateway.listMembers,
+        shouldCache: (value) => value is OrgSuccess<List<OrgMember>>,
+      ),
     ).wait;
     if (isClosed) {
       return;
@@ -193,7 +216,7 @@ class PlatformAdminCubit extends _PlatformAdminCubitBase
             );
         }
       },
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
     if (isClosed) {
       return null;

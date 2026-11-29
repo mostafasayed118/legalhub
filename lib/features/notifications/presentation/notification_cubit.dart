@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/notifications/domain/notification.dart';
 import 'package:legalhub/features/notifications/domain/notification_gateway.dart';
@@ -34,6 +35,12 @@ class NotificationCubit extends Cubit<NotificationState> {
   late final LoadVisibleNotifications _visibleNotifications =
       LoadVisibleNotifications(_prefsStore);
 
+  /// 45 s bounds cross-device staleness while serving a re-navigation from
+  /// memory. The second async visibility step runs after the cached read,
+  /// so only the raw gateway list is cached; failures are never cached.
+  final ListReadCache<Result<List<Notification>>> _cache =
+      ListReadCache<Result<List<Notification>>>();
+
   /// In-flight guard. The initial state IS loading (like [BillingCubit.load]'s
   /// contract), so the flag — not a state check — distinguishes "loading in
   /// flight" from "not loaded yet"; duplicate calls while a load is in
@@ -61,8 +68,11 @@ class NotificationCubit extends Cubit<NotificationState> {
         ),
       );
     }
-    final Result<List<Notification>> result = await _gateway
-        .fetchNotifications();
+    final Result<List<Notification>> result = await _cache.read(
+      'notifications',
+      _gateway.fetchNotifications,
+      shouldCache: (value) => value is Success<List<Notification>>,
+    );
     _loading = false;
     if (isClosed) {
       return;
@@ -138,6 +148,7 @@ class NotificationCubit extends Cubit<NotificationState> {
     }
     switch (result) {
       case Success<int>():
+        _cache.invalidate('notifications');
         _flipReadLocal(id);
       case Failure<int>(error: final AppError error):
         emit(state.copyWith(actionError: error));
