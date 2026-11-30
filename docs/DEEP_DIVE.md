@@ -56,8 +56,8 @@ SELECT-only grant, RPC-only writes, and no platform-owner access at all.
   collection stays disabled until the Paymob secrets and a dated D-11 exception
   are in place. `research-analyze` and `video-token` are deployed but return
   `provider_not_configured` until `RIVER_*` / `LIVEKIT_*` are added.
-- **Quality gates** — 2167 test declarations (2163 at runtime, 10 skipped
-  capture/golden-only), analyzer-clean, `dart format` pinned to the
+- **Quality gates** — 2480 test declarations (2508 at runtime, 12 skipped
+  capture-only), analyzer-clean, `dart format` pinned to the
   CI toolchain, a hash-pinned governance ledger (`scripts/verify_ledger.sh`)
   reconciling docs claims against the git object database, and
   `docs/audit/LegalHub_AUDIT_2026-09-21.md` as the running build journal.
