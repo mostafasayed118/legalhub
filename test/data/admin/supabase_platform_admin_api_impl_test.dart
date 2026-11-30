@@ -36,7 +36,7 @@ void main() {
       });
     });
 
-    test('listOrganizations calls the RPC with no params', () async {
+    test('listOrganizations sends the 200/0 page window', () async {
       data['list_organizations_metadata'] = <dynamic>[
         <String, dynamic>{'organization_id': 'org-1'},
         'not-a-map',
@@ -45,10 +45,10 @@ void main() {
       final List<Map<String, dynamic>> rows = await api.listOrganizations();
 
       expect(rows, hasLength(1));
-      expect(calls, <String>['list_organizations_metadata']);
+      expect(calls, <String>['list_organizations_metadata:200,0']);
     });
 
-    test('listMembers calls the RPC with no params', () async {
+    test('listMembers sends the 200/0 page window', () async {
       data['list_members_metadata'] = <dynamic>[
         <String, dynamic>{'user_id': 'u-1'},
       ];
@@ -56,7 +56,7 @@ void main() {
       final List<Map<String, dynamic>> rows = await api.listMembers();
 
       expect(rows, hasLength(1));
-      expect(calls, <String>['list_members_metadata']);
+      expect(calls, <String>['list_members_metadata:200,0']);
     });
 
     test('maps a non-owner denial to the denied kind', () async {
@@ -143,7 +143,7 @@ void main() {
       },
     );
 
-    test('readPlatformAudit calls the RPC with no params', () async {
+    test('readPlatformAudit sends the 200/0 page window', () async {
       data['read_platform_audit'] = <dynamic>[
         <String, dynamic>{'id': 1, 'action': 'organization_created'},
         'not-a-map',
@@ -152,10 +152,10 @@ void main() {
       final List<Map<String, dynamic>> rows = await api.readPlatformAudit();
 
       expect(rows, hasLength(1));
-      expect(calls, <String>['read_platform_audit']);
+      expect(calls, <String>['read_platform_audit:200,0']);
     });
 
-    test('readOrgAudit sends the org id to read_org_audit', () async {
+    test('readOrgAudit sends the org id and the page window', () async {
       data['read_org_audit'] = <dynamic>[
         <String, dynamic>{'id': 2, 'action': 'member_invited'},
       ];
@@ -163,7 +163,7 @@ void main() {
       final List<Map<String, dynamic>> rows = await api.readOrgAudit('org-1');
 
       expect(rows, hasLength(1));
-      expect(calls, <String>['read_org_audit:org-1']);
+      expect(calls, <String>['read_org_audit:org-1,200,0']);
     });
 
     test('readOrgAudit falls back to the live zero-arg RPC when the '

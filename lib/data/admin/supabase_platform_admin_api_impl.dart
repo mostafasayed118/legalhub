@@ -41,6 +41,11 @@ class SupabasePlatformAdminApiImpl implements SupabasePlatformAdminApi {
 
   final PlatformAdminRpcCaller _rpcCaller;
 
+  /// The RPCs' server-side default page (they clamp to 1..500). Sent
+  /// explicitly so the client stops relying on the SQL default and can page
+  /// by offset next; 200/0 is behaviour-identical to the old zero-arg call.
+  static const int _pageSize = 200;
+
   /// Every RPC goes through here so the shared seam deadline
   /// ([SupabaseSeam.boundRpc]) can never cross this boundary as a raw
   /// [TimeoutException] (audit 2026-10-27, F3). A stalled transport is a
@@ -65,7 +70,7 @@ class SupabasePlatformAdminApiImpl implements SupabasePlatformAdminApi {
     try {
       final PostgrestResponse<dynamic> response = await _rpc(
         SupabaseRpcs.listOrganizationsMetadata,
-        const <String, dynamic>{},
+        const <String, dynamic>{'p_limit': _pageSize, 'p_offset': 0},
       );
       final Object? data = response.data;
       if (data is! List<dynamic>) {
@@ -85,7 +90,7 @@ class SupabasePlatformAdminApiImpl implements SupabasePlatformAdminApi {
     try {
       final PostgrestResponse<dynamic> response = await _rpc(
         SupabaseRpcs.listMembersMetadata,
-        const <String, dynamic>{},
+        const <String, dynamic>{'p_limit': _pageSize, 'p_offset': 0},
       );
       final Object? data = response.data;
       if (data is! List<dynamic>) {
@@ -128,7 +133,10 @@ class SupabasePlatformAdminApiImpl implements SupabasePlatformAdminApi {
   Future<List<Map<String, dynamic>>> readPlatformAudit() async {
     try {
       return _rowsFrom(
-        await _rpc(SupabaseRpcs.readPlatformAudit, const <String, dynamic>{}),
+        await _rpc(SupabaseRpcs.readPlatformAudit, const <String, dynamic>{
+          'p_limit': _pageSize,
+          'p_offset': 0,
+        }),
       );
     } on PostgrestException catch (e) {
       throw SupabasePlatformAdminException(
@@ -173,6 +181,8 @@ class SupabasePlatformAdminApiImpl implements SupabasePlatformAdminApi {
     try {
       return await _rpc(SupabaseRpcs.readOrgAudit, <String, dynamic>{
         'p_organization_id': organizationId,
+        'p_limit': _pageSize,
+        'p_offset': 0,
       });
     } on PostgrestException catch (e) {
       if (!_isFunctionNotFound(e)) {
