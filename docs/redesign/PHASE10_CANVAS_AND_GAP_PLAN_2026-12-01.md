@@ -1,0 +1,206 @@
+# LegalHub — Stitch canvas audit and design-gap plan (2026-12-01)
+
+Project: [LegalHub Mobile App](https://stitch.google.com/projects/17670909757013221834)
+Repo: `C:\flutter_projects\law_app` · Branch at audit: `main` @ `b658c54`
+Design authority: Stitch. Behaviour authority: the shipped app.
+
+---
+
+## 1. Canvas audit (measured before/after)
+
+### Before
+
+| Measure | Value |
+|---|---|
+| Screen instances | 188 |
+| Source screens | 182 |
+| Reference assets (960×540) | 6 |
+| Unique titles (incl. dark variants) | 174 |
+| Light/dark families | 89 |
+| Duplicate titles | 8 (8 extra instances) |
+| X columns (distinct) | 16, including one off-canvas node at `x=-457` |
+| Y range | 722 … 102,106 |
+| Unlabeled instances | 97 |
+| Hidden instances | 0 |
+
+The canvas was a single 16-column, 102k-tall scatter: duplicate dark screens at
+far-right x (3178/3632/4086), a second duplicate band at `y=102106`, and six
+reference images dropped between product screens.
+
+### Cleanup applied
+
+1. **Hid 9 nodes** (reversible; Stitch MCP exposes no `delete_screen`):
+   the 8 duplicate instances plus the Lexis reference prototype.
+2. **Re-laid the 179 visible nodes** into **6 pair-columns** (light left, dark
+   right, 40 px apart), 900 px column pitch, 100 px vertical gap:
+   `x = 0, 900, 1800, 2700, 3600, 4500`; canvas **5320 × 23,887**.
+3. **Labeled every visible instance** with its screen title (0 unlabeled).
+4. Moved the 6 reference assets to a **References row** at the bottom,
+   labeled `Reference 1…6`.
+
+### Hidden nodes (restore by setting `hidden: false`)
+
+| Instance | Title | Why |
+|---|---|---|
+| `651c6c1c` | Sign Up (Dark Mode) | duplicate (kept `4c3c46`) |
+| `9ee26dc2` | Matter Discussion (Dark Mode) | duplicate at x=4086 (kept `098547`) |
+| `d0a20d00` | Collaboration Task Board (Dark Mode) | duplicate at y=102106 (kept `b166e5`) |
+| `eb9f8582` | Citation Manager (Dark Mode) | duplicate at x=3178 (kept `105da3`) |
+| `dfb25312` | Legal Research AI Assistant (Dark Mode) | duplicate (kept `cfb1ae`) |
+| `38ae7358` | Statutory Research Browser (Dark Mode) | duplicate at y=102106 (kept `207730`) |
+| `f4a01bd4` | Conflict Waiver Status (Dark Mode) | duplicate (kept `9b6649`) |
+| `978c02d6` | Take Action: Conflict Resolution (Dark Mode) | duplicate (kept `0e6faa`) |
+| `28f04e6d` | Lexis Legal Operations Platform | external reference prototype |
+
+> Limitation: the Stitch MCP surface has no screen-delete call. Hiding is the
+> safe, reversible equivalent. Permanent deletion remains a Stitch-UI action.
+
+---
+
+## 2. Design inventory vs the app
+
+App inventory at audit time: **47 route constants** in `lib/app/router.dart`
+(`AppRoutes`) and **47 `*_screen.dart` files** under `lib/features/`.
+
+### 2.1 Matched (design → shipped surface)
+
+| Design family | App surface |
+|---|---|
+| Sign In, Sign Up, Forgot Password ×3, Onboarding, Onboarding Success | `/sign-in`, `/sign-up`, `/forgot-password{,/otp,/reset}`, `/onboarding`, `/onboarding/success` |
+| Accept Invitation, Invitation Accepted | `/accept-invitation` (in-screen accepted state, `accept_invitation_screen.dart:129-135`) |
+| Home Dashboard | `/home` |
+| Settings & Localization, Account Settings | `/settings`, `/settings/account` |
+| User Profile, Delete Account | `/profile` (delete-account sheet) |
+| Privacy Policy, Terms of Service | `/privacy`, `/terms` |
+| Search, Page Not Found | `/search`; router unmatched surface |
+| Notification Feed, Notification Settings | `/notifications/feed`, `/notifications` |
+| Case Details, Matter Created, Matter Discussion | `/matters/:id`; create success view (`matter_create_success_view.dart`); thread detail / workspace section |
+| Create Matter, Matter list | `/matters/new`, `/matters` |
+| Document Vault, Document Details | `/vault`, `/vault/:id` |
+| Legal Library, Library Document, Article Reader, Library Saved ×3, Library Search | `/library`, `/library/:id`, `/library/articles/:id`, `/library/saved`, `/library/search` |
+| Attorney Search/Directory, Attorney Profile, Attorney Form | `/discovery`, `/discovery/:id`, `/platform-admin/attorneys` |
+| Consultation Type, Select Date & Time, Review & Confirm Booking, Booking Success | `/book` wizard (`booking_category_step`, `booking_datetime_step`, `booking_review_step`, `booking_success_step`) |
+| Billing & Invoices, Invoice Details | `/invoices`, `/invoices/:id` |
+| Message Center, Video Call, Video Consultation | `/messages`, `/video` |
+| Pending Approvals, Approval Detail: Conflict Waiver | `/approvals` + approval detail sheet |
+| Compliance Alerts, Alert Detail: Conflict Detected | `/alerts` + alert detail sheet |
+| Audit Trail | `/organizations/audit` |
+| Conflict Check Search, Conflict Report Details | `/conflicts/check` |
+| Conflict Disclosure: Matter Selection / Party Identification / Analysis Findings / Final Review | `/conflicts/disclose` (wizard) |
+| Organizations Hub, Create Organization, Invite Member, Member Roster | `/organizations` (+ create sheet, invite sheet, embedded roster) |
+| Platform Admin | `/platform-admin` |
+| Legal Research AI Assistant | `/research` |
+| Collaboration Task Board | `/tasks` |
+
+### 2.2 Partial (surface exists, design scope not fully met)
+
+| Design | Shipped today | Gap |
+|---|---|---|
+| Case Management Dashboard | `/matters` list | no KPI/portfolio dashboard |
+| Compliance Audit Trail | `/organizations/audit` (org-scoped) | no platform-wide compliance trail |
+| Audit Trail | same | design is a cross-org trail |
+| Partner Notification Settings | `/notifications` (user-level prefs) | no org/partner-level settings |
+| Conflict Waiver Status | `/conflicts/check` status only | no dedicated waiver-status surface |
+| Waiver Approval Detail | generic approval detail sheet | waiver-specific fields/decision UX |
+| Matter Discussion | thread detail + workspace section | design's discussion surface not a route |
+
+### 2.3 Missing (designed, no app surface)
+
+23 screens in 19 families, all with light/dark variants unless noted.
+
+| # | Design family | Stitch screen ids (light / dark) |
+|---|---|---|
+| 1 | Conflict Resolution Overview | `21e4ce4c` / `605f577f` |
+| 2 | Conflict Resolution Dashboard | `46f277da` / `201575e0` |
+| 3 | Take Action: Conflict Resolution | `fee03c6f` / `0e6faa42` |
+| 4 | Resolution Action: Ethical Wall | `03bc517f` / `b89e52b6` |
+| 5 | Request Conflict Waiver | `58f668a1` / `e3fd57dd` |
+| 6 | Conflict Waiver Status | `a85345c9` / `9b664907` |
+| 7 | Waiver Approval Detail | `2288090b` / `3ccc93aa` |
+| 8 | Conflict Analytics Report | `044014c3` (dark only) |
+| 9 | Conflict Analytics Report: Executive Summary | `26f5ee2d` / `3dc2d7d3` |
+| 10 | Conflict Analytics: Ethical Wall Audit | `9aee581c` / `1cba863d` |
+| 11 | Risk Dashboard Overview | `fa2caa1f` / `4fff5d0e` |
+| 12 | Statutory Research Browser | `e1f2157b` / `20773078` |
+| 13 | Citation Manager | `6e1cf06c` / `105da3f7` |
+| 14 | Legal Draft Workspace | `5b83c122` / `5562952a` (+ dark-only duplicate `720c5967`) |
+| 15 | Shared Case Workspace | `aa1c3c82` / `516f4020` |
+| 16 | Global Compliance Map | `ef01fe0f` / `f86c1432` |
+| 17 | Filing Submission Workspace | `800dad7f` / `e641ae5b` |
+| 18 | Regulatory Filings Dashboard | `48b13ef4` / `45478abd` |
+| 19 | Advanced Analytics | `a07d44b0` / `c030e8f7` |
+
+---
+
+## 3. Plan — waves
+
+Ordering rationale: conflict governance extends the existing approvals /
+conflict-check domain (closest data model); research/drafting extends the
+library + AI research domain; filings/compliance and analytics need new
+aggregates and are last.
+
+### W1 — Conflict governance (highest value)
+
+Screens: Conflict Waiver Status, Request Conflict Waiver, Waiver Approval
+Detail, Conflict Resolution Overview, Conflict Resolution Dashboard, Take
+Action: Conflict Resolution, Resolution Action: Ethical Wall, Conflict
+Analytics Report, Executive Summary, Ethical Wall Audit, Risk Dashboard
+Overview.
+
+Data: extend the existing conflict/approval demo gateways (waiver requests,
+resolution actions, analytics aggregates). No new Supabase migration until the
+owner approves a live-apply window.
+
+### W2 — Research and drafting
+
+Screens: Statutory Research Browser, Citation Manager, Legal Draft Workspace
+(resolve the `LegalDraft Workspace` duplicate), Shared Case Workspace.
+Data: library corpus + research findings already exist; add draft/citation
+seams with demo data.
+
+### W3 — Compliance and filings
+
+Screens: Global Compliance Map, Filing Submission Workspace, Regulatory
+Filings Dashboard.
+Data: new compliance/filing demo models; map to the existing alerts surface.
+
+### W4 — Analytics
+
+Screens: Advanced Analytics.
+Data: aggregate over matters/documents/invoices demo data.
+
+### W5 — Small parity completions
+
+Screens: Case Management Dashboard (KPI variant of `/matters`), platform-wide
+Compliance Audit Trail, Partner Notification Settings (org-level).
+
+### Per-wave definition of done
+
+- New route(s) in `AppRoutes` + router entry; screen + cubit/state + demo
+  gateway; EN/AR/TR strings with ARB parity; widget/bloc tests.
+- Gates: `flutter analyze` 0, `dart format` clean, full suite green,
+  `verify_ledger.sh` PASS, `verify_arb_parity.sh` PASS,
+  `verify_policy_tests.sh --check` PASS.
+- Visual evidence: emulator/device captures, human-reviewed wave artifacts
+  (contract rule 6 — never CI golden tests).
+- No production Supabase writes without an owner-approved apply window.
+
+---
+
+## 4. Decisions needed
+
+1. **Wave order**: confirm W1 first (recommended) or reprioritise.
+2. **Data posture** for the future suite: demo/fake gateways (default) or real
+   Supabase tables/RPCs (adds migrations + live apply).
+3. **Deletion**: the 9 hidden canvas nodes are reversible; permanent deletion,
+   if wanted, is a Stitch-UI action.
+
+---
+
+## 5. Canvas hygiene rules (going forward)
+
+- One family = one light/dark pair, 900 px pitch, 100 px vertical gap.
+- New screens are placed at the bottom of the shortest column; no negative x.
+- Label every instance with its screen title.
+- Reference/exploration screens live in the References row, not among product
+  screens.
