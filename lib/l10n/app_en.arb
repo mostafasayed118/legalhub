@@ -1372,5 +1372,24 @@
   "conflictsSummaryCleared": "Cleared",
   "conflictsCheckEntry": "Conflict check",
   "conflictsNewDisclosure": "New disclosure",
-  "alertTakeAction": "Take action"
+  "alertTakeAction": "Take action",
+  "conflictWaiversTitle": "Conflict Waiver Status",
+  "conflictWaiversBody": "Monitor and track the lifecycle of active conflict of interest waivers.",
+  "conflictWaiversFilterAll": "All",
+  "conflictWaiverApproved": "Approved",
+  "conflictWaiverUnderReview": "Under Review",
+  "conflictWaiverActionRequired": "Action Required",
+  "conflictWaiverSubmitted": "Submitted",
+  "conflictWaiverLastAction": "Last action",
+  "conflictWaiversShowing": "Showing {shown} of {total} active waivers",
+  "@conflictWaiversShowing": {
+    "placeholders": {
+      "shown": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "conflictWaiversEmpty": "No waivers match this filter.",
+  "conflictWaiversLoadError": "Could not load conflict waivers.",
+  "conflictWaiversDemoNote": "Demo data — waiver requests are local-only.",
+  "conflictWaiversLink": "Waivers"
 }

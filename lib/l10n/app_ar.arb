@@ -1855,5 +1855,18 @@
   "conflictsSummaryCleared": "تمت التسوية",
   "conflictsCheckEntry": "فحص تضارب المصالح",
   "conflictsNewDisclosure": "إفصاح جديد",
-  "alertTakeAction": "اتخاذ إجراء"
+  "alertTakeAction": "اتخاذ إجراء",
+  "conflictWaiversTitle": "حالة تنازلات التعارض",
+  "conflictWaiversBody": "راقب وتتبّع دورة حياة تنازلات تضارب المصالح النشطة.",
+  "conflictWaiversFilterAll": "الكل",
+  "conflictWaiverApproved": "معتمد",
+  "conflictWaiverUnderReview": "قيد المراجعة",
+  "conflictWaiverActionRequired": "إجراء مطلوب",
+  "conflictWaiverSubmitted": "مُقدَّم",
+  "conflictWaiverLastAction": "آخر إجراء",
+  "conflictWaiversShowing": "عرض {shown} من {total} تنازل نشط",
+  "conflictWaiversEmpty": "لا توجد تنازلات مطابقة لهذا الفلتر.",
+  "conflictWaiversLoadError": "تعذّر تحميل تنازلات التعارض.",
+  "conflictWaiversDemoNote": "بيانات تجريبية — طلبات التنازل محلية فقط.",
+  "conflictWaiversLink": "التنازلات"
 }

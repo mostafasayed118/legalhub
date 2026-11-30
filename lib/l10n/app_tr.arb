@@ -1855,5 +1855,18 @@
   "conflictsSummaryCleared": "Kapatıldı",
   "conflictsCheckEntry": "Çıkar çatışması kontrolü",
   "conflictsNewDisclosure": "Yeni beyan",
-  "alertTakeAction": "İşlem yap"
+  "alertTakeAction": "İşlem yap",
+  "conflictWaiversTitle": "Çıkar Çatışması Feragat Durumu",
+  "conflictWaiversBody": "Aktif çıkar çatışması feragatlarının yaşam döngüsünü izleyin.",
+  "conflictWaiversFilterAll": "Tümü",
+  "conflictWaiverApproved": "Onaylandı",
+  "conflictWaiverUnderReview": "İnceleniyor",
+  "conflictWaiverActionRequired": "İşlem Gerekli",
+  "conflictWaiverSubmitted": "Gönderildi",
+  "conflictWaiverLastAction": "Son işlem",
+  "conflictWaiversShowing": "{shown} / {total} aktif feragat gösteriliyor",
+  "conflictWaiversEmpty": "Bu filtreyle eşleşen feragat yok.",
+  "conflictWaiversLoadError": "Çıkar çatışması feragatları yüklenemedi.",
+  "conflictWaiversDemoNote": "Demo verileri — feragat talepleri yalnızca yereldir.",
+  "conflictWaiversLink": "Feragatlar"
 }
