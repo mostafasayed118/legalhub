@@ -14,27 +14,13 @@ import 'package:legalhub/features/matters/presentation/matter_list_screen.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/pump_app.dart';
+
 void main() {
   tearDown(resetServiceLocator);
 
-  Future<void> pumpList(WidgetTester tester) async {
-    // MatterListScreen resolves MatterGateway from the locator (the dev fake
-    // in env-less runs).
-    configureDependencies();
-    // A tall surface so the full synthetic list builds inside the ListView.
-    tester.view.physicalSize = const Size(800, 1600);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const MatterListScreen(),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  Future<void> pumpList(WidgetTester tester) =>
+      pumpApp(tester, home: const MatterListScreen());
 
   group('matter list surface (Phase 7 slice 7.1)', () {
     testWidgets('lists the synthetic matters from the fake gateway (AC-1)', (

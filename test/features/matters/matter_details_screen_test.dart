@@ -30,35 +30,21 @@ import 'package:legalhub/features/storage/domain/uri_opener.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/pump_app.dart';
+
 void main() {
   tearDown(resetServiceLocator);
 
-  Future<void> pumpDetails(WidgetTester tester, String matterId) async {
-    // MatterDetailsScreen resolves MatterGateway from the locator (the dev
-    // fake in env-less runs).
-    configureDependencies();
-    // A tall surface so the full details projection builds inside the
-    // ListView (children below the fold are not built).
-    tester.view.physicalSize = const Size(800, 1600);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        // Pin the locale so l10n.localeName == 'en' and the date assertion
-        // below is exact rather than coincidental (same harness choice as
-        // router_test).
-        locale: const Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: MatterDetailsScreen(
-          matterId: matterId,
-          capabilities: roleCapabilities[UserRole.client]!,
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  Future<void> pumpDetails(WidgetTester tester, String matterId) => pumpApp(
+    tester,
+    // Pin the locale so l10n.localeName == 'en' and the date assertion below
+    // is exact rather than coincidental (same harness choice as router_test).
+    locale: const Locale('en'),
+    home: MatterDetailsScreen(
+      matterId: matterId,
+      capabilities: roleCapabilities[UserRole.client]!,
+    ),
+  );
 
   group('matter details (Phase 7 slice 7.2)', () {
     testWidgets(

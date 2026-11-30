@@ -89,118 +89,140 @@ class _AttorneyAdminFormState extends State<AttorneyAdminForm> {
               LegalHubTheme.marginMobile,
             ),
             children: <Widget>[
-              LegalHubTextField(
-                controller: _name,
-                label: l10n.attorneyAdminNameLabel,
-                hint: l10n.attorneyAdminNameLabel,
-                textInputAction: TextInputAction.next,
-                maxLength: kAttorneyNameMaxLength,
-                validator: (String? value) {
-                  final String trimmed = value?.trim() ?? '';
-                  if (trimmed.isEmpty) {
-                    return l10n.attorneyAdminNameRequired;
-                  }
-                  if (trimmed.length < 2) {
-                    return l10n.attorneyAdminNameTooShort;
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: LegalHubTheme.spaceMd),
-              LegalHubTextField(
-                controller: _headline,
-                label: l10n.attorneyAdminHeadlineLabel,
-                hint: l10n.attorneyAdminHeadlineLabel,
-                textInputAction: TextInputAction.next,
-                maxLength: kTitleMaxLength,
-              ),
-              const SizedBox(height: LegalHubTheme.spaceMd),
-              LegalHubTextField(
-                controller: _city,
-                label: l10n.attorneyAdminCityLabel,
-                hint: l10n.attorneyAdminCityLabel,
-                textInputAction: TextInputAction.next,
-                maxLength: kAttorneyNameMaxLength,
-              ),
-              const SizedBox(height: LegalHubTheme.spaceMd),
-              LegalHubTextField(
-                controller: _years,
-                label: l10n.attorneyAdminYearsLabel,
-                hint: l10n.attorneyAdminYearsLabel,
-                keyboardType: TextInputType.number,
-                textInputAction: TextInputAction.next,
-                validator: _validateYears,
-              ),
-              const SizedBox(height: LegalHubTheme.spaceLg),
-              Text(
-                l10n.attorneyAdminSpecialtiesLabel,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
-              ),
-              const SizedBox(height: LegalHubTheme.spaceSm),
-              Wrap(
-                spacing: LegalHubTheme.spaceSm,
-                runSpacing: LegalHubTheme.spaceSm,
-                children: <Widget>[
-                  for (final PracticeArea area in PracticeArea.values)
-                    FilterChip(
-                      label: Text(practiceAreaLabel(l10n, area)),
-                      selected: _specialties.contains(area.name),
-                      onSelected: (bool selected) =>
-                          _toggleSpecialty(area.name, selected: selected),
-                    ),
-                ],
-              ),
-              if (_specialtyMissing) ...<Widget>[
-                const SizedBox(height: LegalHubTheme.spaceXs),
-                Text(
-                  l10n.attorneyAdminSpecialtyRequired,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
-                ),
-              ],
-              const SizedBox(height: LegalHubTheme.spaceLg),
-              LegalHubTextField(
-                controller: _languages,
-                label: l10n.attorneyAdminLanguagesLabel,
-                hint: l10n.attorneyAdminLanguagesHint,
-                textInputAction: TextInputAction.next,
-              ),
-              const SizedBox(height: LegalHubTheme.spaceMd),
-              LabelledField(
-                label: l10n.attorneyAdminBioLabel,
-                child: TextFormField(
-                  controller: _bio,
-                  maxLines: 4,
-                  maxLength: kAttorneyBioMaxLength,
-                  decoration: InputDecoration(
-                    hintText: l10n.attorneyAdminBioLabel,
-                  ),
-                ),
-              ),
-              const SizedBox(height: LegalHubTheme.spaceLg),
-              if (_saveFailed) ...<Widget>[
-                Text(
-                  l10n.attorneyAdminSaveFailed,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-                const SizedBox(height: LegalHubTheme.spaceSm),
-              ],
-              BlocBuilder<AttorneyAdminCubit, AttorneyAdminState>(
-                builder: (BuildContext context, AttorneyAdminState state) {
-                  return FilledButton(
-                    onPressed: state.pending ? null : _submit,
-                    child: Text(l10n.attorneyAdminSave),
-                  );
-                },
-              ),
+              ..._buildIdentityFields(l10n),
+              ..._buildSpecialties(context, l10n),
+              ..._buildDetails(context, l10n),
+              ..._buildSubmit(context, l10n),
             ],
           ),
         ),
       ),
     );
+  }
+
+  List<Widget> _buildIdentityFields(AppLocalizations l10n) {
+    return <Widget>[
+      LegalHubTextField(
+        controller: _name,
+        label: l10n.attorneyAdminNameLabel,
+        hint: l10n.attorneyAdminNameLabel,
+        textInputAction: TextInputAction.next,
+        maxLength: kAttorneyNameMaxLength,
+        validator: (String? value) {
+          final String trimmed = value?.trim() ?? '';
+          if (trimmed.isEmpty) {
+            return l10n.attorneyAdminNameRequired;
+          }
+          if (trimmed.length < 2) {
+            return l10n.attorneyAdminNameTooShort;
+          }
+          return null;
+        },
+      ),
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      LegalHubTextField(
+        controller: _headline,
+        label: l10n.attorneyAdminHeadlineLabel,
+        hint: l10n.attorneyAdminHeadlineLabel,
+        textInputAction: TextInputAction.next,
+        maxLength: kTitleMaxLength,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      LegalHubTextField(
+        controller: _city,
+        label: l10n.attorneyAdminCityLabel,
+        hint: l10n.attorneyAdminCityLabel,
+        textInputAction: TextInputAction.next,
+        maxLength: kAttorneyNameMaxLength,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      LegalHubTextField(
+        controller: _years,
+        label: l10n.attorneyAdminYearsLabel,
+        hint: l10n.attorneyAdminYearsLabel,
+        keyboardType: TextInputType.number,
+        textInputAction: TextInputAction.next,
+        validator: _validateYears,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceLg),
+    ];
+  }
+
+  List<Widget> _buildSpecialties(BuildContext context, AppLocalizations l10n) {
+    return <Widget>[
+      Text(
+        l10n.attorneyAdminSpecialtiesLabel,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      Wrap(
+        spacing: LegalHubTheme.spaceSm,
+        runSpacing: LegalHubTheme.spaceSm,
+        children: <Widget>[
+          for (final PracticeArea area in PracticeArea.values)
+            FilterChip(
+              label: Text(practiceAreaLabel(l10n, area)),
+              selected: _specialties.contains(area.name),
+              onSelected: (bool selected) =>
+                  _toggleSpecialty(area.name, selected: selected),
+            ),
+        ],
+      ),
+      if (_specialtyMissing) ...<Widget>[
+        const SizedBox(height: LegalHubTheme.spaceXs),
+        Text(
+          l10n.attorneyAdminSpecialtyRequired,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: Theme.of(context).colorScheme.error,
+          ),
+        ),
+      ],
+      const SizedBox(height: LegalHubTheme.spaceLg),
+    ];
+  }
+
+  List<Widget> _buildDetails(BuildContext context, AppLocalizations l10n) {
+    return <Widget>[
+      LegalHubTextField(
+        controller: _languages,
+        label: l10n.attorneyAdminLanguagesLabel,
+        hint: l10n.attorneyAdminLanguagesHint,
+        textInputAction: TextInputAction.next,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      LabelledField(
+        label: l10n.attorneyAdminBioLabel,
+        child: TextFormField(
+          controller: _bio,
+          maxLines: 4,
+          maxLength: kAttorneyBioMaxLength,
+          decoration: InputDecoration(hintText: l10n.attorneyAdminBioLabel),
+        ),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceLg),
+    ];
+  }
+
+  List<Widget> _buildSubmit(BuildContext context, AppLocalizations l10n) {
+    return <Widget>[
+      if (_saveFailed) ...<Widget>[
+        Text(
+          l10n.attorneyAdminSaveFailed,
+          style: TextStyle(color: Theme.of(context).colorScheme.error),
+        ),
+        const SizedBox(height: LegalHubTheme.spaceSm),
+      ],
+      BlocBuilder<AttorneyAdminCubit, AttorneyAdminState>(
+        builder: (BuildContext context, AttorneyAdminState state) {
+          return FilledButton(
+            onPressed: state.pending ? null : _submit,
+            child: Text(l10n.attorneyAdminSave),
+          );
+        },
+      ),
+    ];
   }
 
   String? _validateYears(String? value) {

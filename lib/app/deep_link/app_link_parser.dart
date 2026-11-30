@@ -69,8 +69,9 @@ class AppLinkParser {
   Uri acceptInviteUri(String token) => config.acceptInviteUri(token);
 
   AppLinkIntent parse(Uri uri) {
-    // Verified https shape first: `https://legalhub.app/accept-invite?...`
-    // and `https://legalhub.app/auth/v1/callback...` classify exactly like
+    // Verified https shape first:
+    // `https://legalhub-website.vercel.app/accept-invite?...` and
+    // `https://legalhub-website.vercel.app/auth/v1/callback...` classify like
     // their custom-scheme twins (OS-verified, not interceptable by a
     // third-party app claiming the scheme). Any other https host stays
     // foreign.

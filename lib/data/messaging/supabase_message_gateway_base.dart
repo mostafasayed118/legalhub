@@ -27,36 +27,34 @@ AppError _messageFailureFor(
   required AppMessageKey unavailableKey,
   required AppMessageKey failedKey,
 }) {
-  final (
-    String code,
-    String userMessage,
-    AppErrorKind kind,
-    AppMessageKey key,
-  ) = switch (e.kind) {
-    SupabaseMessageFailureKind.denied => (
-      '${codePrefix}_denied',
-      deniedMessage,
-      AppErrorKind.denied,
-      deniedKey,
+  return appErrorFor(
+    e.kind,
+    <SupabaseMessageFailureKind, FailureCopy>{
+      SupabaseMessageFailureKind.denied: (
+        code: '${codePrefix}_denied',
+        userMessage: deniedMessage,
+        kind: AppErrorKind.denied,
+        messageKey: deniedKey,
+      ),
+      SupabaseMessageFailureKind.providerUnavailable: (
+        code: '${codePrefix}_unavailable',
+        userMessage: unavailableMessage,
+        kind: AppErrorKind.unavailable,
+        messageKey: unavailableKey,
+      ),
+      SupabaseMessageFailureKind.unknown: (
+        code: '${codePrefix}_failed',
+        userMessage: failedMessage,
+        kind: AppErrorKind.unknown,
+        messageKey: failedKey,
+      ),
+    },
+    fallback: (
+      code: '${codePrefix}_failed',
+      userMessage: failedMessage,
+      kind: AppErrorKind.unknown,
+      messageKey: failedKey,
     ),
-    SupabaseMessageFailureKind.providerUnavailable => (
-      '${codePrefix}_unavailable',
-      unavailableMessage,
-      AppErrorKind.unavailable,
-      unavailableKey,
-    ),
-    SupabaseMessageFailureKind.unknown => (
-      '${codePrefix}_failed',
-      failedMessage,
-      AppErrorKind.unknown,
-      failedKey,
-    ),
-  };
-  return AppError(
-    code: code,
-    userMessage: userMessage,
-    messageKey: key,
-    kind: kind,
     technicalMessage: e.message,
   );
 }

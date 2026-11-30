@@ -4,6 +4,8 @@ import 'package:legalhub/features/discovery/presentation/attorney_profile_screen
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/pump_app.dart';
+
 void main() {
   tearDown(resetServiceLocator);
 
@@ -11,26 +13,11 @@ void main() {
     WidgetTester tester,
     String attorneyId, {
     Locale locale = const Locale('en'),
-  }) async {
-    // AttorneyProfileScreen resolves AttorneyGateway from the locator (the
-    // dev fake in env-less runs).
-    configureDependencies();
-    // A tall surface so the profile content and the booking button build
-    // inside the ListView (children below the fold are not built).
-    tester.view.physicalSize = const Size(800, 1600);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        locale: locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: AttorneyProfileScreen(attorneyId: attorneyId),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  }) => pumpApp(
+    tester,
+    locale: locale,
+    home: AttorneyProfileScreen(attorneyId: attorneyId),
+  );
 
   group('attorney profile (Phase 6 slice 6.2)', () {
     testWidgets(

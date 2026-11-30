@@ -22,7 +22,7 @@ Owner GO run, 2026-11-18. Branch `feat/legalhub-next-wave` (tasks 1–3 were alr
 - `flutter analyze` on 3.50: **0 issues, 0 deprecation diagnostics**.
 - Deprecations fixed in commit `390b331` (full diff reviewed): `package:flutter/material.dart` → `package:material_ui/material_ui.dart` in 234 Dart files (e.g. `lib/app/legalhub_theme.dart:1`); `lib/l10n/app_localizations.dart:91-92` global delegates re-imported from `material_ui` / `cupertino_ui` after generation; 222 `directives_ordering` fixes. Three 3.50-only test-harness adjustments (font-change callback flush in `capture_screenshots_test.dart`, offstage assertion + no font load in `research_capture_fixture_test.dart`, two awaited `unregister` calls).
 - Dependency bumps (all required by 3.50, recorded before→after): `material_ui none→^1.10.0` (resolved 1.11.1), `cupertino_ui none→^1.1.6` (resolved 1.1.7); transitive `_fe_analyzer_shared 99.0.0→111.0.0`, `analyzer 12.1.0→14.7.0`, `clock 1.1.2→1.1.3`, `listen none→1.0.1`, `stack_trace 1.12.1→1.12.2`, `test 1.31.1→1.32.0`, `test_api 0.7.12→0.7.14`, `test_core 0.6.18→0.6.20`. Reason: 3.50 SDK constraint + standalone design-widget packages.
-- Golden verification under 3.50: **4 pins fail** (`test/golden/breakpoint_golden_test.dart`: `home at 1024 (rail)`, `home at 320`, `matters two-pane at 1024`, `messages two-pane at 1024`). NOT regenerated locally; generated failure PNGs removed. Owner must regenerate via the CI workflow before merge.
+- Golden verification under 3.50: **4 pins fail** (`test/golden/breakpoint_golden_test.dart`: `home at 1024 (rail)`, `home at 320`, `matters two-pane at 1024`, `messages two-pane at 1024`). NOT regenerated locally; generated failure PNGs removed. Goldens were deleted by owner decision on 2026-11-30; the merge no longer waits on them.
 
 ## 3. Task 2 — coverage ≥84.5 % (verified DONE)
 
@@ -59,7 +59,7 @@ No merge into main, no PR, no tag, no APK rebuild, no live Supabase writes/migra
 
 ## 7. Owner actions / questions
 
-1. Regenerate the 4 golden baselines via the CI workflow before merging this branch.
+1. Goldens were deleted by owner decision on 2026-11-30; no regeneration is needed and the merge no longer waits on them.
 2. Confirm the Arabic RTL date visually on a device (headless capture unavailable).
 3. Re-record `docs/media/demo.gif` from a non-debug build; counsel review of `docs/legal/*`; rotate the standing Supabase token.
 4. CI on branch tip: NOT verified — no run triggered by a branch push; owner opens the PR and checks CI.
@@ -86,7 +86,7 @@ No merge into main, no PR, no tag, no APK rebuild, no live Supabase writes/migra
   "pushed_branch": true,
   "merged_to_main": false,
   "ci_on_branch": "not verified (no run triggered on branch push)",
-  "owner_actions": ["Regenerate 4 golden baselines via CI workflow", "Visually confirm Arabic RTL date on a device", "Re-record demo GIF from non-debug build", "Counsel review of docs/legal/*", "Rotate Supabase token", "Open PR and confirm CI green before merge"],
-  "blockers": ["4 golden pins fail under Flutter 3.50; regeneration is owner-only via CI workflow"],
-  "recommended_next_task": "Owner regenerates the 4 golden baselines via CI, then opens a PR for feat/legalhub-next-wave and confirms CI green before merge."
+  "owner_actions": ["Goldens deleted by owner decision 2026-11-30 (merge no longer waits on them)", "Visually confirm Arabic RTL date on a device", "Re-record demo GIF from non-debug build", "Counsel review of docs/legal/*", "Rotate Supabase token", "Open PR and confirm CI green before merge"],
+  "blockers": ["none from goldens (deleted by owner decision 2026-11-30)"],
+  "recommended_next_task": "Owner opens a PR for feat/legalhub-next-wave and confirms CI green before merge; goldens were deleted by owner decision 2026-11-30, so the merge no longer waits on them."
 }

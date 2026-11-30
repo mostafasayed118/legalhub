@@ -2,6 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/matters/domain/matter.dart';
 import 'package:legalhub/features/matters/domain/matter_gateway.dart';
@@ -19,46 +21,41 @@ import 'video_state.dart';
 /// step; [create] / [end] return the typed [AppError] on failure and null on
 /// success so the sheet and the confirm dialog can render localized inline
 /// copy. [loadMatters] feeds the create sheet's optional matter picker.
-class VideoCubit extends Cubit<VideoState> {
+class VideoCubit extends Cubit<VideoState>
+    with ListLoadMixin<VideoSession, VideoState> {
   VideoCubit(this._gateway, this._matterGateway) : super(const VideoState());
 
   final VideoGateway _gateway;
   final MatterGateway _matterGateway;
 
-  /// Monotonic request id (the approvals/SearchCubit pattern): a reload
-  /// triggered by a write must not be overwritten by an older read.
-  int _request = 0;
-
   final WriteGate _writeGate = WriteGate();
 
-  Future<void> load() async {
-    final int request = ++_request;
-    if (state.sessions is! ViewLoading<List<VideoSession>>) {
-      emit(state.copyWith(sessions: const ViewLoading<List<VideoSession>>()));
-    }
-    final Result<List<VideoSession>> result = await _gateway.fetchSessions();
-    if (isClosed || request != _request) {
-      return;
-    }
-    switch (result) {
-      case Success<List<VideoSession>>(
-        value: final List<VideoSession> sessions,
-      ):
-        emit(
-          state.copyWith(
-            sessions: sessions.isEmpty
-                ? const ViewEmpty<List<VideoSession>>()
-                : ViewSuccess<List<VideoSession>>(_ordered(sessions)),
-          ),
-        );
-      case Failure<List<VideoSession>>(error: final AppError error):
-        emit(
-          state.copyWith(
-            sessions: viewStateForFailure<List<VideoSession>>(error),
-          ),
-        );
-    }
+  /// 45 s bounds cross-device staleness while serving a re-navigation from
+  /// memory (the approvals reference).
+  final ListReadCache<Result<List<VideoSession>>> _cache =
+      ListReadCache<Result<List<VideoSession>>>();
+
+  @override
+  ListReadCache<Result<List<VideoSession>>>? get listCache => _cache;
+
+  @override
+  String? get listCacheKey => 'video';
+
+  /// Own writes must never be served from the pre-write page.
+  Future<void> _reloadAfterWrite() async {
+    _cache.invalidateAll();
+    await load();
   }
+
+  @override
+  ViewState<List<VideoSession>> viewOf(VideoState state) => state.sessions;
+
+  @override
+  VideoState withView(VideoState state, ViewState<List<VideoSession>> view) =>
+      state.copyWith(sessions: view);
+
+  Future<void> load() =>
+      loadList(fetch: _gateway.fetchSessions, refine: _ordered);
 
   Future<Result<List<Matter>>> loadMatters() => _matterGateway.fetchMatters();
 
@@ -78,7 +75,7 @@ class VideoCubit extends Cubit<VideoState> {
         bookingId: trimOrNull(bookingId),
         scheduledAt: scheduledAt,
       ),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 
@@ -87,7 +84,7 @@ class VideoCubit extends Cubit<VideoState> {
     return _writeGate.run<void>(
       isClosed: () => isClosed,
       write: () => _gateway.end(id),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 

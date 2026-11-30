@@ -42,7 +42,16 @@ class OrgCubit extends Cubit<OrgState> {
       ):
         emit(OrgCreateSuccess(summary));
       case OrgFailed<OrganizationSummary>(failure: final OrgFailure failure):
-        emit(OrgCreateFailed(_appError(failure), failure.kind));
+        emit(
+          OrgCreateFailed(
+            appErrorFromOrgFailure(
+              failure,
+              codePrefix: 'org',
+              fallbackMessage: 'Organization operation failed',
+            ),
+            failure.kind,
+          ),
+        );
     }
   }
 
@@ -63,7 +72,17 @@ class OrgCubit extends Cubit<OrgState> {
       case OrgSuccess<List<OrgMember>>(value: final List<OrgMember> members):
         emit(OrgRosterLoaded(members));
       case OrgFailed<List<OrgMember>>(failure: final OrgFailure failure):
-        emit(OrgRosterFailed(_appError(failure), failure.kind, organizationId));
+        emit(
+          OrgRosterFailed(
+            appErrorFromOrgFailure(
+              failure,
+              codePrefix: 'org',
+              fallbackMessage: 'Organization operation failed',
+            ),
+            failure.kind,
+            organizationId,
+          ),
+        );
     }
   }
 
@@ -214,7 +233,13 @@ class OrgCubit extends Cubit<OrgState> {
             return const Success<void>(null);
           case OrgFailed<void>(failure: final OrgFailure failure):
             failureKind = failure.kind;
-            return Failure<void>(_appError(failure));
+            return Failure<void>(
+              appErrorFromOrgFailure(
+                failure,
+                codePrefix: 'org',
+                fallbackMessage: 'Organization operation failed',
+              ),
+            );
         }
       },
       onSuccess: () => loadRoster(organizationId: organizationId),
@@ -234,9 +259,4 @@ class OrgCubit extends Cubit<OrgState> {
     }
     return null;
   }
-
-  AppError _appError(OrgFailure failure) => AppError(
-    code: 'org.${failure.kind.name}',
-    userMessage: failure.message ?? 'Organization operation failed',
-  );
 }

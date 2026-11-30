@@ -19,9 +19,10 @@ import 'package:legalhub/features/research/domain/research_outcome.dart';
 import 'package:legalhub/features/research/domain/research_request.dart';
 import 'package:legalhub/features/research/domain/research_run.dart';
 import 'package:legalhub/features/research/presentation/ai_research_screen.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:legalhub/shared/demo/demo_corpus.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../support/pump_app.dart';
 
 /// Registers a synthetic engine over stubbed upstream seams so screen tests
 /// control the corpus results deterministically (the DI-pin pattern).
@@ -179,35 +180,30 @@ void main() {
     bool localOnly = true,
     String? activeOrganizationId,
     Locale locale = const Locale('en'),
-  }) async {
-    if (aiGateway != null) {
-      serviceLocator.registerLazySingleton<AiGateway>(() => aiGateway);
-    }
-    if (!localOnly) {
-      serviceLocator.registerLazySingleton<BackendPosture>(
-        () => const BackendPosture(isLocalOnly: false),
-      );
-    }
-    if (activeOrganizationId != null) {
-      final ActiveOrgStore store = ActiveOrgStore(InMemoryOrgSelectionStore());
-      store.select(activeOrganizationId);
-      serviceLocator.registerLazySingleton<ActiveOrgStore>(() => store);
-    }
-    configureDependencies();
-    tester.view.physicalSize = const Size(800, 1600);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        locale: locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: AiResearchScreen(capabilities: capabilities),
-      ),
-    );
-    await tester.pump();
-  }
+  }) => pumpApp(
+    tester,
+    locale: locale,
+    // The suite settles with a single pump, not pumpAndSettle.
+    settle: false,
+    home: AiResearchScreen(capabilities: capabilities),
+    setUp: () async {
+      if (aiGateway != null) {
+        serviceLocator.registerLazySingleton<AiGateway>(() => aiGateway);
+      }
+      if (!localOnly) {
+        serviceLocator.registerLazySingleton<BackendPosture>(
+          () => const BackendPosture(isLocalOnly: false),
+        );
+      }
+      if (activeOrganizationId != null) {
+        final ActiveOrgStore store = ActiveOrgStore(
+          InMemoryOrgSelectionStore(),
+        );
+        store.select(activeOrganizationId);
+        serviceLocator.registerLazySingleton<ActiveOrgStore>(() => store);
+      }
+    },
+  );
 
   group('AI research screen (AI research slice, plan 2026-09-02)', () {
     testWidgets('idle state renders the persistent advisory banner (AC-5)', (

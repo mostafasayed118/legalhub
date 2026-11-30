@@ -6,27 +6,14 @@ import 'package:legalhub/features/tasks/data/fake_task_gateway.dart';
 import 'package:legalhub/features/tasks/domain/task_gateway.dart';
 import 'package:legalhub/features/tasks/domain/task_item.dart';
 import 'package:legalhub/features/tasks/presentation/task_board_screen.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
-import 'package:material_ui/material_ui.dart';
+
+import '../../support/pump_app.dart';
 
 void main() {
   tearDown(resetServiceLocator);
 
-  Future<void> pumpTasks(WidgetTester tester) async {
-    configureDependencies();
-    tester.view.physicalSize = const Size(800, 1600);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const TaskBoardScreen(),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  Future<void> pumpTasks(WidgetTester tester) =>
+      pumpApp(tester, home: const TaskBoardScreen());
 
   group('task board screen (v1 queue 2026-08-09)', () {
     testWidgets('lists the synthetic tasks from the fake', (tester) async {

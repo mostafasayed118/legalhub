@@ -14,6 +14,8 @@ import 'package:legalhub/features/booking/presentation/booking_screen.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/pump_app.dart';
+
 /// Gateway with a mutable slot outcome so the date-time step's loading,
 /// empty, and error arms are reachable in a widget test (the error arm's
 /// retry re-fetches through the cubit's `retryLoadSlots`).
@@ -100,20 +102,15 @@ void main() {
   Future<void> pumpBooking(
     WidgetTester tester, {
     TextDirection direction = TextDirection.ltr,
-  }) async {
-    configureDependencies();
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Directionality(
-          textDirection: direction,
-          child: const BookingScreen(),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  }) => pumpApp(
+    tester,
+    // The booking suite never pinned a viewport; keep the default surface.
+    size: null,
+    home: Directionality(
+      textDirection: direction,
+      child: const BookingScreen(),
+    ),
+  );
 
   Future<void> selectCategory(WidgetTester tester) async {
     await tester.tap(find.text('General'));

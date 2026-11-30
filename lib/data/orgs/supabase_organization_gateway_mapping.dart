@@ -45,13 +45,13 @@ AssignableMember _assignableMemberFromRow(Map<String, dynamic> row) {
 /// Maps one roster row; an unknown role row is skipped (null) so one
 /// provider-drift role cannot fail the whole roster.
 OrgMember? _memberFromRow(Map<String, dynamic> row) {
-  final UserRole? role = userRoleFromServerName(row['role'] as String?);
+  final UserRole? role = userRoleFromServerName(optionalString(row['role']));
   if (role == null) {
     // One unknown role must not fail the whole roster; the row is skipped.
     return null;
   }
   final MembershipStatus? status = membershipStatusFromServerName(
-    row['status'] as String?,
+    optionalString(row['status']),
   );
   if (status == null) {
     throw FormatException('Unknown server status name: ${row['status']}');
@@ -59,8 +59,8 @@ OrgMember? _memberFromRow(Map<String, dynamic> row) {
   // R1 invited rows carry no user id yet (RPC §3): the invited address is
   // the roster identity until the invite is accepted — the same
   // `userId = email` convention the fake uses (design §8 reconciliation).
-  final String? userId = row['user_id'] as String?;
-  final String? email = row['email'] as String?;
+  final String? userId = optionalString(row['user_id']);
+  final String? email = optionalString(row['email']);
   if (userId == null && email == null) {
     // Loud, never a silently empty roster identity (provider drift).
     throw FormatException('Member row has neither user_id nor email');
@@ -69,10 +69,7 @@ OrgMember? _memberFromRow(Map<String, dynamic> row) {
   // Guarded casts (the _auditEntryFromRow discipline): a missing or
   // wrong-typed organization_id/timestamp is a loud FormatException
   // (caught → unknown), never a raw TypeError crossing the boundary.
-  final Object? organizationId = row['organization_id'];
-  if (organizationId is! String || organizationId.isEmpty) {
-    throw FormatException('Member row has no organization_id');
-  }
+  final String organizationId = requiredString(row, 'organization_id');
   final Object? createdAt = row['created_at'];
   final Object? updatedAt = row['updated_at'];
   final DateTime? createdParsed = createdAt is String
@@ -87,15 +84,15 @@ OrgMember? _memberFromRow(Map<String, dynamic> row) {
   return OrgMember(
     organizationId: organizationId,
     userId: identity,
-    displayName: (row['display_name'] as String?) ?? identity,
-    locale: row['locale'] as String?,
+    displayName: optionalString(row['display_name']) ?? identity,
+    locale: optionalString(row['locale']),
     role: role,
     status: status,
     createdAt: createdParsed.toLocal(),
     updatedAt: updatedParsed.toLocal(),
     // The member-facing surface exposes the invitation id for invited
     // rows (R1), so Resend/Revoke target a real id; member rows stay null.
-    invitationId: row['invitation_id'] as String?,
+    invitationId: optionalString(row['invitation_id']),
   );
 }
 
@@ -107,10 +104,10 @@ AuditEntry _auditEntryFromRow(Map<String, dynamic> row) {
   if (idValue is! int) {
     throw FormatException('Audit row id is not an int: $idValue');
   }
-  final String? action = row['action'] as String?;
-  final String? outcome = row['outcome'] as String?;
-  final String? summary = row['redacted_summary'] as String?;
-  final String? timestamp = row['server_timestamp'] as String?;
+  final String? action = optionalString(row['action']);
+  final String? outcome = optionalString(row['outcome']);
+  final String? summary = optionalString(row['redacted_summary']);
+  final String? timestamp = optionalString(row['server_timestamp']);
   if (action == null ||
       outcome == null ||
       summary == null ||
@@ -127,9 +124,9 @@ AuditEntry _auditEntryFromRow(Map<String, dynamic> row) {
     id: idValue,
     action: action,
     outcome: outcome,
-    resourceType: row['resource_type'] as String?,
-    resourceId: row['resource_id'] as String?,
-    correlationId: row['correlation_id'] as String?,
+    resourceType: optionalString(row['resource_type']),
+    resourceId: optionalString(row['resource_id']),
+    correlationId: optionalString(row['correlation_id']),
     redactedSummary: summary,
     serverTimestamp: parsed,
     // Org variant: the RPC returns no actor/org columns (the platform

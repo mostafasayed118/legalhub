@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/app/active_org_store.dart';
 import 'package:legalhub/app/deep_link/pending_accept_invite_store.dart';
+import 'package:legalhub/app/dependency_factories.dart';
 import 'package:legalhub/app/flavor.dart';
 import 'package:legalhub/app/localization/locale_cubit.dart';
 import 'package:legalhub/app/service_locator.dart';
@@ -22,7 +23,6 @@ import 'package:legalhub/data/auth/fake_auth_gateway.dart';
 import 'package:legalhub/data/auth/supabase_auth_api.dart';
 import 'package:legalhub/data/auth/supabase_auth_gateway.dart';
 import 'package:legalhub/data/auth/supabase_env.dart';
-import 'package:legalhub/data/billing/fake_payment_gateway.dart';
 import 'package:legalhub/data/billing/supabase_billing_api.dart';
 import 'package:legalhub/data/billing/supabase_billing_gateway.dart';
 import 'package:legalhub/data/billing/supabase_payment_api.dart';
@@ -59,6 +59,7 @@ import 'package:legalhub/features/auth/domain/password_recovery_gateway.dart';
 import 'package:legalhub/features/auth/domain/sign_up_gateway.dart';
 import 'package:legalhub/features/auth/presentation/auth_cubit.dart';
 import 'package:legalhub/features/billing/data/fake_billing_gateway.dart';
+import 'package:legalhub/features/billing/data/fake_payment_gateway.dart';
 import 'package:legalhub/features/billing/domain/billing_gateway.dart';
 import 'package:legalhub/features/billing/domain/checkout_launcher.dart';
 import 'package:legalhub/features/billing/domain/payment_gateway.dart';
@@ -491,6 +492,24 @@ void main() {
       expect(serviceLocator.isRegistered<AuthCubit>(), isTrue);
     });
 
+    test('DependencyFactories overrides resolve one gateway per group', () {
+      configureDependencies(
+        supabaseEnv: SupabaseEnv(
+          url: 'https://example.supabase.co',
+          anonKey: _anonJwt(),
+        ),
+        factories: DependencyFactories(
+          auth: _FakeSupabaseAuthApi.new,
+          matter: _FakeSupabaseMatterApi.new,
+          billing: _FakeSupabaseBillingApi.new,
+        ),
+      );
+
+      expect(serviceLocator<AuthGateway>(), isA<SupabaseAuthGateway>());
+      expect(serviceLocator<MatterGateway>(), isA<SupabaseMatterGateway>());
+      expect(serviceLocator<BillingGateway>(), isA<SupabaseBillingGateway>());
+    });
+
     test('exposes the local-only posture in env-less runs', () {
       configureDependencies();
 
@@ -586,7 +605,7 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seam instead (the flip's test seam, not production code).
-        supabaseAuthApiFactory: _FakeSupabaseAuthApi.new,
+        factories: DependencyFactories(auth: _FakeSupabaseAuthApi.new),
       );
 
       expect(
@@ -624,7 +643,7 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seam instead (the flip's test seam, not production code).
-        supabaseAttorneyApiFactory: SupabaseAttorneyApiImpl.new,
+        factories: DependencyFactories(attorney: SupabaseAttorneyApiImpl.new),
       );
 
       // Design §2: a configured build never serves the synthetic directory.
@@ -652,7 +671,7 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seam instead (the flip's test seam, not production code).
-        supabaseMatterApiFactory: _FakeSupabaseMatterApi.new,
+        factories: DependencyFactories(matter: _FakeSupabaseMatterApi.new),
       );
 
       expect(serviceLocator<MatterGateway>(), isA<SupabaseMatterGateway>());
@@ -678,7 +697,9 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seam instead (the flip's test seam, not production code).
-        supabaseMatterWriteApiFactory: _FakeSupabaseMatterWriteApi.new,
+        factories: DependencyFactories(
+          matterWrite: _FakeSupabaseMatterWriteApi.new,
+        ),
       );
 
       expect(
@@ -704,7 +725,7 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seam instead (the flip's test seam, not production code).
-        supabaseDocumentApiFactory: _FakeSupabaseDocumentApi.new,
+        factories: DependencyFactories(document: _FakeSupabaseDocumentApi.new),
       );
 
       expect(serviceLocator<DocumentGateway>(), isA<SupabaseDocumentGateway>());
@@ -727,8 +748,10 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seams instead (the flip's test seam, not production code).
-        supabaseMessageApiFactory: _FakeSupabaseMessageApi.new,
-        supabaseMessageRealtimeApiFactory: _FakeSupabaseMessageRealtimeApi.new,
+        factories: DependencyFactories(
+          message: _FakeSupabaseMessageApi.new,
+          messageRealtime: _FakeSupabaseMessageRealtimeApi.new,
+        ),
       );
 
       expect(serviceLocator<MessageGateway>(), isA<SupabaseMessageGateway>());
@@ -768,7 +791,7 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seam instead (the flip's test seam, not production code).
-        supabaseStorageApiFactory: _FakeSupabaseStorageApi.new,
+        factories: DependencyFactories(storage: _FakeSupabaseStorageApi.new),
       );
 
       expect(serviceLocator<StorageGateway>(), isA<SupabaseStorageGateway>());
@@ -792,7 +815,7 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seam instead (the flip's test seam, not production code).
-        supabaseBillingApiFactory: _FakeSupabaseBillingApi.new,
+        factories: DependencyFactories(billing: _FakeSupabaseBillingApi.new),
       );
 
       expect(serviceLocator<BillingGateway>(), isA<SupabaseBillingGateway>());
@@ -822,7 +845,7 @@ void main() {
           url: 'https://example.supabase.co',
           anonKey: _anonJwt(),
         ),
-        supabasePaymentApiFactory: _FakeSupabasePaymentApi.new,
+        factories: DependencyFactories(payment: _FakeSupabasePaymentApi.new),
       );
 
       final PaymentGateway gateway = serviceLocator<PaymentGateway>();
@@ -845,7 +868,7 @@ void main() {
           url: 'https://example.supabase.co',
           anonKey: _anonJwt(),
         ),
-        supabasePaymentApiFactory: _FakeSupabasePaymentApi.new,
+        factories: DependencyFactories(payment: _FakeSupabasePaymentApi.new),
       );
 
       final PaymentGateway gateway = serviceLocator<PaymentGateway>();
@@ -872,7 +895,7 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seam instead (the flip's test seam, not production code).
-        supabaseBookingApiFactory: _FakeSupabaseBookingApi.new,
+        factories: DependencyFactories(booking: _FakeSupabaseBookingApi.new),
       );
 
       final BookingGateway gateway = serviceLocator<BookingGateway>();
@@ -923,7 +946,7 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seam instead (the flip's test seam, not production code).
-        supabaseOrgApiFactory: _FakeSupabaseOrgApi.new,
+        factories: DependencyFactories(org: _FakeSupabaseOrgApi.new),
       );
 
       expect(
@@ -989,7 +1012,9 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seam instead (the flip's test seam, not production code).
-        supabasePlatformAdminApiFactory: _FakeSupabasePlatformAdminApi.new,
+        factories: DependencyFactories(
+          platformAdmin: _FakeSupabasePlatformAdminApi.new,
+        ),
       );
 
       expect(
@@ -1046,7 +1071,7 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seam instead (the flip's test seam, not production code).
-        supabaseOrgApiFactory: _FakeSupabaseOrgApi.new,
+        factories: DependencyFactories(org: _FakeSupabaseOrgApi.new),
       );
 
       expect(
@@ -1075,7 +1100,7 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; tests inject
         // the seam instead (the flip's test seam, not production code).
-        supabaseAuthApiFactory: _FakeSupabaseAuthApi.new,
+        factories: DependencyFactories(auth: _FakeSupabaseAuthApi.new),
       );
 
       expect(serviceLocator<AuthGateway>(), isA<SupabaseAuthGateway>());
@@ -1090,10 +1115,12 @@ void main() {
         ),
         // The real bind() needs a running Supabase.instance; the counting
         // factory stands in for the one provider seam instance.
-        supabaseAuthApiFactory: () {
-          factoryCalls += 1;
-          return _FakeSupabaseAuthApi();
-        },
+        factories: DependencyFactories(
+          auth: () {
+            factoryCalls += 1;
+            return _FakeSupabaseAuthApi();
+          },
+        ),
       );
 
       // Resolve in dependency order: the session gateway first, then the two
@@ -1138,7 +1165,7 @@ void main() {
             url: 'https://example.supabase.co',
             anonKey: _jwtWithRole('service_role'),
           ),
-          supabaseAuthApiFactory: _FakeSupabaseAuthApi.new,
+          factories: DependencyFactories(auth: _FakeSupabaseAuthApi.new),
         ),
         throwsStateError,
       );
@@ -1154,7 +1181,7 @@ void main() {
             url: 'https://example.supabase.co',
             anonKey: 'not-a-jwt',
           ),
-          supabaseAuthApiFactory: _FakeSupabaseAuthApi.new,
+          factories: DependencyFactories(auth: _FakeSupabaseAuthApi.new),
         ),
         throwsStateError,
       );

@@ -241,114 +241,123 @@ class _ArticleReader extends StatelessWidget {
 
     return Column(
       children: <Widget>[
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsetsDirectional.all(
-              LegalHubTheme.marginMobile,
-            ),
-            children: <Widget>[
-              Text(detail.documentTitleAr, style: text.titleMedium),
-              if (detail.isSample)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    top: LegalHubTheme.spaceXs,
-                  ),
-                  child: const Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: SampleBadge(),
-                  ),
-                ),
-              if (embedded)
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: _BookmarkAction(),
-                ),
-              const SizedBox(height: LegalHubTheme.space2xs),
-              Text(
-                l10n.libraryArticlePosition(
-                  detail.article.ordinal,
-                  detail.articleTotal,
-                ),
-                style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-              ),
-              const SizedBox(height: LegalHubTheme.spaceMd),
-              Text(
-                l10n.libraryArticleNumberLabel(detail.article.articleNumber),
-                style: text.headlineSmall,
-              ),
-              if (detail.article.headingAr != null) ...<Widget>[
-                const SizedBox(height: LegalHubTheme.spaceXs),
-                Text(detail.article.headingAr!, style: text.titleMedium),
-              ],
-              const SizedBox(height: LegalHubTheme.spaceMd),
-              BlocBuilder<ArticleUserDataCubit, ArticleUserDataState>(
-                builder: (BuildContext context, ArticleUserDataState state) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      if (state.staleHighlights.isNotEmpty)
-                        _StaleNotice(highlights: state.staleHighlights),
-                      HighlightedBody(
-                        body: detail.article.bodyAr,
-                        highlights: state.drawableHighlights,
-                        // The Library corpus is Arabic source text even when
-                        // the UI locale is English. Using the Latin family as
-                        // the primary font splits the span into per-word
-                        // fallback runs, which makes a single highlight paint
-                        // as separate boxes. Pin the Arabic family so the
-                        // highlight is one continuous span.
-                        textStyle: text.bodyLarge?.copyWith(
-                          height: 1.7,
-                          fontFamily: 'NotoNaskhArabic',
-                          fontFamilyFallback: const <String>['NotoSans'],
-                        ),
-                        onSelectionHighlight: (int start, int end) =>
-                            _createHighlight(context, start, end),
-                        onHighlightTapped: (LegalHighlight highlight) =>
-                            _editHighlight(context, highlight),
-                      ),
-                    ],
-                  );
-                },
-              ),
-              const SizedBox(height: LegalHubTheme.spaceLg),
-              const LegalDisclaimerLine(),
-            ],
-          ),
-        ),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              LegalHubTheme.marginMobile,
-              0,
-              LegalHubTheme.marginMobile,
-              LegalHubTheme.spaceSm,
-            ),
-            child: Wrap(
-              spacing: LegalHubTheme.spaceSm,
-              runSpacing: LegalHubTheme.spaceXs,
-              alignment: WrapAlignment.spaceBetween,
-              children: <Widget>[
-                OutlinedButton.icon(
-                  onPressed: detail.previousArticleId == null
-                      ? null
-                      : cubit.openPrevious,
-                  icon: const Icon(Icons.chevron_left),
-                  label: Text(l10n.libraryPreviousArticle),
-                ),
-                OutlinedButton.icon(
-                  onPressed: detail.nextArticleId == null
-                      ? null
-                      : cubit.openNext,
-                  icon: const Icon(Icons.chevron_right),
-                  label: Text(l10n.libraryNextArticle),
-                ),
-              ],
-            ),
-          ),
-        ),
+        _buildArticle(context, l10n, text, scheme),
+        _buildFooter(l10n, cubit),
       ],
+    );
+  }
+
+  Widget _buildArticle(
+    BuildContext context,
+    AppLocalizations l10n,
+    TextTheme text,
+    ColorScheme scheme,
+  ) {
+    return Expanded(
+      child: ListView(
+        padding: const EdgeInsetsDirectional.all(LegalHubTheme.marginMobile),
+        children: <Widget>[
+          Text(detail.documentTitleAr, style: text.titleMedium),
+          if (detail.isSample)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(
+                top: LegalHubTheme.spaceXs,
+              ),
+              child: const Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: SampleBadge(),
+              ),
+            ),
+          if (embedded)
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: _BookmarkAction(),
+            ),
+          const SizedBox(height: LegalHubTheme.space2xs),
+          Text(
+            l10n.libraryArticlePosition(
+              detail.article.ordinal,
+              detail.articleTotal,
+            ),
+            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: LegalHubTheme.spaceMd),
+          Text(
+            l10n.libraryArticleNumberLabel(detail.article.articleNumber),
+            style: text.headlineSmall,
+          ),
+          if (detail.article.headingAr != null) ...<Widget>[
+            const SizedBox(height: LegalHubTheme.spaceXs),
+            Text(detail.article.headingAr!, style: text.titleMedium),
+          ],
+          const SizedBox(height: LegalHubTheme.spaceMd),
+          BlocBuilder<ArticleUserDataCubit, ArticleUserDataState>(
+            builder: (BuildContext context, ArticleUserDataState state) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  if (state.staleHighlights.isNotEmpty)
+                    _StaleNotice(highlights: state.staleHighlights),
+                  HighlightedBody(
+                    body: detail.article.bodyAr,
+                    highlights: state.drawableHighlights,
+                    // The Library corpus is Arabic source text even when
+                    // the UI locale is English. Using the Latin family as
+                    // the primary font splits the span into per-word
+                    // fallback runs, which makes a single highlight paint
+                    // as separate boxes. Pin the Arabic family so the
+                    // highlight is one continuous span.
+                    textStyle: text.bodyLarge?.copyWith(
+                      height: 1.7,
+                      fontFamily: 'NotoNaskhArabic',
+                      fontFamilyFallback: const <String>['NotoSans'],
+                    ),
+                    onSelectionHighlight: (int start, int end) =>
+                        _createHighlight(context, start, end),
+                    onHighlightTapped: (LegalHighlight highlight) =>
+                        _editHighlight(context, highlight),
+                  ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: LegalHubTheme.spaceLg),
+          const LegalDisclaimerLine(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFooter(AppLocalizations l10n, LibraryArticleCubit cubit) {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          LegalHubTheme.marginMobile,
+          0,
+          LegalHubTheme.marginMobile,
+          LegalHubTheme.spaceSm,
+        ),
+        child: Wrap(
+          spacing: LegalHubTheme.spaceSm,
+          runSpacing: LegalHubTheme.spaceXs,
+          alignment: WrapAlignment.spaceBetween,
+          children: <Widget>[
+            OutlinedButton.icon(
+              onPressed: detail.previousArticleId == null
+                  ? null
+                  : cubit.openPrevious,
+              icon: const Icon(Icons.chevron_left),
+              label: Text(l10n.libraryPreviousArticle),
+            ),
+            OutlinedButton.icon(
+              onPressed: detail.nextArticleId == null ? null : cubit.openNext,
+              icon: const Icon(Icons.chevron_right),
+              label: Text(l10n.libraryNextArticle),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

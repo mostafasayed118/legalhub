@@ -6,10 +6,10 @@ import 'package:legalhub/features/library/data/fake_library_gateway.dart';
 import 'package:legalhub/features/library/domain/legal_document_detail.dart';
 import 'package:legalhub/features/library/domain/library_gateway.dart';
 import 'package:legalhub/features/library/presentation/library_document_screen.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/library_gateway_stub.dart';
+import '../../support/pump_app.dart';
 
 void main() {
   tearDown(resetServiceLocator);
@@ -18,26 +18,18 @@ void main() {
     WidgetTester tester, {
     LibraryGateway? gateway,
     String documentId = 'legal-doc-1',
-  }) async {
-    if (gateway == null) {
-      configureDependencies();
-    } else {
-      await resetServiceLocator();
-      serviceLocator.registerLazySingleton<LibraryGateway>(() => gateway);
-    }
-    tester.view.physicalSize = const Size(900, 2400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: LibraryDocumentScreen(documentId: documentId),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  }) => pumpApp(
+    tester,
+    configure: gateway == null,
+    size: const Size(900, 2400),
+    home: LibraryDocumentScreen(documentId: documentId),
+    setUp: gateway == null
+        ? null
+        : () async {
+            await resetServiceLocator();
+            serviceLocator.registerLazySingleton<LibraryGateway>(() => gateway);
+          },
+  );
 
   group('document reader', () {
     testWidgets('renders the header, the sample badge and the disclaimer', (

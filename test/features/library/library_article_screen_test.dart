@@ -8,10 +8,10 @@ import 'package:legalhub/features/library/domain/legal_article_detail.dart';
 import 'package:legalhub/features/library/domain/library_gateway.dart';
 import 'package:legalhub/features/library/domain/library_user_data_gateway.dart';
 import 'package:legalhub/features/library/presentation/library_article_screen.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/library_gateway_stub.dart';
+import '../../support/pump_app.dart';
 
 void main() {
   tearDown(resetServiceLocator);
@@ -35,31 +35,23 @@ void main() {
     WidgetTester tester, {
     LibraryGateway? gateway,
     String articleId = 'legal-art-1-3',
-  }) async {
-    if (gateway == null) {
-      configureDependencies();
-    } else {
-      await resetServiceLocator();
-      serviceLocator.registerLazySingleton<LibraryGateway>(() => gateway);
-      // The reader also resolves the reader's own data seam; a stub-based pump
-      // has to provide it, exactly as it provides the corpus gateway.
-      serviceLocator.registerLazySingleton<LibraryUserDataGateway>(
-        FakeLibraryUserDataGateway.new,
-      );
-    }
-    tester.view.physicalSize = const Size(900, 2400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: LibraryArticleScreen(articleId: articleId),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  }) => pumpApp(
+    tester,
+    configure: gateway == null,
+    size: const Size(900, 2400),
+    home: LibraryArticleScreen(articleId: articleId),
+    setUp: gateway == null
+        ? null
+        : () async {
+            await resetServiceLocator();
+            serviceLocator.registerLazySingleton<LibraryGateway>(() => gateway);
+            // The reader also resolves the reader's own data seam; a stub-based
+            // pump has to provide it, exactly as it provides the corpus one.
+            serviceLocator.registerLazySingleton<LibraryUserDataGateway>(
+              FakeLibraryUserDataGateway.new,
+            );
+          },
+  );
 
   group('article reader', () {
     testWidgets('renders the article body, its number and the position', (

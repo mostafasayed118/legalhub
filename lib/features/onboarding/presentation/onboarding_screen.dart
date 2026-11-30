@@ -3,6 +3,7 @@ import 'package:legalhub/app/legalhub_motion.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
 import 'package:legalhub/app/router.dart';
 import 'package:legalhub/app/service_locator.dart';
+import 'package:legalhub/features/auth/presentation/widgets/auth_buttons.dart';
 import 'package:legalhub/features/onboarding/presentation/onboarding_cubit.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:legalhub/shared/widgets/widgets.dart';
@@ -65,108 +66,124 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body: SafeArea(
         child: Column(
           children: <Widget>[
-            Align(
-              alignment: AlignmentDirectional.topEnd,
-              child: Padding(
-                padding: const EdgeInsetsDirectional.all(
-                  LegalHubTheme.marginMobile,
-                ),
-                child: TextButton(
-                  onPressed: () => _complete(context),
-                  child: Text(
-                    l10n.skip,
-                    style: text.labelLarge?.copyWith(
-                      color: scheme.outline,
-                      letterSpacing: 1,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Expanded(
-              child: PageView(
-                controller: _pageController,
-                onPageChanged: (int i) => setState(() => _current = i),
-                children: List<Widget>.generate(_pageCount, (int i) {
-                  return _OnboardingPage(
-                    color: scheme.surfaceContainerLow,
-                    icon: <IconData>[
-                      Icons.gavel_outlined,
-                      Icons.event_note_outlined,
-                      Icons.shield_outlined,
-                    ][i],
-                    title: _title(i, l10n),
-                    description: _desc(i, l10n),
-                  );
-                }),
-              ),
-            ),
-            Container(
-              decoration: BoxDecoration(
-                color: scheme.surface,
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(LegalHubTheme.radius2xl),
-                ),
-                border: Border(top: BorderSide(color: scheme.outlineVariant)),
-              ),
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                LegalHubTheme.marginMobile,
-                LegalHubTheme.spaceLg,
-                LegalHubTheme.marginMobile,
-                LegalHubTheme.spaceXl,
-              ),
-              child: Column(
-                children: <Widget>[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List<Widget>.generate(_pageCount, (int i) {
-                      final bool active = i == _current;
-                      return GestureDetector(
-                        onTap: () => _pageController.animateToPage(
-                          i,
-                          duration: LegalHubMotion.durationBase,
-                          curve: LegalHubMotion.curveStandard,
-                        ),
-                        child: AnimatedContainer(
-                          duration: LegalHubMotion.durationFast,
-                          margin: const EdgeInsetsDirectional.symmetric(
-                            horizontal: LegalHubTheme.spaceXs,
-                          ),
-                          width: active ? 10 : 8,
-                          height: active ? 10 : 8,
-                          decoration: BoxDecoration(
-                            color: active
-                                ? scheme.primaryContainer
-                                : scheme.outlineVariant,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                      );
-                    }),
-                  ),
-                  const SizedBox(height: LegalHubTheme.spaceXl),
-                  ElevatedButton.icon(
-                    onPressed: _next,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: scheme.primaryContainer,
-                      foregroundColor: scheme.onPrimaryContainer,
-                    ),
-                    icon: DirectionalIcon(
-                      icon: Icons.arrow_forward,
-                      mirroredIcon: Icons.arrow_back,
-                      size: 18,
-                    ),
-                    label: Text(
-                      _current == _pageCount - 1
-                          ? l10n.onboardingGetStarted
-                          : l10n.onboardingContinue,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            _buildSkipButton(context, l10n, scheme, text),
+            _buildPages(scheme, l10n),
+            _buildFooter(context, l10n, scheme),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildSkipButton(
+    BuildContext context,
+    AppLocalizations l10n,
+    ColorScheme scheme,
+    TextTheme text,
+  ) {
+    return Align(
+      alignment: AlignmentDirectional.topEnd,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(LegalHubTheme.marginMobile),
+        child: TextButton(
+          onPressed: () => _complete(context),
+          child: Text(
+            l10n.skip,
+            style: text.labelLarge?.copyWith(
+              color: scheme.outline,
+              letterSpacing: 1,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPages(ColorScheme scheme, AppLocalizations l10n) {
+    return Expanded(
+      child: PageView(
+        controller: _pageController,
+        onPageChanged: (int i) => setState(() => _current = i),
+        children: List<Widget>.generate(_pageCount, (int i) {
+          return _OnboardingPage(
+            color: scheme.surfaceContainerLow,
+            icon: <IconData>[
+              Icons.gavel_outlined,
+              Icons.event_note_outlined,
+              Icons.shield_outlined,
+            ][i],
+            title: _title(i, l10n),
+            description: _desc(i, l10n),
+          );
+        }),
+      ),
+    );
+  }
+
+  Widget _buildFooter(
+    BuildContext context,
+    AppLocalizations l10n,
+    ColorScheme scheme,
+  ) {
+    return Container(
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(LegalHubTheme.radius2xl),
+        ),
+        border: Border(top: BorderSide(color: scheme.outlineVariant)),
+      ),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        LegalHubTheme.marginMobile,
+        LegalHubTheme.spaceLg,
+        LegalHubTheme.marginMobile,
+        LegalHubTheme.spaceXl,
+      ),
+      child: Column(
+        children: <Widget>[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List<Widget>.generate(_pageCount, (int i) {
+              final bool active = i == _current;
+              return GestureDetector(
+                onTap: () => _pageController.animateToPage(
+                  i,
+                  duration: LegalHubMotion.durationBase,
+                  curve: LegalHubMotion.curveStandard,
+                ),
+                child: AnimatedContainer(
+                  duration: LegalHubMotion.durationFast,
+                  margin: const EdgeInsetsDirectional.symmetric(
+                    horizontal: LegalHubTheme.spaceXs,
+                  ),
+                  width: active ? 10 : 8,
+                  height: active ? 10 : 8,
+                  decoration: BoxDecoration(
+                    color: active
+                        ? scheme.primaryContainer
+                        : scheme.outlineVariant,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              );
+            }),
+          ),
+          const SizedBox(height: LegalHubTheme.spaceXl),
+          ElevatedButton.icon(
+            onPressed: _next,
+            style: authPrimaryButtonStyle(context),
+            icon: DirectionalIcon(
+              icon: Icons.arrow_forward,
+              mirroredIcon: Icons.arrow_back,
+              size: 18,
+            ),
+            label: Text(
+              _current == _pageCount - 1
+                  ? l10n.onboardingGetStarted
+                  : l10n.onboardingContinue,
+            ),
+          ),
+        ],
       ),
     );
   }

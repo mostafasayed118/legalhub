@@ -12,7 +12,8 @@ import 'package:legalhub/app/deep_link/deep_link_config.dart';
 ///   `<scheme>://auth/v1/callback` (a scheme in
 ///   [DeepLinkConfig.acceptedSchemes], the flavor's custom scheme which the
 ///   emailed recovery link targets) or
-///   `https://legalhub.app/auth/v1/callback` (the OS-verified App Link /
+///   `https://legalhub-website.vercel.app/auth/v1/callback` (the
+///   OS-verified App Link /
 ///   Universal Link); and
 /// * a non-empty PKCE `code` in the query string, with no implicit-flow
 ///   session parameters and no fragment anywhere.

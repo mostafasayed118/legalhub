@@ -8,8 +8,9 @@ import 'package:legalhub/core/roles/user_role.dart';
 import 'package:legalhub/features/matters/domain/matter.dart';
 import 'package:legalhub/features/matters/domain/matter_gateway.dart';
 import 'package:legalhub/features/search/presentation/search_screen.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../support/pump_app.dart';
 
 void main() {
   tearDown(resetServiceLocator);
@@ -36,34 +37,23 @@ void main() {
     String initialQuery = 'Demo',
     RoleCapability? caps,
     bool localOnly = true,
-  }) async {
-    // A configured build registers the real-backend posture; the env-less
-    // default keeps the historical local-only posture.
-    if (!localOnly) {
-      serviceLocator.registerSingleton<BackendPosture>(
-        const BackendPosture(isLocalOnly: false),
-      );
-    }
-    // SearchScreen resolves the four gateways from the locator (the dev
-    // fakes in env-less runs).
-    configureDependencies();
-    // A tall surface so the grouped result rows build inside the ListView.
-    tester.view.physicalSize = const Size(800, 2400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: SearchScreen(
-          initialQuery: initialQuery,
-          capabilities: caps ?? capabilities(),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  }) => pumpApp(
+    tester,
+    size: const Size(800, 2400),
+    home: SearchScreen(
+      initialQuery: initialQuery,
+      capabilities: caps ?? capabilities(),
+    ),
+    setUp: localOnly
+        ? null
+        : () async {
+            // A configured build registers the real-backend posture; the
+            // env-less default keeps the historical local-only posture.
+            serviceLocator.registerSingleton<BackendPosture>(
+              const BackendPosture(isLocalOnly: false),
+            );
+          },
+  );
 
   group('search surface (Phase 11 slice 11.1)', () {
     testWidgets(

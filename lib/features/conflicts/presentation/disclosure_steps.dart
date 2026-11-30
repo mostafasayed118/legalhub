@@ -298,107 +298,139 @@ class _PartyStepState extends State<_PartyStep> {
       builder: (BuildContext context, DisclosureState state) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(
-            l10n.conflictsStepOf(2),
-            style: Theme.of(context).textTheme.labelSmall,
-          ),
-          const SizedBox(height: LegalHubTheme.spaceXs),
-          Text(
-            l10n.conflictsPartyIdentification,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: LegalHubTheme.spaceSm),
-          Text(
-            l10n.conflictsPartyBody,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: LegalHubTheme.spaceMd),
-          Text(
-            l10n.conflictsAddInvolvedParty,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-          const SizedBox(height: LegalHubTheme.spaceXs),
-          LegalHubTextField(
-            controller: _name,
-            hint: l10n.conflictsPartyNameHint,
-            label: l10n.conflictsPartyName,
-          ),
-          const SizedBox(height: LegalHubTheme.spaceSm),
-          DropdownButtonFormField<ConflictPartyRole>(
-            initialValue: _role,
-            decoration: InputDecoration(labelText: l10n.conflictsPartyRole),
-            items: <DropdownMenuItem<ConflictPartyRole>>[
-              for (final ConflictPartyRole role in ConflictPartyRole.values)
-                DropdownMenuItem<ConflictPartyRole>(
-                  value: role,
-                  child: Text(_roleLabel(l10n, role)),
-                ),
-            ],
-            onChanged: (ConflictPartyRole? value) {
-              if (value != null) {
-                setState(() => _role = value);
-              }
-            },
-          ),
-          const SizedBox(height: LegalHubTheme.spaceSm),
-          LegalHubTextField(
-            controller: _jurisdiction,
-            hint: l10n.conflictsPartyJurisdictionHint,
-            label: l10n.conflictsPartyJurisdiction,
-          ),
-          const SizedBox(height: LegalHubTheme.spaceSm),
-          OutlinedButton(
-            onPressed: () {
-              cubit.addParty(
-                name: _name.text,
-                role: _role,
-                jurisdiction: _jurisdiction.text,
-              );
-              _name.clear();
-              _jurisdiction.clear();
-            },
-            child: Text(l10n.conflictsAddParty),
-          ),
-          const SizedBox(height: LegalHubTheme.spaceLg),
-          Text(
-            l10n.conflictsIdentifiedParties(state.draft.parties.length),
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-          for (int i = 0; i < state.draft.parties.length; i++)
-            ListTile(
-              title: Text(state.draft.parties[i].name),
-              subtitle: Text(
-                '${_roleLabel(l10n, state.draft.parties[i].role).toUpperCase()} · '
-                '${state.draft.parties[i].jurisdiction}',
-              ),
-              trailing: TextButton(
-                onPressed: () => cubit.removeParty(i),
-                child: Text(l10n.conflictsRemoveParty),
-              ),
-            ),
-          const SizedBox(height: LegalHubTheme.spaceLg),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: cubit.back,
-                  child: Text(l10n.conflictsBack),
-                ),
-              ),
-              const SizedBox(width: LegalHubTheme.spaceSm),
-              Expanded(
-                child: FilledButton(
-                  onPressed: state.draft.parties.isEmpty
-                      ? null
-                      : cubit.nextFromParties,
-                  child: Text(l10n.conflictsNextStep),
-                ),
-              ),
-            ],
-          ),
+          ..._buildHeader(l10n),
+          ..._buildPartyForm(l10n, cubit),
+          ..._buildPartyList(l10n, cubit, state),
+          ..._buildFooter(l10n, cubit, state),
         ],
       ),
     );
+  }
+
+  List<Widget> _buildHeader(AppLocalizations l10n) {
+    return <Widget>[
+      Text(
+        l10n.conflictsStepOf(2),
+        style: Theme.of(context).textTheme.labelSmall,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceXs),
+      Text(
+        l10n.conflictsPartyIdentification,
+        style: Theme.of(context).textTheme.titleLarge,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      Text(
+        l10n.conflictsPartyBody,
+        style: Theme.of(context).textTheme.bodyMedium,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      Text(
+        l10n.conflictsAddInvolvedParty,
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceXs),
+    ];
+  }
+
+  List<Widget> _buildPartyForm(AppLocalizations l10n, DisclosureCubit cubit) {
+    return <Widget>[
+      LegalHubTextField(
+        controller: _name,
+        hint: l10n.conflictsPartyNameHint,
+        label: l10n.conflictsPartyName,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      DropdownButtonFormField<ConflictPartyRole>(
+        initialValue: _role,
+        decoration: InputDecoration(labelText: l10n.conflictsPartyRole),
+        items: <DropdownMenuItem<ConflictPartyRole>>[
+          for (final ConflictPartyRole role in ConflictPartyRole.values)
+            DropdownMenuItem<ConflictPartyRole>(
+              value: role,
+              child: Text(_roleLabel(l10n, role)),
+            ),
+        ],
+        onChanged: (ConflictPartyRole? value) {
+          if (value != null) {
+            setState(() => _role = value);
+          }
+        },
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      LegalHubTextField(
+        controller: _jurisdiction,
+        hint: l10n.conflictsPartyJurisdictionHint,
+        label: l10n.conflictsPartyJurisdiction,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      OutlinedButton(
+        onPressed: () {
+          cubit.addParty(
+            name: _name.text,
+            role: _role,
+            jurisdiction: _jurisdiction.text,
+          );
+          _name.clear();
+          _jurisdiction.clear();
+        },
+        child: Text(l10n.conflictsAddParty),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceLg),
+    ];
+  }
+
+  List<Widget> _buildPartyList(
+    AppLocalizations l10n,
+    DisclosureCubit cubit,
+    DisclosureState state,
+  ) {
+    return <Widget>[
+      Text(
+        l10n.conflictsIdentifiedParties(state.draft.parties.length),
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
+      for (int i = 0; i < state.draft.parties.length; i++)
+        ListTile(
+          title: Text(state.draft.parties[i].name),
+          subtitle: Text(
+            '${_roleLabel(l10n, state.draft.parties[i].role).toUpperCase()} · '
+            '${state.draft.parties[i].jurisdiction}',
+          ),
+          trailing: TextButton(
+            onPressed: () => cubit.removeParty(i),
+            child: Text(l10n.conflictsRemoveParty),
+          ),
+        ),
+      const SizedBox(height: LegalHubTheme.spaceLg),
+    ];
+  }
+
+  List<Widget> _buildFooter(
+    AppLocalizations l10n,
+    DisclosureCubit cubit,
+    DisclosureState state,
+  ) {
+    return <Widget>[
+      Row(
+        children: <Widget>[
+          Expanded(
+            child: OutlinedButton(
+              onPressed: cubit.back,
+              child: Text(l10n.conflictsBack),
+            ),
+          ),
+          const SizedBox(width: LegalHubTheme.spaceSm),
+          Expanded(
+            child: FilledButton(
+              onPressed: state.draft.parties.isEmpty
+                  ? null
+                  : cubit.nextFromParties,
+              child: Text(l10n.conflictsNextStep),
+            ),
+          ),
+        ],
+      ),
+    ];
   }
 }
 

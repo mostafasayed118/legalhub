@@ -49,7 +49,9 @@ class SupabaseDocumentApiImpl implements SupabaseDocumentApi {
     String needle,
     int limit,
   ) {
-    return SupabaseSeam.boundTable(table, columns);
+    // Page size only: a title ilike would drop the document-type and matter-
+    // title hits the client matcher covers. The client stays the arbiter.
+    return SupabaseSeam.boundTable(table, columns, limit: limit);
   }
 
   /// Binds the matter-scoped read to the app-level client via the shared

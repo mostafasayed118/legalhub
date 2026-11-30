@@ -2,6 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/organizations/organization_gateway.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/matters/domain/matter.dart';
@@ -28,7 +30,8 @@ import 'task_board_state.dart';
 /// create sheet's matter dropdown and [loadAssignableMembers] feeds the assign
 /// sheet's roster. Both return the seam outcome unchanged (the sheets own
 /// their loading/error presentation).
-class TaskBoardCubit extends Cubit<TaskBoardState> {
+class TaskBoardCubit extends Cubit<TaskBoardState>
+    with ListLoadMixin<TaskItem, TaskBoardState> {
   TaskBoardCubit(this._gateway, this._matterGateway, this._organizationGateway)
     : super(const TaskBoardState());
 
@@ -38,7 +41,28 @@ class TaskBoardCubit extends Cubit<TaskBoardState> {
 
   final WriteGate _writeGate = WriteGate();
 
-  bool _loading = false;
+  /// 45 s bounds cross-device staleness while serving a re-navigation from
+  /// memory (the approvals reference). Every own write patches the returned
+  /// row in place, so a success must invalidate before the next read.
+  final ListReadCache<Result<List<TaskItem>>> _cache =
+      ListReadCache<Result<List<TaskItem>>>();
+
+  @override
+  ListReadCache<Result<List<TaskItem>>>? get listCache => _cache;
+
+  @override
+  String? get listCacheKey => 'task_board';
+
+  @override
+  ViewState<List<TaskItem>> viewOf(TaskBoardState state) => state.tasks;
+
+  @override
+  TaskBoardState withView(
+    TaskBoardState state,
+    ViewState<List<TaskItem>> view,
+  ) => view is ViewLoading<List<TaskItem>>
+      ? state.copyWith(tasks: view, actionError: null)
+      : state.copyWith(tasks: view);
 
   /// The matter choices for the create sheet (the gateway's own failure is
   /// returned, never swallowed into an empty list).
@@ -51,44 +75,8 @@ class TaskBoardCubit extends Cubit<TaskBoardState> {
     return _organizationGateway.listAssignableMembers(matterId: matterId);
   }
 
-  Future<void> load() async {
-    if (isClosed || _loading) {
-      return;
-    }
-    _loading = true;
-    if (state.tasks is! ViewLoading<List<TaskItem>>) {
-      // A reload also clears the previous write error — the banner belongs
-      // to the last action, not to the new read.
-      emit(
-        state.copyWith(
-          tasks: const ViewLoading<List<TaskItem>>(),
-          actionError: null,
-        ),
-      );
-    }
-    final Result<List<TaskItem>> result;
-    try {
-      result = await _gateway.fetchTasks();
-    } finally {
-      // Reset on throw too: a blown read must not wedge the retry guard.
-      _loading = false;
-    }
-    if (isClosed) {
-      return;
-    }
-    switch (result) {
-      case Success<List<TaskItem>>(value: final List<TaskItem> tasks):
-        emit(
-          state.copyWith(
-            tasks: tasks.isEmpty
-                ? const ViewEmpty<List<TaskItem>>()
-                : ViewSuccess<List<TaskItem>>(tasks),
-          ),
-        );
-      case Failure<List<TaskItem>>(error: final AppError error):
-        emit(state.copyWith(tasks: viewStateForFailure<List<TaskItem>>(error)));
-    }
-  }
+  Future<void> load() =>
+      loadList(fetch: _gateway.fetchTasks, dedupeInFlight: true);
 
   /// Creates a task on [matterId]. The title is trimmed here (the sheet
   /// validates non-empty before submitting). Returns null on success or the
@@ -155,6 +143,7 @@ class TaskBoardCubit extends Cubit<TaskBoardState> {
         onSuccess: () async {
           final Result<TaskItem>? result = writeResult;
           if (result is Success<TaskItem>) {
+            _cache.invalidateAll();
             emit(
               state.copyWith(
                 tasks: _patchedTasks(result.value),

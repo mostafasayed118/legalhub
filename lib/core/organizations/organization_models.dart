@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import 'package:legalhub/core/auth/session.dart';
+import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/roles/user_role.dart';
 
 export 'package:legalhub/core/auth/session.dart' show MembershipStatus;
@@ -185,6 +186,18 @@ class OrgFailure extends Equatable {
   @override
   List<Object?> get props => <Object?>[kind, message];
 }
+
+/// The typed presentation error for an organization failure. One declaration
+/// instead of the three per-cubit `_appError` copies (audit 7c); only the code
+/// prefix and fallback copy differ per surface.
+AppError appErrorFromOrgFailure(
+  OrgFailure failure, {
+  required String codePrefix,
+  required String fallbackMessage,
+}) => AppError(
+  code: '$codePrefix.${failure.kind.name}',
+  userMessage: failure.message ?? fallbackMessage,
+);
 
 /// Explicit success/failure boundary for organization domain operations.
 sealed class OrgOutcome<T> {

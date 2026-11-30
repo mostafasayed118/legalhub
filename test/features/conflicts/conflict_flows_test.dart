@@ -104,6 +104,13 @@ void main() {
     expect(find.text('Check New Party or Entity'), findsOneWidget);
   });
 
+  testWidgets('the check screen exposes no no-op filter affordance (RED 7a)', (
+    WidgetTester tester,
+  ) async {
+    await open(tester, '/conflicts/check');
+    expect(find.byTooltip('Client'), findsNothing);
+  });
+
   testWidgets('wizard advances and steps back without losing the draft', (
     WidgetTester tester,
   ) async {
@@ -477,9 +484,6 @@ void main() {
           tester.element(find.byType(ConflictCheckScreen)),
         ),
       );
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.byIcon(Icons.account_circle_outlined));
       await tester.pumpAndSettle();
 
       cubit.emit(

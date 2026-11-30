@@ -48,7 +48,7 @@ void main() {
       build: () => MatterCubit(gateway),
       act: (MatterCubit cubit) => cubit.load(),
       expect: () => <MatterState>[
-        const MatterState(matters: ViewEmpty<List<Matter>>()),
+        MatterState(matters: const ViewEmpty<List<Matter>>()),
       ],
     );
 
@@ -101,7 +101,7 @@ void main() {
       },
       expect: () => <MatterState>[
         MatterState(matters: ViewError<List<Matter>>(_loadFailure)),
-        const MatterState(matters: ViewLoading<List<Matter>>()),
+        MatterState(matters: const ViewLoading<List<Matter>>()),
         MatterState(matters: ViewSuccess<List<Matter>>(_matters)),
       ],
       verify: (_) => expect(gateway.fetchCalls, 2),

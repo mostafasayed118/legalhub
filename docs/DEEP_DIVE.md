@@ -48,15 +48,16 @@ SELECT-only grant, RPC-only writes, and no platform-owner access at all.
   as the credential-free fakes, and env-configured builds flip per seam.
 - **Localization** — full EN / AR / TR with RTL layouts and generated
   localizations.
-- **Live backend** — migrations 01–31, the 22 public policies and the full
-  RPC surface were applied to the dev project on 2026-10-28; RPC writes and the
-  participant read gates are live
+- **Live backend** — migrations 01–36, the 22 public policies and the full
+  RPC surface are applied to the dev project (01–31 on 2026-10-28;
+  32–36 verified live on 2026-11-30, including migration 35's helper-function
+  revokes). RPC writes and the participant read gates are live
   ([apply record](docs/live_apply_2026-10-28_audit_followups.md)). Live payment
   collection stays disabled until the Paymob secrets and a dated D-11 exception
   are in place. `research-analyze` and `video-token` are deployed but return
   `provider_not_configured` until `RIVER_*` / `LIVEKIT_*` are added.
-- **Quality gates** — 2167 test declarations (2163 at runtime, 10 skipped
-  capture/golden-only), analyzer-clean, `dart format` pinned to the
+- **Quality gates** — 2480 test declarations (2508 at runtime, 12 skipped
+  capture-only), analyzer-clean, `dart format` pinned to the
   CI toolchain, a hash-pinned governance ledger (`scripts/verify_ledger.sh`)
   reconciling docs claims against the git object database, and
   `docs/audit/LegalHub_AUDIT_2026-09-21.md` as the running build journal.
@@ -121,7 +122,7 @@ recorded prerequisites are approved — see
   Wired into presentation via `SignUpCubit`/`SignUpGateway`; the redaction
   invariant is pinned by a failure-path `blocTest` in
   `test/features/auth/sign_up_cubit_test.dart`.
-- Tests (2420 total) — full suite green 2026-11-18 (2447 at runtime; 13 capture/golden-only tests skipped by default): Result, AppError, UseCase, ViewState, AuthCubit (demo
+- Tests (2480 total) — full suite green 2026-11-26 (2508 at runtime; 12 capture-only tests skipped by default; "total" counts tracked `test(`/`testWidgets(`/`blocTest(` declarations, "at runtime" counts executed cases after parameterisation): Result, AppError, UseCase, ViewState, AuthCubit (demo
   session + gateway-failure error path), LocaleCubit (locale persistence +
   unsupported-code rejection), ThemeCubit (mode persistence + restart
   restore), Redactor (password/OTP/email/Bearer redaction with leak guards),
@@ -474,9 +475,10 @@ HTTP layer and lock the exact postgrest await shape the app depends on —
 (2: `from().select()` plain + chained `.eq()` → raw row list). A future
 postgrest upgrade that changes the await contract fails loudly in CI, not on
 a device (the on-device create-org crash this class caused is recorded in
-`docs/current_applied_surface_2026-08-08.md` §1d). Current suite: **2420 tests**
-(2420 tracked declarations, 2447 at runtime; 13 capture/golden-only tests
-skipped by default; ledger `verify_ledger.sh` PASS).
+`docs/current_applied_surface_2026-08-08.md` §1d). Current suite: **2480 tests**
+(2480 tracked `test(`/`testWidgets(`/`blocTest(` declarations, 2508 executed
+cases at runtime; 12 capture-only tests skipped by default; ledger
+`verify_ledger.sh` PASS).
 
 ## Fonts and licenses
 

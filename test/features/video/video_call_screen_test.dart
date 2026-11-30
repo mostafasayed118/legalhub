@@ -3,9 +3,11 @@ import 'dart:collection';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/features/video/data/livekit_video_room.dart';
 import 'package:legalhub/features/video/domain/video_gateway.dart';
 import 'package:legalhub/features/video/domain/video_session.dart';
 import 'package:legalhub/features/video/domain/video_token.dart';
+import 'package:legalhub/features/video/presentation/video_call_cubit.dart';
 import 'package:legalhub/features/video/presentation/video_call_screen.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:livekit_client/livekit_client.dart';
@@ -117,6 +119,19 @@ void main() {
     VideoRoomTeardown? teardown,
     Room Function()? roomFactory,
   }) async {
+    // The screen's public seams changed: connector/teardown/roomFactory now
+    // build the provider-free controller instead of being owned by the widget.
+    final LiveKitVideoRoomController controller = LiveKitVideoRoomController(
+      roomFactory: roomFactory ?? _newRoom,
+      connector: connector,
+      onTearDown: teardown ?? _noopTeardown,
+    );
+    final VideoCallCubit cubit = VideoCallCubit(
+      controller: controller,
+      gateway: _StubVideoGateway(),
+      session: _session,
+      token: _token,
+    );
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -125,9 +140,9 @@ void main() {
           session: _session,
           token: _token,
           gateway: _StubVideoGateway(),
-          connector: connector,
-          teardown: teardown ?? _noopTeardown,
-          roomFactory: roomFactory ?? _newRoom,
+          controller: controller,
+          participantsView: LiveKitVideoParticipantsView(controller),
+          cubit: cubit,
         ),
       ),
     );

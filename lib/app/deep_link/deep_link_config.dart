@@ -11,7 +11,7 @@ import 'package:legalhub/app/flavor.dart';
 class DeepLinkConfig {
   const DeepLinkConfig({
     required this.scheme,
-    this.verifiedHost = 'legalhub.app',
+    this.verifiedHost = 'legalhub-website.vercel.app',
     this.acceptedSchemes = const <String>{
       'com.legalhub.app',
       'com.legalhub.app.dev',
@@ -21,7 +21,7 @@ class DeepLinkConfig {
   /// The store-facing configuration (un-suffixed application ID).
   const DeepLinkConfig.production()
     : scheme = 'com.legalhub.app',
-      verifiedHost = 'legalhub.app',
+      verifiedHost = 'legalhub-website.vercel.app',
       acceptedSchemes = const <String>{
         'com.legalhub.app',
         'com.legalhub.app.dev',
@@ -36,7 +36,7 @@ class DeepLinkConfig {
   final String scheme;
 
   /// The verified https host for OS-verified App Links / Universal Links
-  /// (`https://legalhub.app/.well-known/`).
+  /// (`https://legalhub-website.vercel.app/.well-known/`).
   final String verifiedHost;
 
   /// Schemes whose auth callbacks classify. Both flavors' schemes stay

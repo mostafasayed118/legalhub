@@ -9,13 +9,14 @@ part 'cubit_list_surface_body.dart';
 
 /// The cubit-scoped list-surface shell (audit 2026-09-21, M-10).
 ///
-/// Five screens — approvals, compliance alerts, task board, billing invoices
-/// and the notification feed — repeated this skeleton near-verbatim: a
-/// `Scaffold` body that provides a cubit, a surface widget whose `initState`
-/// schedules the first load in a post-frame callback, and a `SafeArea` +
-/// `BlocBuilder` rendering a [ViewStateList]. The audit found the duplication
-/// was not just the switch but the *scaffolding around* it, with three pairs
-/// byte-identical.
+/// Seven screens across eight call sites — approvals, compliance alerts, task
+/// board, the notification feed, video consultations, attorney administration
+/// and the library saved surface (bookmarks and highlights/history render
+/// twice) — repeated this skeleton near-verbatim: a `Scaffold` body that
+/// provides a cubit, a surface widget whose `initState` schedules the first
+/// load in a post-frame callback, and a `SafeArea` + `BlocBuilder` rendering a
+/// [ViewStateList]. The audit found the duplication was not just the switch
+/// but the *scaffolding around* it, with three pairs byte-identical.
 ///
 /// Each call site now supplies only what actually differs: the cubit factory,
 /// the state→rows projection, the load call, the row tile, and the copy.

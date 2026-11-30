@@ -7,10 +7,10 @@ import 'package:legalhub/features/library/domain/legal_search_hit.dart';
 import 'package:legalhub/features/library/domain/library_errors.dart';
 import 'package:legalhub/features/library/domain/library_gateway.dart';
 import 'package:legalhub/features/library/presentation/library_search_screen.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/library_gateway_stub.dart';
+import '../../support/pump_app.dart';
 
 void main() {
   tearDown(resetServiceLocator);
@@ -31,26 +31,18 @@ void main() {
     WidgetTester tester, {
     LibraryGateway? gateway,
     String initialQuery = '',
-  }) async {
-    if (gateway == null) {
-      configureDependencies();
-    } else {
-      await resetServiceLocator();
-      serviceLocator.registerLazySingleton<LibraryGateway>(() => gateway);
-    }
-    tester.view.physicalSize = const Size(900, 1800);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: LibrarySearchScreen(initialQuery: initialQuery),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  }) => pumpApp(
+    tester,
+    configure: gateway == null,
+    size: const Size(900, 1800),
+    home: LibrarySearchScreen(initialQuery: initialQuery),
+    setUp: gateway == null
+        ? null
+        : () async {
+            await resetServiceLocator();
+            serviceLocator.registerLazySingleton<LibraryGateway>(() => gateway);
+          },
+  );
 
   group('library search', () {
     testWidgets('opens on the no-query arm, not a spinner or an error', (

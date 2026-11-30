@@ -47,7 +47,9 @@ void main() {
     test('accepts the verified https callback', () {
       expect(
         AuthCallbackUri.pkceCode(
-          Uri.parse('https://legalhub.app/auth/v1/callback?code=abc123'),
+          Uri.parse(
+            'https://legalhub-website.vercel.app/auth/v1/callback?code=abc123',
+          ),
         ),
         'abc123',
       );

@@ -7,37 +7,23 @@ import 'package:legalhub/features/documents/data/fake_document_gateway.dart';
 import 'package:legalhub/features/documents/domain/document.dart';
 import 'package:legalhub/features/documents/domain/document_gateway.dart';
 import 'package:legalhub/features/documents/presentation/document_list_screen.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:legalhub/shared/widgets/matter_link_chip.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../support/pump_app.dart';
 
 void main() {
   tearDown(resetServiceLocator);
 
-  Future<void> pumpVault(
-    WidgetTester tester, {
-    RoleCapability? capabilities,
-  }) async {
+  Future<void> pumpVault(WidgetTester tester, {RoleCapability? capabilities}) {
     // Default to the client's real capability map (the D-C4 posture: the
     // chip renders under canViewMatters, true for every bootstrap role).
     final RoleCapability effectiveCapabilities =
         capabilities ?? roleCapabilities[UserRole.client]!;
-    // DocumentListScreen resolves DocumentGateway/MatterGateway from the
-    // locator (the dev fakes in env-less runs).
-    configureDependencies();
-    // A tall surface so the full synthetic list builds inside the ListView.
-    tester.view.physicalSize = const Size(800, 1600);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: DocumentListScreen(capabilities: effectiveCapabilities),
-      ),
+    return pumpApp(
+      tester,
+      home: DocumentListScreen(capabilities: effectiveCapabilities),
     );
-    await tester.pumpAndSettle();
   }
 
   // The tiles render the created date through the same locale-aware shape

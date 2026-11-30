@@ -2,6 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/compliance/domain/compliance_alert.dart';
 import 'package:legalhub/features/compliance/domain/compliance_gateway.dart';
@@ -17,49 +19,47 @@ import 'compliance_alerts_state.dart';
 /// [acknowledge] / [resolve] return the typed [AppError] on failure and null
 /// on success so the sheets can render localized inline copy; a successful
 /// write re-reads the list.
-class ComplianceAlertsCubit extends Cubit<ComplianceAlertsState> {
+class ComplianceAlertsCubit extends Cubit<ComplianceAlertsState>
+    with ListLoadMixin<ComplianceAlert, ComplianceAlertsState> {
   ComplianceAlertsCubit(this._gateway) : super(const ComplianceAlertsState());
 
   final ComplianceAlertsGateway _gateway;
 
-  /// Monotonic request id: a filter switch while a read is in flight must not
-  /// be overwritten by the older response (the SearchCubit request-sequence
-  /// pattern).
-  int _request = 0;
-
   final WriteGate _writeGate = WriteGate();
 
-  Future<void> load() async {
-    final int request = ++_request;
-    if (state.alerts is! ViewLoading<List<ComplianceAlert>>) {
-      emit(state.copyWith(alerts: const ViewLoading<List<ComplianceAlert>>()));
-    }
-    final Result<List<ComplianceAlert>> result = await _gateway.fetchAlerts(
-      status: state.status,
-      severity: state.severity,
-    );
-    if (isClosed || request != _request) {
-      return;
-    }
-    switch (result) {
-      case Success<List<ComplianceAlert>>(
-        value: final List<ComplianceAlert> alerts,
-      ):
-        emit(
-          state.copyWith(
-            alerts: alerts.isEmpty
-                ? const ViewEmpty<List<ComplianceAlert>>()
-                : ViewSuccess<List<ComplianceAlert>>(alerts),
-          ),
-        );
-      case Failure<List<ComplianceAlert>>(error: final AppError error):
-        emit(
-          state.copyWith(
-            alerts: viewStateForFailure<List<ComplianceAlert>>(error),
-          ),
-        );
-    }
+  /// 45 s bounds cross-device staleness while serving a re-navigation from
+  /// memory (the approvals reference).
+  final ListReadCache<Result<List<ComplianceAlert>>> _cache =
+      ListReadCache<Result<List<ComplianceAlert>>>();
+
+  @override
+  ListReadCache<Result<List<ComplianceAlert>>>? get listCache => _cache;
+
+  @override
+  String? get listCacheKey =>
+      'compliance:${state.status?.name ?? 'all'}:'
+      '${state.severity?.name ?? 'all'}';
+
+  /// Own writes must never be served from the pre-write page.
+  Future<void> _reloadAfterWrite() async {
+    _cache.invalidateAll();
+    await load();
   }
+
+  @override
+  ViewState<List<ComplianceAlert>> viewOf(ComplianceAlertsState state) =>
+      state.alerts;
+
+  @override
+  ComplianceAlertsState withView(
+    ComplianceAlertsState state,
+    ViewState<List<ComplianceAlert>> view,
+  ) => state.copyWith(alerts: view);
+
+  Future<void> load() => loadList(
+    fetch: () =>
+        _gateway.fetchAlerts(status: state.status, severity: state.severity),
+  );
 
   /// Switches the status filter and re-reads. Selecting the active filter is
   /// a no-op.
@@ -98,7 +98,7 @@ class ComplianceAlertsCubit extends Cubit<ComplianceAlertsState> {
           dueAt: draft.dueAt,
         ),
       ),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 
@@ -108,7 +108,7 @@ class ComplianceAlertsCubit extends Cubit<ComplianceAlertsState> {
     return _writeGate.run<void>(
       isClosed: () => isClosed,
       write: () => _gateway.acknowledge(id),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 
@@ -118,7 +118,7 @@ class ComplianceAlertsCubit extends Cubit<ComplianceAlertsState> {
     return _writeGate.run<void>(
       isClosed: () => isClosed,
       write: () => _gateway.resolve(id, note: trimOrNull(note)),
-      onSuccess: load,
+      onSuccess: _reloadAfterWrite,
     );
   }
 }

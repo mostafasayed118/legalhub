@@ -2,8 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/app/active_org_store.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/features/video/presentation/video_consultation_screen.dart';
-import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../support/pump_app.dart';
 
 void main() {
   tearDown(resetServiceLocator);
@@ -13,25 +14,15 @@ void main() {
     bool canCreate = false,
     bool canEndAny = false,
     String? currentUserId,
-  }) async {
-    configureDependencies();
-    tester.view.physicalSize = const Size(1000, 1800);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: VideoConsultationScreen(
-          canCreate: canCreate,
-          canEndAny: canEndAny,
-          currentUserId: currentUserId,
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  }) => pumpApp(
+    tester,
+    size: const Size(1000, 1800),
+    home: VideoConsultationScreen(
+      canCreate: canCreate,
+      canEndAny: canEndAny,
+      currentUserId: currentUserId,
+    ),
+  );
 
   group('video consultation screen (design §6)', () {
     testWidgets('lists sessions with statuses and the permitted actions', (

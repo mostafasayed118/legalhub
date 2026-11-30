@@ -4,6 +4,18 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'list_query_guards.dart';
 
+/// Every parameter that reaches [boundedTableSelect] for one table read.
+typedef BoundTableCall = ({
+  String table,
+  String columns,
+  String? filterColumn,
+  Object? filterValue,
+  int? limit,
+  int? offset,
+  String? ilikeColumn,
+  String? ilikeValue,
+});
+
 /// The single home for Supabase provider bindings (audit: seam duplication).
 ///
 /// Nine `*_api_impl.dart` files each carried byte-identical `_boundRpc` /
@@ -65,11 +77,58 @@ class SupabaseSeam {
 
   /// Shared table-SELECT binding: the bounded, deterministically ordered
   /// read from [boundedTableSelect] (hard row cap + index-backed order).
+  /// The fully-resolved bounded table call. Pure so the page size and filter
+  /// decision is testable without a Supabase client (audit Fix 4a).
+  static BoundTableCall buildBoundTableCall(
+    String table,
+    String columns, {
+    String? filterColumn,
+    Object? filterValue,
+    int? limit,
+    int? offset,
+    String? ilikeColumn,
+    String? ilikeValue,
+  }) => (
+    table: table,
+    columns: columns,
+    filterColumn: filterColumn,
+    filterValue: filterValue,
+    limit: limit,
+    offset: offset,
+    ilikeColumn: ilikeColumn,
+    ilikeValue: ilikeValue,
+  );
+
   static Future<List<Map<String, dynamic>>> boundTable(
     String table,
-    String columns,
-  ) {
-    return boundedTableSelect(table, columns);
+    String columns, {
+    String? filterColumn,
+    Object? filterValue,
+    int? limit,
+    int? offset,
+    String? ilikeColumn,
+    String? ilikeValue,
+  }) {
+    final BoundTableCall call = buildBoundTableCall(
+      table,
+      columns,
+      filterColumn: filterColumn,
+      filterValue: filterValue,
+      limit: limit,
+      offset: offset,
+      ilikeColumn: ilikeColumn,
+      ilikeValue: ilikeValue,
+    );
+    return boundedTableSelect(
+      call.table,
+      call.columns,
+      filterColumn: call.filterColumn,
+      filterValue: call.filterValue,
+      limit: call.limit,
+      offset: call.offset,
+      ilikeColumn: call.ilikeColumn,
+      ilikeValue: call.ilikeValue,
+    );
   }
 
   /// Shared filtered table-SELECT binding (e.g. `thread_id` scoping on the

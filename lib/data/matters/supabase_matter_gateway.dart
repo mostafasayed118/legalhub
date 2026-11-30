@@ -5,6 +5,7 @@ import 'package:legalhub/core/observability/app_log.dart';
 import 'package:legalhub/core/organizations/organization_gateway.dart';
 import 'package:legalhub/core/pagination.dart';
 import 'package:legalhub/core/practice_area.dart';
+import 'package:legalhub/data/seam_failure_mapper.dart';
 import 'package:legalhub/features/matters/domain/matter.dart';
 import 'package:legalhub/features/matters/domain/matter_gateway.dart';
 import 'supabase_matter_api.dart';
@@ -218,38 +219,39 @@ class SupabaseMatterGateway implements MatterGateway {
   /// Maps a provider failure to a redaction-safe [AppError]. The technical
   /// message is the provider's own (denial/availability text) — matter row
   /// content never crosses into errors.
-  AppError _mapFailure(SupabaseMatterException e) {
-    final (
-      String code,
-      String userMessage,
-      AppErrorKind kind,
-      AppMessageKey? messageKey,
-    ) = switch (e.kind) {
-      SupabaseMatterFailureKind.denied => (
-        'matter_read_denied',
-        'You do not have permission to view these matters.',
-        AppErrorKind.denied,
-        null,
-      ),
-      SupabaseMatterFailureKind.providerUnavailable => (
-        'matter_read_unavailable',
-        'Matters are temporarily unavailable. Please try again.',
-        AppErrorKind.unavailable,
-        null,
-      ),
-      SupabaseMatterFailureKind.unknown => (
-        'matter_read_failed',
-        'Unable to load matters. Please try again.',
-        AppErrorKind.unknown,
-        AppMessageKey.errUnableToLoadMattersPleaseTryAgain,
-      ),
-    };
-    return AppError(
-      code: code,
-      userMessage: userMessage,
-      messageKey: messageKey,
-      kind: kind,
-      technicalMessage: e.message,
-    );
-  }
+  static const Map<SupabaseMatterFailureKind, FailureCopy> _failureCopies =
+      <SupabaseMatterFailureKind, FailureCopy>{
+        SupabaseMatterFailureKind.denied: (
+          code: 'matter_read_denied',
+          userMessage: 'You do not have permission to view these matters.',
+          kind: AppErrorKind.denied,
+          messageKey: null,
+        ),
+        SupabaseMatterFailureKind.providerUnavailable: (
+          code: 'matter_read_unavailable',
+          userMessage: 'Matters are temporarily unavailable. Please try again.',
+          kind: AppErrorKind.unavailable,
+          messageKey: null,
+        ),
+        SupabaseMatterFailureKind.unknown: (
+          code: 'matter_read_failed',
+          userMessage: 'Unable to load matters. Please try again.',
+          kind: AppErrorKind.unknown,
+          messageKey: AppMessageKey.errUnableToLoadMattersPleaseTryAgain,
+        ),
+      };
+
+  static const FailureCopy _fallbackCopy = (
+    code: 'matter_read_failed',
+    userMessage: 'Unable to load matters. Please try again.',
+    kind: AppErrorKind.unknown,
+    messageKey: AppMessageKey.errUnableToLoadMattersPleaseTryAgain,
+  );
+
+  AppError _mapFailure(SupabaseMatterException e) => appErrorFor(
+    e.kind,
+    _failureCopies,
+    fallback: _fallbackCopy,
+    technicalMessage: e.message,
+  );
 }

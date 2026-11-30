@@ -12,6 +12,7 @@
 | [0008](0008-primarycontainer-code-value-canonical.md) | primaryContainer canonical value is #1A2B3C (spec table updated) | Accepted |
 | [0009](0009-legal-library-scope-and-sample-data.md) | Legal Library is a global reference module with sample-only seed data | Accepted |
 | [0010](0010-library-user-data-bookmarks-highlights-history.md) | Per-user library data: bookmarks, highlights and history | Accepted |
+| [0012](0012-result-types-per-domain-designs.md) | Result types are per-domain designs; unification permanently dropped | Accepted |
 
 ADRs record decisions that are expensive to reverse or that deviate from an
 approved specification. They do not approve deferred work; they make implicit

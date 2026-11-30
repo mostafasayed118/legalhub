@@ -58,6 +58,6 @@ not a claim of full WCAG 2.2 conformance.
 
 - Run a device TalkBack / VoiceOver pass on the surfaces listed above before
   release.
-- If golden baselines shift because of the 48dp tap-target fixes, regenerate
-  them with `gh workflow run ci.yml -f update_goldens=true` and review the
-  diff; do not hand-edit PNGs.
+- Visual comparison for the 48dp tap-target fixes is a human-reviewed wave
+  artifact (redesign contract rule 6), never a CI golden test; the golden
+  baselines were deleted by owner decision on 2026-11-30.

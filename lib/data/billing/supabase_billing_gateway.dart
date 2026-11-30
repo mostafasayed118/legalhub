@@ -1,6 +1,7 @@
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/app_message_key.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/data/seam_failure_mapper.dart';
 import 'package:legalhub/features/billing/domain/billing_gateway.dart';
 import 'package:legalhub/features/billing/domain/invoice.dart';
 import 'supabase_billing_api.dart';
@@ -143,38 +144,40 @@ class SupabaseBillingGateway implements BillingGateway {
   /// Maps a provider failure to a redaction-safe [AppError]. The technical
   /// message is the provider's own (denial/availability text) — invoice row
   /// content never crosses into errors.
-  AppError _mapFailure(SupabaseBillingException e) {
-    final (
-      String code,
-      String userMessage,
-      AppErrorKind kind,
-      AppMessageKey? messageKey,
-    ) = switch (e.kind) {
-      SupabaseBillingFailureKind.denied => (
-        'invoice_read_denied',
-        'You do not have permission to view these invoices.',
-        AppErrorKind.denied,
-        null,
-      ),
-      SupabaseBillingFailureKind.providerUnavailable => (
-        'invoice_read_unavailable',
-        'Invoices are temporarily unavailable. Please try again.',
-        AppErrorKind.unavailable,
-        null,
-      ),
-      SupabaseBillingFailureKind.unknown => (
-        'invoice_read_failed',
-        'Unable to load invoices. Please try again.',
-        AppErrorKind.unknown,
-        AppMessageKey.errUnableToLoadInvoicesPleaseTryAgain,
-      ),
-    };
-    return AppError(
-      code: code,
-      userMessage: userMessage,
-      messageKey: messageKey,
-      kind: kind,
-      technicalMessage: e.message,
-    );
-  }
+  static const Map<SupabaseBillingFailureKind, FailureCopy> _failureCopies =
+      <SupabaseBillingFailureKind, FailureCopy>{
+        SupabaseBillingFailureKind.denied: (
+          code: 'invoice_read_denied',
+          userMessage: 'You do not have permission to view these invoices.',
+          kind: AppErrorKind.denied,
+          messageKey: null,
+        ),
+        SupabaseBillingFailureKind.providerUnavailable: (
+          code: 'invoice_read_unavailable',
+          userMessage:
+              'Invoices are temporarily unavailable. Please try again.',
+          kind: AppErrorKind.unavailable,
+          messageKey: null,
+        ),
+        SupabaseBillingFailureKind.unknown: (
+          code: 'invoice_read_failed',
+          userMessage: 'Unable to load invoices. Please try again.',
+          kind: AppErrorKind.unknown,
+          messageKey: AppMessageKey.errUnableToLoadInvoicesPleaseTryAgain,
+        ),
+      };
+
+  static const FailureCopy _fallbackCopy = (
+    code: 'invoice_read_failed',
+    userMessage: 'Unable to load invoices. Please try again.',
+    kind: AppErrorKind.unknown,
+    messageKey: AppMessageKey.errUnableToLoadInvoicesPleaseTryAgain,
+  );
+
+  AppError _mapFailure(SupabaseBillingException e) => appErrorFor(
+    e.kind,
+    _failureCopies,
+    fallback: _fallbackCopy,
+    technicalMessage: e.message,
+  );
 }

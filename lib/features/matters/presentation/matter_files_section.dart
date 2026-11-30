@@ -81,94 +81,102 @@ class _MatterFilesSectionState extends State<MatterFilesSection> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              OutlinedButton.icon(
-                onPressed: transfer.isBusy
-                    ? null
-                    : () => context.read<FileTransferCubit>().pickAndUpload(
-                        widget.matterId,
-                      ),
-                icon: const Icon(Icons.upload_file),
-                label: Text(l10n.fileUploadAction),
-              ),
-              if (transfer.phase == FileTransferPhase.uploading) ...<Widget>[
-                const SizedBox(height: LegalHubTheme.spaceSm),
-                LinearProgressIndicator(
-                  semanticsLabel: l10n.fileUploading(transfer.fileName ?? ''),
-                ),
-                const SizedBox(height: LegalHubTheme.spaceXs),
-                Text(
-                  l10n.fileUploading(transfer.fileName ?? ''),
-                  style: text.bodySmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-              if (transfer.phase == FileTransferPhase.failure) ...<Widget>[
-                const SizedBox(height: LegalHubTheme.spaceXs),
-                Text(
-                  _transferErrorCopy(l10n, transfer.error!),
-                  style: text.bodySmall?.copyWith(color: scheme.error),
-                ),
-              ],
-              const SizedBox(height: LegalHubTheme.spaceMd),
-              BlocBuilder<MatterWorkspaceCubit, MatterWorkspaceState>(
-                buildWhen:
-                    (
-                      MatterWorkspaceState previous,
-                      MatterWorkspaceState current,
-                    ) => previous.files != current.files,
-                builder: (BuildContext context, MatterWorkspaceState state) {
-                  return WorkspaceSection<FileMetadata>(
-                    state: state.files,
-                    onRetry: () =>
-                        context.read<MatterWorkspaceCubit>().loadFiles(),
-                    errorCopy: l10n.filesError,
-                    emptyCopy: l10n.matterWorkspaceFilesEmpty,
-                    viewAllCopy: l10n.viewAll,
-                    itemBuilder: (BuildContext context, FileMetadata file) =>
-                        Tooltip(
-                          message: l10n.fileOpenAction,
-                          child: AppTile(
-                            title: DemoLabels(
-                              l10n,
-                              localOnly: backendIsLocalOnly,
-                            ).fileName(file.name),
-                            subtitles: <String>[
-                              fileSizeLabel(l10n, file.sizeBytes),
-                            ],
-                            icon: Icons.description_outlined,
-                            trailing: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: <Widget>[
-                                Icon(
-                                  Icons.open_in_new,
-                                  size: 16,
-                                  color: scheme.primary,
-                                ),
-                                const SizedBox(width: LegalHubTheme.spaceXs),
-                                Text(
-                                  l10n.fileOpenAction,
-                                  style: text.bodySmall?.copyWith(
-                                    color: scheme.primary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            onTap: transfer.isBusy
-                                ? null
-                                : () => context
-                                      .read<FileTransferCubit>()
-                                      .openFile(file),
-                          ),
-                        ),
-                  );
-                },
-              ),
+              ..._buildUploadStatus(context, l10n, transfer, scheme, text),
+              ..._buildFilesList(context, l10n, transfer, scheme, text),
             ],
           );
         },
       ),
     );
+  }
+
+  List<Widget> _buildUploadStatus(
+    BuildContext context,
+    AppLocalizations l10n,
+    FileTransferState transfer,
+    ColorScheme scheme,
+    TextTheme text,
+  ) {
+    return <Widget>[
+      OutlinedButton.icon(
+        onPressed: transfer.isBusy
+            ? null
+            : () => context.read<FileTransferCubit>().pickAndUpload(
+                widget.matterId,
+              ),
+        icon: const Icon(Icons.upload_file),
+        label: Text(l10n.fileUploadAction),
+      ),
+      if (transfer.phase == FileTransferPhase.uploading) ...<Widget>[
+        const SizedBox(height: LegalHubTheme.spaceSm),
+        LinearProgressIndicator(
+          semanticsLabel: l10n.fileUploading(transfer.fileName ?? ''),
+        ),
+        const SizedBox(height: LegalHubTheme.spaceXs),
+        Text(
+          l10n.fileUploading(transfer.fileName ?? ''),
+          style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+        ),
+      ],
+      if (transfer.phase == FileTransferPhase.failure) ...<Widget>[
+        const SizedBox(height: LegalHubTheme.spaceXs),
+        Text(
+          _transferErrorCopy(l10n, transfer.error!),
+          style: text.bodySmall?.copyWith(color: scheme.error),
+        ),
+      ],
+      const SizedBox(height: LegalHubTheme.spaceMd),
+    ];
+  }
+
+  List<Widget> _buildFilesList(
+    BuildContext context,
+    AppLocalizations l10n,
+    FileTransferState transfer,
+    ColorScheme scheme,
+    TextTheme text,
+  ) {
+    return <Widget>[
+      BlocBuilder<MatterWorkspaceCubit, MatterWorkspaceState>(
+        buildWhen:
+            (MatterWorkspaceState previous, MatterWorkspaceState current) =>
+                previous.files != current.files,
+        builder: (BuildContext context, MatterWorkspaceState state) {
+          return WorkspaceSection<FileMetadata>(
+            state: state.files,
+            onRetry: () => context.read<MatterWorkspaceCubit>().loadFiles(),
+            errorCopy: l10n.filesError,
+            emptyCopy: l10n.matterWorkspaceFilesEmpty,
+            viewAllCopy: l10n.viewAll,
+            itemBuilder: (BuildContext context, FileMetadata file) => Tooltip(
+              message: l10n.fileOpenAction,
+              child: AppTile(
+                title: DemoLabels(
+                  l10n,
+                  localOnly: backendIsLocalOnly,
+                ).fileName(file.name),
+                subtitles: <String>[fileSizeLabel(l10n, file.sizeBytes)],
+                icon: Icons.description_outlined,
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Icon(Icons.open_in_new, size: 16, color: scheme.primary),
+                    const SizedBox(width: LegalHubTheme.spaceXs),
+                    Text(
+                      l10n.fileOpenAction,
+                      style: text.bodySmall?.copyWith(color: scheme.primary),
+                    ),
+                  ],
+                ),
+                onTap: transfer.isBusy
+                    ? null
+                    : () => context.read<FileTransferCubit>().openFile(file),
+              ),
+            ),
+          );
+        },
+      ),
+    ];
   }
 }
 

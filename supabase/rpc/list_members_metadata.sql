@@ -1,11 +1,10 @@
 -- rpc/list_members_metadata.sql — P1.3 bounded (2026-09-22). SUPERSEDES the P2 zero-arg
 -- version (REVIEWED & APPLIED — dev project, 2026-08-01).
 --
--- **NOT YET APPLIED.** Owner decision OI-D4 authorizes the apply through the
--- owner's path after the standard rehearsal → apply → battery re-run. Until
--- this file is applied, the shipped client must keep calling the zero-arg
--- signature; the client's p_limit/p_offset flip lands in the same release as
--- the apply (an argument the function does not accept yet is a hard RPC error).
+-- **APPLIED** on the dev project; verified live 2026-11-30 (bounded signature
+-- present, 1..500 clamp in the body). Owner decision OI-D4 covered the apply
+-- through the owner's path. Zero-arg calls still resolve through the defaults;
+-- the client's p_limit/p_offset flip is now a safe follow-up.
 --
 -- What changed and why (audit 2026-09-21, H-8): the platform-admin RPCs were
 -- the one path meeting the "unbounded query that will grow without limit"

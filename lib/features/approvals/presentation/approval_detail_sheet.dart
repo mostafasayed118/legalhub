@@ -159,6 +159,83 @@ class _ApprovalDetailSheetState extends State<ApprovalDetailSheet> {
     });
   }
 
+  List<Widget> _buildHeader(AppLocalizations l10n, DemoLabels labels) {
+    return <Widget>[
+      Text(
+        labels.approvalTitle(widget.approval.title),
+        style: Theme.of(context).textTheme.titleLarge,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      _statusLine(l10n),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      Text(
+        '${l10n.approvalDetailKind}: '
+        '${approvalKindLabel(l10n, widget.approval.kind)}',
+        style: Theme.of(context).textTheme.bodyMedium,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      Text(
+        '${l10n.approvalDetailCreated}: '
+        '${formatMediumDate(l10n, widget.approval.createdAt.toLocal())}',
+        style: Theme.of(context).textTheme.bodyMedium,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+    ];
+  }
+
+  List<Widget> _buildDescription(AppLocalizations l10n, DemoLabels labels) {
+    if (widget.approval.description == null) {
+      return const <Widget>[];
+    }
+    return <Widget>[
+      const SizedBox(height: LegalHubTheme.spaceMd),
+      Text(
+        l10n.approvalDetailDescription,
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+      const SizedBox(height: LegalHubTheme.spaceXs),
+      Text(labels.approvalDescription(widget.approval.description!)),
+    ];
+  }
+
+  List<Widget> _buildDecisionControls(AppLocalizations l10n) {
+    if (!_canDecide) {
+      return const <Widget>[];
+    }
+    return <Widget>[
+      const SizedBox(height: LegalHubTheme.spaceLg),
+      TextField(
+        controller: _note,
+        enabled: !_submitting,
+        maxLines: 3,
+        maxLength: kDecisionNoteMaxLength,
+        decoration: InputDecoration(
+          labelText: l10n.approvalDecideNoteLabel,
+          errorText: _noteError,
+          border: const OutlineInputBorder(),
+        ),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      FilledButton(
+        onPressed: _submitting ? null : () => _decide(approve: true),
+        child: _submitting
+            ? const SizedBox.square(
+                dimension: 18,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Text(l10n.approvalApprove),
+      ),
+      const SizedBox(height: LegalHubTheme.spaceSm),
+      OutlinedButton(
+        onPressed: _submitting ? null : () => _decide(approve: false),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Theme.of(context).colorScheme.error,
+        ),
+        child: Text(l10n.approvalReject),
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
@@ -174,70 +251,14 @@ class _ApprovalDetailSheetState extends State<ApprovalDetailSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Text(
-                labels.approvalTitle(widget.approval.title),
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: LegalHubTheme.spaceSm),
-              _statusLine(l10n),
-              const SizedBox(height: LegalHubTheme.spaceSm),
-              Text(
-                '${l10n.approvalDetailKind}: '
-                '${approvalKindLabel(l10n, widget.approval.kind)}',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: LegalHubTheme.spaceSm),
-              Text(
-                '${l10n.approvalDetailCreated}: '
-                '${formatMediumDate(l10n, widget.approval.createdAt.toLocal())}',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              if (widget.approval.description != null) ...<Widget>[
-                const SizedBox(height: LegalHubTheme.spaceMd),
-                Text(
-                  l10n.approvalDetailDescription,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const SizedBox(height: LegalHubTheme.spaceXs),
-                Text(labels.approvalDescription(widget.approval.description!)),
-              ],
+              ..._buildHeader(l10n, labels),
+              ..._buildDescription(l10n, labels),
               if (widget.approval.decidedAt != null ||
                   widget.approval.decisionNote != null) ...<Widget>[
                 const SizedBox(height: LegalHubTheme.spaceMd),
                 _decisionSection(l10n),
               ],
-              if (_canDecide) ...<Widget>[
-                const SizedBox(height: LegalHubTheme.spaceLg),
-                TextField(
-                  controller: _note,
-                  enabled: !_submitting,
-                  maxLines: 3,
-                  maxLength: kDecisionNoteMaxLength,
-                  decoration: InputDecoration(
-                    labelText: l10n.approvalDecideNoteLabel,
-                    errorText: _noteError,
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: LegalHubTheme.spaceSm),
-                FilledButton(
-                  onPressed: _submitting ? null : () => _decide(approve: true),
-                  child: _submitting
-                      ? const SizedBox.square(
-                          dimension: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(l10n.approvalApprove),
-                ),
-                const SizedBox(height: LegalHubTheme.spaceSm),
-                OutlinedButton(
-                  onPressed: _submitting ? null : () => _decide(approve: false),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Theme.of(context).colorScheme.error,
-                  ),
-                  child: Text(l10n.approvalReject),
-                ),
-              ],
+              ..._buildDecisionControls(l10n),
               if (_canCancel) ...<Widget>[
                 const SizedBox(height: LegalHubTheme.spaceLg),
                 OutlinedButton(

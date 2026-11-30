@@ -1,6 +1,7 @@
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/app_message_key.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/data/seam_failure_mapper.dart';
 import 'package:legalhub/features/notifications/domain/notification.dart';
 import 'package:legalhub/features/notifications/domain/notification_gateway.dart';
 import 'supabase_notification_api.dart';
@@ -125,40 +126,43 @@ class SupabaseNotificationGateway implements NotificationGateway {
   /// Maps a provider failure to a redaction-safe [AppError]. The technical
   /// message is the provider's own (denial/availability text) — notification
   /// row content never crosses into errors.
-  AppError _mapFailure(SupabaseNotificationException e) {
-    final (
-      String code,
-      String userMessage,
-      AppErrorKind kind,
-      AppMessageKey? messageKey,
-    ) = switch (e.kind) {
-      SupabaseNotificationFailureKind.denied => (
-        'notification_read_denied',
-        'You do not have permission to view these notifications.',
-        AppErrorKind.denied,
-        null,
-      ),
-      SupabaseNotificationFailureKind.providerUnavailable => (
-        'notification_read_unavailable',
-        'Notifications are temporarily unavailable. Please try again.',
-        AppErrorKind.unavailable,
-        AppMessageKey.errNotificationsAreTemporarilyUnavailablePleaseTryAgain,
-      ),
-      SupabaseNotificationFailureKind.unknown => (
-        'notification_read_failed',
-        'Unable to load notifications. Please try again.',
-        AppErrorKind.unknown,
-        AppMessageKey.errUnableToLoadNotificationsPleaseTryAgain,
-      ),
-    };
-    return AppError(
-      code: code,
-      userMessage: userMessage,
-      messageKey: messageKey,
-      kind: kind,
-      technicalMessage: e.message,
-    );
-  }
+  static const Map<SupabaseNotificationFailureKind, FailureCopy>
+  _failureCopies = <SupabaseNotificationFailureKind, FailureCopy>{
+    SupabaseNotificationFailureKind.denied: (
+      code: 'notification_read_denied',
+      userMessage: 'You do not have permission to view these notifications.',
+      kind: AppErrorKind.denied,
+      messageKey: null,
+    ),
+    SupabaseNotificationFailureKind.providerUnavailable: (
+      code: 'notification_read_unavailable',
+      userMessage:
+          'Notifications are temporarily unavailable. Please try again.',
+      kind: AppErrorKind.unavailable,
+      messageKey:
+          AppMessageKey.errNotificationsAreTemporarilyUnavailablePleaseTryAgain,
+    ),
+    SupabaseNotificationFailureKind.unknown: (
+      code: 'notification_read_failed',
+      userMessage: 'Unable to load notifications. Please try again.',
+      kind: AppErrorKind.unknown,
+      messageKey: AppMessageKey.errUnableToLoadNotificationsPleaseTryAgain,
+    ),
+  };
+
+  static const FailureCopy _fallbackCopy = (
+    code: 'notification_read_failed',
+    userMessage: 'Unable to load notifications. Please try again.',
+    kind: AppErrorKind.unknown,
+    messageKey: AppMessageKey.errUnableToLoadNotificationsPleaseTryAgain,
+  );
+
+  AppError _mapFailure(SupabaseNotificationException e) => appErrorFor(
+    e.kind,
+    _failureCopies,
+    fallback: _fallbackCopy,
+    technicalMessage: e.message,
+  );
 
   @override
   Future<Result<int>> markNotificationsRead(List<String> ids) async {
