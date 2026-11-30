@@ -3680,4 +3680,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertTakeAction => 'Take action';
+
+  @override
+  String get conflictWaiversTitle => 'Conflict Waiver Status';
+
+  @override
+  String get conflictWaiversBody =>
+      'Monitor and track the lifecycle of active conflict of interest waivers.';
+
+  @override
+  String get conflictWaiversFilterAll => 'All';
+
+  @override
+  String get conflictWaiverApproved => 'Approved';
+
+  @override
+  String get conflictWaiverUnderReview => 'Under Review';
+
+  @override
+  String get conflictWaiverActionRequired => 'Action Required';
+
+  @override
+  String get conflictWaiverSubmitted => 'Submitted';
+
+  @override
+  String get conflictWaiverLastAction => 'Last action';
+
+  @override
+  String conflictWaiversShowing(int shown, int total) {
+    return 'Showing $shown of $total active waivers';
+  }
+
+  @override
+  String get conflictWaiversEmpty => 'No waivers match this filter.';
+
+  @override
+  String get conflictWaiversLoadError => 'Could not load conflict waivers.';
+
+  @override
+  String get conflictWaiversDemoNote =>
+      'Demo data — waiver requests are local-only.';
+
+  @override
+  String get conflictWaiversLink => 'Waivers';
 }

@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
+import 'package:legalhub/app/router.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/auth/session.dart';
 import 'package:legalhub/core/state/view_state.dart';
@@ -61,7 +63,15 @@ class _ConflictCheckSurfaceState extends State<_ConflictCheckSurface> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final Session? session = context.read<AuthCubit>().state.session;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.conflictsCheckTitle)),
+      appBar: AppBar(
+        title: Text(l10n.conflictsCheckTitle),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => context.push(AppRoutes.conflictsWaivers),
+            child: Text(l10n.conflictWaiversLink),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsetsDirectional.all(LegalHubTheme.marginMobile),

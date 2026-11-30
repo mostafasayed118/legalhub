@@ -6569,6 +6569,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take action'**
   String get alertTakeAction;
+
+  /// No description provided for @conflictWaiversTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict Waiver Status'**
+  String get conflictWaiversTitle;
+
+  /// No description provided for @conflictWaiversBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitor and track the lifecycle of active conflict of interest waivers.'**
+  String get conflictWaiversBody;
+
+  /// No description provided for @conflictWaiversFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get conflictWaiversFilterAll;
+
+  /// No description provided for @conflictWaiverApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get conflictWaiverApproved;
+
+  /// No description provided for @conflictWaiverUnderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Under Review'**
+  String get conflictWaiverUnderReview;
+
+  /// No description provided for @conflictWaiverActionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Action Required'**
+  String get conflictWaiverActionRequired;
+
+  /// No description provided for @conflictWaiverSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get conflictWaiverSubmitted;
+
+  /// No description provided for @conflictWaiverLastAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Last action'**
+  String get conflictWaiverLastAction;
+
+  /// No description provided for @conflictWaiversShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} active waivers'**
+  String conflictWaiversShowing(int shown, int total);
+
+  /// No description provided for @conflictWaiversEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No waivers match this filter.'**
+  String get conflictWaiversEmpty;
+
+  /// No description provided for @conflictWaiversLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load conflict waivers.'**
+  String get conflictWaiversLoadError;
+
+  /// No description provided for @conflictWaiversDemoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo data — waiver requests are local-only.'**
+  String get conflictWaiversDemoNote;
+
+  /// No description provided for @conflictWaiversLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Waivers'**
+  String get conflictWaiversLink;
 }
 
 class _AppLocalizationsDelegate

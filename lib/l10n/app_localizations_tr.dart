@@ -3682,4 +3682,48 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get alertTakeAction => 'İşlem yap';
+
+  @override
+  String get conflictWaiversTitle => 'Çıkar Çatışması Feragat Durumu';
+
+  @override
+  String get conflictWaiversBody =>
+      'Aktif çıkar çatışması feragatlarının yaşam döngüsünü izleyin.';
+
+  @override
+  String get conflictWaiversFilterAll => 'Tümü';
+
+  @override
+  String get conflictWaiverApproved => 'Onaylandı';
+
+  @override
+  String get conflictWaiverUnderReview => 'İnceleniyor';
+
+  @override
+  String get conflictWaiverActionRequired => 'İşlem Gerekli';
+
+  @override
+  String get conflictWaiverSubmitted => 'Gönderildi';
+
+  @override
+  String get conflictWaiverLastAction => 'Son işlem';
+
+  @override
+  String conflictWaiversShowing(int shown, int total) {
+    return '$shown / $total aktif feragat gösteriliyor';
+  }
+
+  @override
+  String get conflictWaiversEmpty => 'Bu filtreyle eşleşen feragat yok.';
+
+  @override
+  String get conflictWaiversLoadError =>
+      'Çıkar çatışması feragatları yüklenemedi.';
+
+  @override
+  String get conflictWaiversDemoNote =>
+      'Demo verileri — feragat talepleri yalnızca yereldir.';
+
+  @override
+  String get conflictWaiversLink => 'Feragatlar';
 }

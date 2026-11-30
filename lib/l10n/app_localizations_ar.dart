@@ -3650,4 +3650,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get alertTakeAction => 'اتخاذ إجراء';
+
+  @override
+  String get conflictWaiversTitle => 'حالة تنازلات التعارض';
+
+  @override
+  String get conflictWaiversBody =>
+      'راقب وتتبّع دورة حياة تنازلات تضارب المصالح النشطة.';
+
+  @override
+  String get conflictWaiversFilterAll => 'الكل';
+
+  @override
+  String get conflictWaiverApproved => 'معتمد';
+
+  @override
+  String get conflictWaiverUnderReview => 'قيد المراجعة';
+
+  @override
+  String get conflictWaiverActionRequired => 'إجراء مطلوب';
+
+  @override
+  String get conflictWaiverSubmitted => 'مُقدَّم';
+
+  @override
+  String get conflictWaiverLastAction => 'آخر إجراء';
+
+  @override
+  String conflictWaiversShowing(int shown, int total) {
+    return 'عرض $shown من $total تنازل نشط';
+  }
+
+  @override
+  String get conflictWaiversEmpty => 'لا توجد تنازلات مطابقة لهذا الفلتر.';
+
+  @override
+  String get conflictWaiversLoadError => 'تعذّر تحميل تنازلات التعارض.';
+
+  @override
+  String get conflictWaiversDemoNote =>
+      'بيانات تجريبية — طلبات التنازل محلية فقط.';
+
+  @override
+  String get conflictWaiversLink => 'التنازلات';
 }

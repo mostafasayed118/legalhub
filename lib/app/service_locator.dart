@@ -107,6 +107,8 @@ import 'package:legalhub/features/booking/domain/booking_prefill.dart';
 import 'package:legalhub/features/compliance/data/fake_compliance_gateway.dart';
 import 'package:legalhub/features/compliance/data/supabase_compliance_gateway.dart';
 import 'package:legalhub/features/compliance/domain/compliance_gateway.dart';
+import 'package:legalhub/features/conflicts/data/fake_conflict_waiver_gateway.dart';
+import 'package:legalhub/features/conflicts/domain/conflict_waiver.dart';
 import 'package:legalhub/features/discovery/data/fake_attorney_admin_gateway.dart';
 import 'package:legalhub/features/discovery/data/fake_attorney_gateway.dart';
 import 'package:legalhub/features/discovery/data/supabase_attorney_gateway.dart';

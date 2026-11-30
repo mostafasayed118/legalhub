@@ -27,4 +27,12 @@ void _registerDemoGateways() {
   // in _registerComplianceSeams. The AI research seam LEFT it in the research
   // slice (design §5): SyntheticAiGateway is now the env-less arm of
   // _registerResearchSeams, and configured builds use SupabaseResearchGateway.
+
+  // W1 of the Phase 10 Stitch gap plan: the waiver-status surface is demo
+  // only until a server surface exists (no env flip by design).
+  if (!serviceLocator.isRegistered<ConflictWaiverGateway>()) {
+    serviceLocator.registerLazySingleton<ConflictWaiverGateway>(
+      FakeConflictWaiverGateway.new,
+    );
+  }
 }
