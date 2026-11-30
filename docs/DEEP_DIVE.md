@@ -48,9 +48,10 @@ SELECT-only grant, RPC-only writes, and no platform-owner access at all.
   as the credential-free fakes, and env-configured builds flip per seam.
 - **Localization** — full EN / AR / TR with RTL layouts and generated
   localizations.
-- **Live backend** — migrations 01–31, the 22 public policies and the full
-  RPC surface were applied to the dev project on 2026-10-28; RPC writes and the
-  participant read gates are live
+- **Live backend** — migrations 01–34 and 36, the 22 public policies and the
+  full RPC surface are applied to the dev project (01–31 on 2026-10-28;
+  32–34 and 36 verified live on 2026-11-30). Migration 35's helper-function
+  revokes remain pending; RPC writes and the participant read gates are live
   ([apply record](docs/live_apply_2026-10-28_audit_followups.md)). Live payment
   collection stays disabled until the Paymob secrets and a dated D-11 exception
   are in place. `research-analyze` and `video-token` are deployed but return
