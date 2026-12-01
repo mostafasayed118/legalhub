@@ -3931,4 +3931,101 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictResolutionLoadError => 'Çözüm genel bakışı yüklenemedi.';
+
+  @override
+  String get conflictDashboardTitle => 'Yönetici panosu';
+
+  @override
+  String get conflictDashboardSubtitle =>
+      'Firma genelinde etik uyumun stratejik görünümü.';
+
+  @override
+  String get conflictDashboardGenerateReport => 'Rapor oluştur';
+
+  @override
+  String get conflictDashboardNewMatter => 'Yeni dosya';
+
+  @override
+  String get conflictDashboardActiveConflicts => 'Aktif çatışmalar';
+
+  @override
+  String get conflictDashboardPendingWaivers => 'Bekleyen feragatlar';
+
+  @override
+  String get conflictDashboardPendingWaiversBody => 'Onay bekliyor';
+
+  @override
+  String get conflictDashboardEscalated => 'Yükseltilmiş dosyalar';
+
+  @override
+  String get conflictDashboardEscalatedBody => 'Ortak incelemesi';
+
+  @override
+  String get conflictDashboardClearedToday => 'Bugün temizlenen';
+
+  @override
+  String get conflictDashboardQueue => 'Öncelikli çözüm kuyruğu';
+
+  @override
+  String get conflictDashboardViewAll => 'Tümünü gör';
+
+  @override
+  String get conflictDashboardMatter => 'Dosya';
+
+  @override
+  String get conflictDashboardDaysPending => 'gün bekliyor';
+
+  @override
+  String get conflictDashboardReview => 'İncele';
+
+  @override
+  String get conflictDashboardRiskHigh => 'Yüksek risk';
+
+  @override
+  String get conflictDashboardRiskMedium => 'Orta risk';
+
+  @override
+  String get conflictDashboardRiskLow => 'Düşük risk';
+
+  @override
+  String get conflictDashboardRecentWalls => 'Son etik duvarlar';
+
+  @override
+  String get conflictDashboardWallsBody =>
+      'Son 7 günde kurulan bilgi bariyerleri.';
+
+  @override
+  String get conflictDashboardBarrier => 'Bariyer:';
+
+  @override
+  String get conflictDashboardLead => 'Sorumlu';
+
+  @override
+  String get conflictDashboardRiskByDept => 'Departmana göre risk';
+
+  @override
+  String get conflictDashboardVelocity => 'Çözüm hızı';
+
+  @override
+  String get conflictDashboardVelocityBody =>
+      'Çeyrek başına ortalama çözüm günü';
+
+  @override
+  String get conflictDashboardCurrentAvg => 'Mevcut ortalama';
+
+  @override
+  String get conflictDashboardDays => 'gün';
+
+  @override
+  String get conflictDashboardPolicy => 'Politika güncellemeleri mevcut';
+
+  @override
+  String get conflictDashboardReviewChanges => 'Değişiklikleri incele';
+
+  @override
+  String get conflictDashboardActionDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictDashboardLoadError => 'Pano yüklenemedi.';
 }

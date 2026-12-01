@@ -3931,4 +3931,101 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictResolutionLoadError =>
       'The resolution overview could not be loaded.';
+
+  @override
+  String get conflictDashboardTitle => 'Executive dashboard';
+
+  @override
+  String get conflictDashboardSubtitle =>
+      'Strategic overview of firm-wide ethical compliance.';
+
+  @override
+  String get conflictDashboardGenerateReport => 'Generate report';
+
+  @override
+  String get conflictDashboardNewMatter => 'New matter';
+
+  @override
+  String get conflictDashboardActiveConflicts => 'Active conflicts';
+
+  @override
+  String get conflictDashboardPendingWaivers => 'Pending waivers';
+
+  @override
+  String get conflictDashboardPendingWaiversBody => 'Awaiting sign-off';
+
+  @override
+  String get conflictDashboardEscalated => 'Escalated matters';
+
+  @override
+  String get conflictDashboardEscalatedBody => 'Partner review';
+
+  @override
+  String get conflictDashboardClearedToday => 'Cleared today';
+
+  @override
+  String get conflictDashboardQueue => 'Priority resolution queue';
+
+  @override
+  String get conflictDashboardViewAll => 'View all';
+
+  @override
+  String get conflictDashboardMatter => 'Matter';
+
+  @override
+  String get conflictDashboardDaysPending => 'days pending';
+
+  @override
+  String get conflictDashboardReview => 'Review';
+
+  @override
+  String get conflictDashboardRiskHigh => 'High risk';
+
+  @override
+  String get conflictDashboardRiskMedium => 'Medium risk';
+
+  @override
+  String get conflictDashboardRiskLow => 'Low risk';
+
+  @override
+  String get conflictDashboardRecentWalls => 'Recent ethical walls';
+
+  @override
+  String get conflictDashboardWallsBody =>
+      'Information barriers established in the last 7 days.';
+
+  @override
+  String get conflictDashboardBarrier => 'Barrier:';
+
+  @override
+  String get conflictDashboardLead => 'Lead';
+
+  @override
+  String get conflictDashboardRiskByDept => 'Risk by department';
+
+  @override
+  String get conflictDashboardVelocity => 'Resolution velocity';
+
+  @override
+  String get conflictDashboardVelocityBody =>
+      'Average days to clear conflict per quarter';
+
+  @override
+  String get conflictDashboardCurrentAvg => 'Current average';
+
+  @override
+  String get conflictDashboardDays => 'days';
+
+  @override
+  String get conflictDashboardPolicy => 'Policy updates available';
+
+  @override
+  String get conflictDashboardReviewChanges => 'Review changes';
+
+  @override
+  String get conflictDashboardActionDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictDashboardLoadError => 'The dashboard could not be loaded.';
 }
