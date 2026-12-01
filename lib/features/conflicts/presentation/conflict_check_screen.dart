@@ -77,7 +77,16 @@ class _ConflictCheckSurfaceState extends State<_ConflictCheckSurface> {
           padding: const EdgeInsetsDirectional.all(LegalHubTheme.marginMobile),
           children: <Widget>[
             ..._buildSearchHeader(l10n),
-            const SizedBox(height: LegalHubTheme.spaceLg),
+            const SizedBox(height: LegalHubTheme.spaceSm),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => context.push(AppRoutes.conflictsResolution),
+                icon: const Icon(Icons.account_tree_outlined),
+                label: Text(l10n.conflictResolutionTitle),
+              ),
+            ),
+            const SizedBox(height: LegalHubTheme.spaceMd),
             _buildResults(l10n, session),
             const SizedBox(height: LegalHubTheme.spaceLg),
             ..._buildWatchlist(l10n),

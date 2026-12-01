@@ -3809,4 +3809,91 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictWaiverDecisionFailed => 'تعذّر حفظ القرار.';
+
+  @override
+  String get conflictResolutionTitle => 'نظرة عامة على حل التعارضات';
+
+  @override
+  String get conflictResolutionNewSearch => 'بحث تعارض جديد';
+
+  @override
+  String get conflictResolutionHighRisk => 'تعارضات عالية الخطورة';
+
+  @override
+  String get conflictResolutionHighRiskBody => 'تتطلب مراجعة فورية من شريك.';
+
+  @override
+  String get conflictResolutionInvestigations => 'تحقيقات نشطة';
+
+  @override
+  String get conflictResolutionInvestigationsBody =>
+      'فحوص جوهرية متوسطة قيد الانتظار.';
+
+  @override
+  String get conflictResolutionClearance => 'تخليص إداري';
+
+  @override
+  String get conflictResolutionClearanceBody =>
+      'تعارضات روتينية بانتظار الاعتماد.';
+
+  @override
+  String get conflictResolutionQueue => 'طابور الحل';
+
+  @override
+  String get conflictResolutionAssignedTo => 'مسند إلى';
+
+  @override
+  String get conflictResolutionDeadline => 'الموعد النهائي';
+
+  @override
+  String get conflictResolutionMateriality => 'الأهمية';
+
+  @override
+  String get conflictResolutionStatus => 'الحالة';
+
+  @override
+  String get conflictResolutionRisk => 'الخطورة';
+
+  @override
+  String get conflictResolutionInitiateWaiver => 'بدء التنازل';
+
+  @override
+  String get conflictResolutionDetails => 'التفاصيل';
+
+  @override
+  String get conflictResolutionAssignInvestigator => 'إسناد محقق';
+
+  @override
+  String get conflictResolutionMarkCleared => 'وضع علامة تم التخليص';
+
+  @override
+  String get conflictResolutionHistory => 'سجل الحل';
+
+  @override
+  String get conflictResolutionViewArchive => 'عرض الأرشيف الكامل';
+
+  @override
+  String get conflictResolutionActionDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictResolutionPriorityNeedsWaiver => 'يحتاج تنازلًا';
+
+  @override
+  String get conflictResolutionPriorityInvestigation => 'يتطلب تحقيقًا';
+
+  @override
+  String get conflictResolutionPriorityEthicalWall => 'جدار أخلاقي معلّق';
+
+  @override
+  String get conflictResolutionClearedAgo => 'تم التخليص • منذ ساعتين';
+
+  @override
+  String get conflictResolutionWallAgo => 'الجدار نشط • منذ 5 ساعات';
+
+  @override
+  String get conflictResolutionWithdrawnAgo => 'سُحب التعارض • أمس';
+
+  @override
+  String get conflictResolutionLoadError => 'تعذّر تحميل نظرة الحل العامة.';
 }
