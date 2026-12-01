@@ -76,6 +76,13 @@ class _EmptyWaiverGateway implements ConflictWaiverGateway {
   @override
   Future<ConflictWaiver> request(ConflictWaiverDraft draft) async =>
       throw UnimplementedError();
+
+  @override
+  Future<ConflictWaiver?> find(String id) async => null;
+
+  @override
+  Future<ConflictWaiver?> decide(String id, {required bool approve}) async =>
+      null;
 }
 
 class _ThrowingWaiverGateway implements ConflictWaiverGateway {
@@ -85,4 +92,11 @@ class _ThrowingWaiverGateway implements ConflictWaiverGateway {
   @override
   Future<ConflictWaiver> request(ConflictWaiverDraft draft) async =>
       throw UnimplementedError();
+
+  @override
+  Future<ConflictWaiver?> find(String id) async => null;
+
+  @override
+  Future<ConflictWaiver?> decide(String id, {required bool approve}) async =>
+      null;
 }

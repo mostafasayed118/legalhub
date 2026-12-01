@@ -3752,4 +3752,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictWaiverNewRequest => 'طلب تنازل جديد';
+
+  @override
+  String get conflictWaiverReviewTitle => 'مراجعة التنازل';
+
+  @override
+  String get conflictWaiverEntityIdentity => 'هوية الجهة';
+
+  @override
+  String get conflictWaiverClientId => 'معرّف العميل';
+
+  @override
+  String get conflictWaiverIndustry => 'القطاع';
+
+  @override
+  String get conflictWaiverJurisdiction => 'الاختصاص القضائي';
+
+  @override
+  String get conflictWaiverCurrentStatus => 'الحالة الحالية';
+
+  @override
+  String get conflictWaiverAttachedDocs => 'المستندات المرفقة';
+
+  @override
+  String get conflictWaiverExecutiveSummary => 'الملخص التنفيذي';
+
+  @override
+  String get conflictWaiverRequestId => 'معرّف الطلب';
+
+  @override
+  String get conflictWaiverSubmittedBy => 'مقدّم الطلب';
+
+  @override
+  String get conflictWaiverConflictDetectedTitle => 'تم اكتشاف تعارض';
+
+  @override
+  String get conflictWaiverProposedSafeguard => 'الضمانة المقترحة';
+
+  @override
+  String get conflictWaiverJustificationSection => 'تبرير المحامي وتحليله';
+
+  @override
+  String get conflictWaiverApprovalHistory => 'سجل الموافقات';
+
+  @override
+  String get conflictWaiverApprove => 'اعتماد التنازل';
+
+  @override
+  String get conflictWaiverRequestInfo => 'طلب مزيد من المعلومات';
+
+  @override
+  String get conflictWaiverReviewLoadError => 'تعذّر تحميل هذا التنازل.';
+
+  @override
+  String get conflictWaiverNotFound => 'التنازل غير موجود.';
+
+  @override
+  String get conflictWaiverDecisionFailed => 'تعذّر حفظ القرار.';
 }

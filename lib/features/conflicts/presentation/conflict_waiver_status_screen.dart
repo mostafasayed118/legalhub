@@ -11,6 +11,7 @@ import 'package:legalhub/shared/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'conflict_waiver_status_cubit.dart';
+import 'waiver_status_badge.dart';
 
 /// The Stitch "Conflict Waiver Status" surface (W1 of the Phase 10 gap plan).
 ///
@@ -61,7 +62,7 @@ class _WaiverStatusSurface extends StatelessWidget {
                       selected: state.filter,
                       allLabel: l10n.conflictWaiversFilterAll,
                       labelOf: (WaiverStatus status) =>
-                          _WaiverStatusLabel.of(l10n, status),
+                          waiverStatusLabel(l10n, status),
                       onSelected: context
                           .read<ConflictWaiverStatusCubit>()
                           .setFilter,
@@ -141,91 +142,80 @@ class _WaiverStatusSurface extends StatelessWidget {
       ),
       for (final ConflictWaiver waiver in waivers) ...<Widget>[
         const SizedBox(height: LegalHubTheme.spaceSm),
-        _WaiverCard(waiver: waiver),
+        _WaiverCard(
+          waiver: waiver,
+          onTap: () => _openReview(context, waiver.id),
+        ),
       ],
     ];
+  }
+
+  Future<void> _openReview(BuildContext context, String waiverId) async {
+    final bool? decided = await context.push<bool>(
+      AppRoutes.conflictWaiverReview(waiverId),
+    );
+    if (decided == true && context.mounted) {
+      await context.read<ConflictWaiverStatusCubit>().load();
+    }
   }
 }
 
 class _WaiverCard extends StatelessWidget {
-  const _WaiverCard({required this.waiver});
+  const _WaiverCard({required this.waiver, required this.onTap});
 
   final ConflictWaiver waiver;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final ColorScheme scheme = Theme.of(context).colorScheme;
     final TextTheme text = Theme.of(context).textTheme;
-    final (
-      Color chipBackground,
-      Color chipForeground,
-    ) = switch (waiver.status) {
-      WaiverStatus.approved => (
-        scheme.secondaryContainer,
-        scheme.onSecondaryContainer,
-      ),
-      WaiverStatus.underReview => (
-        scheme.tertiaryContainer,
-        scheme.onTertiaryContainer,
-      ),
-      WaiverStatus.actionRequired => (
-        scheme.errorContainer,
-        scheme.onErrorContainer,
-      ),
-    };
     final DateTime? actionAt = waiver.lastActionAt;
     final String dateLine = actionAt != null
         ? '${l10n.conflictWaiverLastAction}: '
               '${formatMediumDate(l10n, actionAt.toLocal())}'
         : '${l10n.conflictWaiverSubmitted}: '
               '${formatMediumDate(l10n, waiver.submittedAt.toLocal())}';
-    return Container(
-      padding: const EdgeInsetsDirectional.all(LegalHubTheme.spaceMd),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerLowest,
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
         borderRadius: const BorderRadius.all(
           Radius.circular(LegalHubTheme.radiusLg),
         ),
-        border: Border.all(color: scheme.outlineVariant),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
+        child: Container(
+          padding: const EdgeInsetsDirectional.all(LegalHubTheme.spaceMd),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerLowest,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(LegalHubTheme.radiusLg),
+            ),
+            border: Border.all(color: scheme.outlineVariant),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Expanded(child: Text(waiver.entityName, style: text.titleMedium)),
-              const SizedBox(width: LegalHubTheme.spaceSm),
-              LabelChip(
-                label: _WaiverStatusLabel.of(l10n, waiver.status),
-                background: chipBackground,
-                foreground: chipForeground,
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Text(waiver.entityName, style: text.titleMedium),
+                  ),
+                  const SizedBox(width: LegalHubTheme.spaceSm),
+                  WaiverStatusBadge(status: waiver.status),
+                ],
               ),
+              const SizedBox(height: LegalHubTheme.spaceXs),
+              Text(
+                '${waiver.reference} • ${waiver.practiceArea}',
+                style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+              ),
+              const SizedBox(height: LegalHubTheme.spaceXs),
+              Text(dateLine, style: text.bodySmall),
             ],
           ),
-          const SizedBox(height: LegalHubTheme.spaceXs),
-          Text(
-            '${waiver.reference} • ${waiver.practiceArea}',
-            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-          const SizedBox(height: LegalHubTheme.spaceXs),
-          Text(dateLine, style: text.bodySmall),
-        ],
+        ),
       ),
     );
-  }
-}
-
-/// Literal wrapper so the chip label stays centralized with the filter
-/// labels (both map the same enum).
-class _WaiverStatusLabel {
-  const _WaiverStatusLabel._();
-
-  static String of(AppLocalizations l10n, WaiverStatus status) {
-    return switch (status) {
-      WaiverStatus.approved => l10n.conflictWaiverApproved,
-      WaiverStatus.underReview => l10n.conflictWaiverUnderReview,
-      WaiverStatus.actionRequired => l10n.conflictWaiverActionRequired,
-    };
   }
 }
