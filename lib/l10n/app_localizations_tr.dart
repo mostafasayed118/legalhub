@@ -4028,4 +4028,67 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictDashboardLoadError => 'Pano yüklenemedi.';
+
+  @override
+  String get conflictActionTitle => 'Çatışma çözümü';
+
+  @override
+  String get conflictActionRequired => 'İşlem gerekli';
+
+  @override
+  String get conflictActionBody =>
+      'Dosya #892-A\'da potansiyel bir çıkar çatışması tespit edildi. Riski azaltmak ve uyumu sağlamak için aşağıdan uygun prosedürel işlemi seçin.';
+
+  @override
+  String get conflictActionSelect => 'Prosedür seç';
+
+  @override
+  String get conflictActionCancel => 'İptal';
+
+  @override
+  String get conflictActionEthicalWall => 'Etik duvar başlat';
+
+  @override
+  String get conflictActionEthicalWallEta => 'Tahmini 24-48 saat';
+
+  @override
+  String get conflictActionEthicalWallBody =>
+      'Belirli avukatlar veya uygulama grupları arasında bilgi bariyeri kurun; belge erişimi kısıtlanır ve iletişimler günlüğe kaydedilir.';
+
+  @override
+  String get conflictActionWaiver => 'Feragat talep et';
+
+  @override
+  String get conflictActionWaiverEta => 'Tahmini 3-5 gün';
+
+  @override
+  String get conflictActionWaiverBody =>
+      'Etkilenen müvekkillere resmi bir çıkar çatışması feragatı hazırlayın ve iletin; müvekkil imzası ve ortak onayı gerekir.';
+
+  @override
+  String get conflictActionEscalate => 'Ortağa yükselt';
+
+  @override
+  String get conflictActionEscalateEta => 'Tahmini 12-24 saat';
+
+  @override
+  String get conflictActionEscalateBody =>
+      'Bu potansiyel çatışmayı doğrudan denetleyici ortak ve etik komitesine inceleme ve karar için yönlendirin.';
+
+  @override
+  String get conflictActionDisclosure => 'Düzenleyici bildirim dosyala';
+
+  @override
+  String get conflictActionDisclosureEta => 'Tahmini 7-14 gün';
+
+  @override
+  String get conflictActionDisclosureBody =>
+      'Düzenleyici kurumlar için harici bildirimler hazırlayın; bu, uyum iş akışlarını ve harici denetim günlüğünü tetikler.';
+
+  @override
+  String get conflictActionDemo =>
+      'Yalnızca demo — bu prosedür sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictActionEntry => 'İşlem yap';
 }

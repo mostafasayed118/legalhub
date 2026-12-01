@@ -4028,4 +4028,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conflictDashboardLoadError => 'The dashboard could not be loaded.';
+
+  @override
+  String get conflictActionTitle => 'Conflict resolution';
+
+  @override
+  String get conflictActionRequired => 'Action required';
+
+  @override
+  String get conflictActionBody =>
+      'A potential conflict of interest has been identified in matter #892-A. Please select the appropriate procedural action below to mitigate risk and ensure compliance.';
+
+  @override
+  String get conflictActionSelect => 'Select procedure';
+
+  @override
+  String get conflictActionCancel => 'Cancel';
+
+  @override
+  String get conflictActionEthicalWall => 'Initiate ethical wall';
+
+  @override
+  String get conflictActionEthicalWallEta => 'Est. 24-48h';
+
+  @override
+  String get conflictActionEthicalWallBody =>
+      'Establish an information barrier between specific attorneys or practice groups; document access is restricted and communications are logged.';
+
+  @override
+  String get conflictActionWaiver => 'Request waiver';
+
+  @override
+  String get conflictActionWaiverEta => 'Est. 3-5 days';
+
+  @override
+  String get conflictActionWaiverBody =>
+      'Draft and route a formal conflict waiver to affected clients; requires client signature and partner approval.';
+
+  @override
+  String get conflictActionEscalate => 'Escalate to partner';
+
+  @override
+  String get conflictActionEscalateEta => 'Est. 12-24h';
+
+  @override
+  String get conflictActionEscalateBody =>
+      'Route this potential conflict directly to the supervising partner and ethics committee for review and determination.';
+
+  @override
+  String get conflictActionDisclosure => 'File regulatory disclosure';
+
+  @override
+  String get conflictActionDisclosureEta => 'Est. 7-14 days';
+
+  @override
+  String get conflictActionDisclosureBody =>
+      'Prepare external disclosures for regulatory bodies; this triggers compliance workflows and external audit logging.';
+
+  @override
+  String get conflictActionDemo =>
+      'Demo only — this procedure lands with the server slice.';
+
+  @override
+  String get conflictActionEntry => 'Take action';
 }

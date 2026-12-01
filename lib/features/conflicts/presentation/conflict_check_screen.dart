@@ -78,13 +78,20 @@ class _ConflictCheckSurfaceState extends State<_ConflictCheckSurface> {
           children: <Widget>[
             ..._buildSearchHeader(l10n),
             const SizedBox(height: LegalHubTheme.spaceSm),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                onPressed: () => context.push(AppRoutes.conflictsResolution),
-                icon: const Icon(Icons.account_tree_outlined),
-                label: Text(l10n.conflictResolutionTitle),
-              ),
+            Wrap(
+              spacing: LegalHubTheme.spaceSm,
+              children: <Widget>[
+                TextButton.icon(
+                  onPressed: () => context.push(AppRoutes.conflictsResolution),
+                  icon: const Icon(Icons.account_tree_outlined),
+                  label: Text(l10n.conflictResolutionTitle),
+                ),
+                TextButton.icon(
+                  onPressed: () => context.push(AppRoutes.conflictsTakeAction),
+                  icon: const Icon(Icons.playlist_add_check_outlined),
+                  label: Text(l10n.conflictActionEntry),
+                ),
+              ],
             ),
             const SizedBox(height: LegalHubTheme.spaceMd),
             _buildResults(l10n, session),
