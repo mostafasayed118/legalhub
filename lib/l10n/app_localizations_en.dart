@@ -4230,4 +4230,69 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictWallDemo =>
       'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictAnalyticsTitle => 'Conflict analytics';
+
+  @override
+  String get conflictAnalyticsOverview => 'Q3 conflict clearance overview';
+
+  @override
+  String get conflictAnalyticsCritical => 'Critical conflicts identified';
+
+  @override
+  String get conflictAnalyticsFromLastWeek => 'from last week';
+
+  @override
+  String get conflictAnalyticsPending => 'Pending clearance';
+
+  @override
+  String get conflictAnalyticsTurnaround => 'Average turnaround: 2.4 days';
+
+  @override
+  String get conflictAnalyticsCleared => 'Cleared matters (MTD)';
+
+  @override
+  String get conflictAnalyticsVsLastQuarter => 'vs last quarter';
+
+  @override
+  String get conflictAnalyticsRiskByArea => 'Risk by practice area';
+
+  @override
+  String get conflictAnalyticsGlobalRisk => 'Global jurisdictional risk';
+
+  @override
+  String get conflictAnalyticsViewMap => 'View map';
+
+  @override
+  String get conflictAnalyticsFlagged => 'Recent flagged entities';
+
+  @override
+  String get conflictAnalyticsDetails => 'Details';
+
+  @override
+  String get conflictAnalyticsRiskCritical => 'Critical';
+
+  @override
+  String get conflictAnalyticsRiskElevated => 'Elevated';
+
+  @override
+  String get conflictAnalyticsRiskStandard => 'Standard';
+
+  @override
+  String get conflictAnalyticsStatusWaiverPending => 'Waiver pending';
+
+  @override
+  String get conflictAnalyticsStatusUnderReview => 'Under review';
+
+  @override
+  String get conflictAnalyticsStatusCleared => 'Cleared (auto)';
+
+  @override
+  String get conflictAnalyticsDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictAnalyticsLoadError =>
+      'The analytics report could not be loaded.';
 }

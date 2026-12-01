@@ -4230,4 +4230,68 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get conflictWallDemo =>
       'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictAnalyticsTitle => 'Çatışma analitiği';
+
+  @override
+  String get conflictAnalyticsOverview => 'Q3 çatışma temizleme genel bakışı';
+
+  @override
+  String get conflictAnalyticsCritical => 'Tespit edilen kritik çatışmalar';
+
+  @override
+  String get conflictAnalyticsFromLastWeek => 'geçen haftadan';
+
+  @override
+  String get conflictAnalyticsPending => 'Temizleme bekliyor';
+
+  @override
+  String get conflictAnalyticsTurnaround => 'Ortalama işlem süresi: 2.4 gün';
+
+  @override
+  String get conflictAnalyticsCleared => 'Temizlenen dosyalar (bu ay)';
+
+  @override
+  String get conflictAnalyticsVsLastQuarter => 'geçen çeyreğe göre';
+
+  @override
+  String get conflictAnalyticsRiskByArea => 'Uygulama alanına göre risk';
+
+  @override
+  String get conflictAnalyticsGlobalRisk => 'Küresel yargı riski';
+
+  @override
+  String get conflictAnalyticsViewMap => 'Haritayı gör';
+
+  @override
+  String get conflictAnalyticsFlagged => 'Son işaretlenen kuruluşlar';
+
+  @override
+  String get conflictAnalyticsDetails => 'Ayrıntılar';
+
+  @override
+  String get conflictAnalyticsRiskCritical => 'Kritik';
+
+  @override
+  String get conflictAnalyticsRiskElevated => 'Yüksek';
+
+  @override
+  String get conflictAnalyticsRiskStandard => 'Standart';
+
+  @override
+  String get conflictAnalyticsStatusWaiverPending => 'Feragat bekliyor';
+
+  @override
+  String get conflictAnalyticsStatusUnderReview => 'İnceleniyor';
+
+  @override
+  String get conflictAnalyticsStatusCleared => 'Temizlendi (otomatik)';
+
+  @override
+  String get conflictAnalyticsDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictAnalyticsLoadError => 'Analitik raporu yüklenemedi.';
 }
