@@ -85,7 +85,9 @@ class _RiskSurface extends StatelessWidget {
                     Expanded(
                       child: _KpiCard(
                         label: l10n.conflictRiskKpiConflicts,
-                        value: dashboard.kpis.directConflicts.toString(),
+                        value: dashboard.kpis.directConflicts
+                            .toString()
+                            .padLeft(2, '0'),
                         tone: scheme.error,
                       ),
                     ),
