@@ -4861,4 +4861,70 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictFilingsLoadError => 'Başvurular panosu yüklenemedi.';
+
+  @override
+  String get conflictAdvTitle => 'Gelişmiş analitik';
+
+  @override
+  String get conflictAdvSubtitle =>
+      'Firma genelinde verimlilik ve tahsilatın üst düzey teşhisi.';
+
+  @override
+  String get conflictAdvMonthly => 'Aylık';
+
+  @override
+  String get conflictAdvQuarterly => 'Çeyrek';
+
+  @override
+  String get conflictAdvResolution => 'Ort. dava çözümü';
+
+  @override
+  String conflictAdvDays(int count) {
+    return '$count gün';
+  }
+
+  @override
+  String get conflictAdvRealization => 'Faturalanabilir tahsilat';
+
+  @override
+  String get conflictAdvMatters => 'Aktif dosyalar';
+
+  @override
+  String get conflictAdvStable => 'Sabit';
+
+  @override
+  String get conflictAdvRevenueYtd => 'Yıl başından beri gelir artışı';
+
+  @override
+  String get conflictAdvRevenueQuarter => 'Çeyreklik gelir artışı';
+
+  @override
+  String get conflictAdvInvoiced => 'Faturalanan dosyalar';
+
+  @override
+  String get conflictAdvRetainer => 'Avans fonları';
+
+  @override
+  String get conflictAdvDownload => 'Mali tabloyu indir';
+
+  @override
+  String get conflictAdvDistribution => 'Uygulama alanı dağılımı';
+
+  @override
+  String conflictAdvActiveAreas(int count) {
+    return '$count aktif alan';
+  }
+
+  @override
+  String get conflictAdvLead => 'Lider verimliliği';
+
+  @override
+  String get conflictAdvViewReport => 'Raporu gör';
+
+  @override
+  String get conflictAdvDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictAdvLoadError => 'Analitik özeti yüklenemedi.';
 }

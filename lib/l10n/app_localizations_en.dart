@@ -4870,4 +4870,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictFilingsLoadError =>
       'The filings dashboard could not be loaded.';
+
+  @override
+  String get conflictAdvTitle => 'Advanced analytics';
+
+  @override
+  String get conflictAdvSubtitle =>
+      'High-level diagnostics of firm-wide efficiency and realization.';
+
+  @override
+  String get conflictAdvMonthly => 'Monthly';
+
+  @override
+  String get conflictAdvQuarterly => 'Quarterly';
+
+  @override
+  String get conflictAdvResolution => 'Avg case resolution';
+
+  @override
+  String conflictAdvDays(int count) {
+    return '$count days';
+  }
+
+  @override
+  String get conflictAdvRealization => 'Billable realization';
+
+  @override
+  String get conflictAdvMatters => 'Active matters';
+
+  @override
+  String get conflictAdvStable => 'Stable';
+
+  @override
+  String get conflictAdvRevenueYtd => 'YTD revenue growth';
+
+  @override
+  String get conflictAdvRevenueQuarter => 'Quarterly revenue growth';
+
+  @override
+  String get conflictAdvInvoiced => 'Invoiced matters';
+
+  @override
+  String get conflictAdvRetainer => 'Retainer funds';
+
+  @override
+  String get conflictAdvDownload => 'Download financial statement';
+
+  @override
+  String get conflictAdvDistribution => 'Practice area distribution';
+
+  @override
+  String conflictAdvActiveAreas(int count) {
+    return '$count active areas';
+  }
+
+  @override
+  String get conflictAdvLead => 'Lead efficiency';
+
+  @override
+  String get conflictAdvViewReport => 'View report';
+
+  @override
+  String get conflictAdvDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictAdvLoadError =>
+      'The analytics overview could not be loaded.';
 }

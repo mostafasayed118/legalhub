@@ -149,6 +149,13 @@ class _AnalyticsSurface extends StatelessWidget {
                     ],
                   ),
                 ),
+                const SizedBox(height: LegalHubTheme.spaceSm),
+                OutlinedButton.icon(
+                  onPressed: () =>
+                      context.push(AppRoutes.conflictsAdvancedAnalytics),
+                  icon: const Icon(Icons.insights_outlined),
+                  label: Text(l10n.conflictAdvTitle),
+                ),
                 const SizedBox(height: LegalHubTheme.spaceLg),
                 Text(l10n.conflictAnalyticsFlagged, style: text.titleMedium),
                 const SizedBox(height: LegalHubTheme.spaceSm),
