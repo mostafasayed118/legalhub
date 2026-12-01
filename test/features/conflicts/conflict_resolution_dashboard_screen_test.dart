@@ -44,7 +44,7 @@ void main() {
         size: const Size(800, 2400),
       );
 
-      await tester.tap(find.text('Generate report'));
+      await tester.tap(find.text('New matter'));
       await tester.pumpAndSettle();
 
       expect(
