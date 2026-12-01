@@ -2172,5 +2172,18 @@
   "conflictSharedTeam": "Ekip varlığı",
   "conflictSharedActivity": "Etkinlik akışı",
   "conflictSharedDemo": "Yalnızca demo — bu işlem sunucu dilimiyle gelir.",
-  "conflictSharedLoadError": "Paylaşılan çalışma alanı yüklenemedi."
+  "conflictSharedLoadError": "Paylaşılan çalışma alanı yüklenemedi.",
+  "conflictMapTitle": "Küresel uyum haritası",
+  "conflictMapRiskElevated": "Yüksek",
+  "conflictMapRiskModerate": "Orta",
+  "conflictMapRiskStandard": "Standart",
+  "conflictMapRegulator": "Düzenleyici",
+  "conflictMapStatute": "Birincil mevzuat",
+  "conflictMapMatters": "Aktif küresel dosyalar",
+  "conflictMapViewAll": "Tümünü gör",
+  "conflictMapActionReq": "İşlem gerekli",
+  "conflictMapInReview": "İnceleniyor",
+  "conflictMapExport": "Küresel risk raporunu dışa aktar",
+  "conflictMapDemo": "Yalnızca demo — bu işlem sunucu dilimiyle gelir.",
+  "conflictMapLoadError": "Uyum haritası yüklenemedi."
 }

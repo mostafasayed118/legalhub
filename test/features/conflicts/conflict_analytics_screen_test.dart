@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_analytics_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/global_compliance_map_screen.dart';
+import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/pump_app.dart';
@@ -32,20 +35,14 @@ void main() {
       expect(find.text('Meridian Holdings'), findsOneWidget);
     });
 
-    testWidgets('View map renders the demo note', (tester) async {
-      await pumpApp(
-        tester,
-        home: const ConflictAnalyticsScreen(),
-        size: const Size(800, 2200),
-      );
+    testWidgets('View map opens the global compliance map', (tester) async {
+      await pumpAnalyticsWithRouter(tester);
 
       await tester.tap(find.text('View map'));
       await tester.pumpAndSettle();
 
-      expect(
-        find.text('Demo only — this action lands with the server slice.'),
-        findsOneWidget,
-      );
+      expect(find.text('Global compliance map'), findsOneWidget);
+      expect(find.text('United Kingdom'), findsOneWidget);
     });
 
     testWidgets('Details opens the entity sheet', (tester) async {
@@ -62,4 +59,36 @@ void main() {
       expect(find.text('S. Reynolds (M&A)'), findsNWidgets(2));
     });
   });
+}
+
+Future<void> pumpAnalyticsWithRouter(WidgetTester tester) async {
+  await resetServiceLocator();
+  configureDependencies();
+  tester.view.physicalSize = const Size(800, 2200);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+  final GoRouter router = GoRouter(
+    initialLocation: '/analytics',
+    routes: <RouteBase>[
+      GoRoute(
+        path: '/analytics',
+        builder: (BuildContext context, GoRouterState state) =>
+            const ConflictAnalyticsScreen(),
+      ),
+      GoRoute(
+        path: '/compliance/map',
+        builder: (BuildContext context, GoRouterState state) =>
+            const GlobalComplianceMapScreen(),
+      ),
+    ],
+  );
+  addTearDown(router.dispose);
+  await tester.pumpWidget(
+    MaterialApp.router(
+      routerConfig: router,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+    ),
+  );
+  await tester.pumpAndSettle();
 }

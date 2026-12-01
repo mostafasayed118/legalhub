@@ -85,4 +85,9 @@ void _registerDemoGateways() {
       FakeSharedCaseGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<GlobalComplianceMapGateway>()) {
+    serviceLocator.registerLazySingleton<GlobalComplianceMapGateway>(
+      FakeGlobalComplianceMapGateway.new,
+    );
+  }
 }

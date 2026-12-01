@@ -4711,4 +4711,44 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictSharedLoadError =>
       'The shared workspace could not be loaded.';
+
+  @override
+  String get conflictMapTitle => 'Global compliance map';
+
+  @override
+  String get conflictMapRiskElevated => 'Elevated';
+
+  @override
+  String get conflictMapRiskModerate => 'Moderate';
+
+  @override
+  String get conflictMapRiskStandard => 'Standard';
+
+  @override
+  String get conflictMapRegulator => 'Regulator';
+
+  @override
+  String get conflictMapStatute => 'Primary statute';
+
+  @override
+  String get conflictMapMatters => 'Active global matters';
+
+  @override
+  String get conflictMapViewAll => 'View all';
+
+  @override
+  String get conflictMapActionReq => 'Action required';
+
+  @override
+  String get conflictMapInReview => 'In review';
+
+  @override
+  String get conflictMapExport => 'Export global risk report';
+
+  @override
+  String get conflictMapDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictMapLoadError => 'The compliance map could not be loaded.';
 }

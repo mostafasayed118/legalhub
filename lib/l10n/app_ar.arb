@@ -2172,5 +2172,18 @@
   "conflictSharedTeam": "حضور الفريق",
   "conflictSharedActivity": "سجل النشاط",
   "conflictSharedDemo": "نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.",
-  "conflictSharedLoadError": "تعذّر تحميل المساحة المشتركة."
+  "conflictSharedLoadError": "تعذّر تحميل المساحة المشتركة.",
+  "conflictMapTitle": "خريطة الامتثال العالمية",
+  "conflictMapRiskElevated": "مرتفعة",
+  "conflictMapRiskModerate": "متوسطة",
+  "conflictMapRiskStandard": "قياسية",
+  "conflictMapRegulator": "الجهة التنظيمية",
+  "conflictMapStatute": "القانون الأساسي",
+  "conflictMapMatters": "ملفات عالمية نشطة",
+  "conflictMapViewAll": "عرض الكل",
+  "conflictMapActionReq": "إجراء مطلوب",
+  "conflictMapInReview": "قيد المراجعة",
+  "conflictMapExport": "تصدير تقرير المخاطر العالمي",
+  "conflictMapDemo": "نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.",
+  "conflictMapLoadError": "تعذّر تحميل خريطة الامتثال."
 }
