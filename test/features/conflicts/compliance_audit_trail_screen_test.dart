@@ -72,7 +72,7 @@ void main() {
         find.text('This entry is immutable and cannot be edited.'),
         findsOneWidget,
       );
-      expect(find.text('Matter: M-2023-9941'), findsNWidgets(2));
+      expect(find.text('Matter: M-2023-9941'), findsNWidgets(3));
     });
   });
 }
