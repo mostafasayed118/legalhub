@@ -2149,5 +2149,15 @@
   "conflictCitationNoResults": "Bu filtrelerle eşleşen atıf yok.",
   "conflictCitationViewText": "Tam metni gör",
   "conflictCitationDemo": "Yalnızca demo — bu işlem sunucu dilimiyle gelir.",
-  "conflictCitationLoadError": "Atıf yöneticisi yüklenemedi."
+  "conflictCitationLoadError": "Atıf yöneticisi yüklenemedi.",
+  "conflictDraftTitle": "Taslak çalışma alanı",
+  "conflictDraftCheck": "Atıfları kontrol et",
+  "conflictDraftSave": "Taslağı kaydet",
+  "conflictDraftPlaceholder": "Hukuki argümanı burada yazmaya devam edin...",
+  "conflictDraftWordCount": "Kelime sayısı: {count} kelime",
+  "conflictDraftSynced": "Buluta senkronize",
+  "conflictDraftAiResearch": "AI atıf araştırması",
+  "conflictDraftManualSearch": "Manuel atıf araması",
+  "conflictDraftDemo": "Yalnızca demo — bu işlem sunucu dilimiyle gelir.",
+  "conflictDraftLoadError": "Taslak çalışma alanı yüklenemedi."
 }

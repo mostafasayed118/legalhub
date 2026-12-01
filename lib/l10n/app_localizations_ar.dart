@@ -4594,4 +4594,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictCitationLoadError => 'تعذّر تحميل مدير الاستشهادات.';
+
+  @override
+  String get conflictDraftTitle => 'مساحة المسودة';
+
+  @override
+  String get conflictDraftCheck => 'فحص الاستشهادات';
+
+  @override
+  String get conflictDraftSave => 'حفظ المسودة';
+
+  @override
+  String get conflictDraftPlaceholder => 'تابع صياغة الحجة القانونية هنا...';
+
+  @override
+  String conflictDraftWordCount(int count) {
+    return 'عدد الكلمات: $count كلمة';
+  }
+
+  @override
+  String get conflictDraftSynced => 'متزامن مع السحابة';
+
+  @override
+  String get conflictDraftAiResearch => 'بحث الاستشهادات بالذكاء الاصطناعي';
+
+  @override
+  String get conflictDraftManualSearch => 'بحث يدوي عن الاستشهادات';
+
+  @override
+  String get conflictDraftDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictDraftLoadError => 'تعذّر تحميل مساحة المسودة.';
 }

@@ -4635,4 +4635,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictCitationLoadError =>
       'The citation manager could not be loaded.';
+
+  @override
+  String get conflictDraftTitle => 'Draft workspace';
+
+  @override
+  String get conflictDraftCheck => 'Check for citations';
+
+  @override
+  String get conflictDraftSave => 'Save draft';
+
+  @override
+  String get conflictDraftPlaceholder =>
+      'Continue drafting legal argument here...';
+
+  @override
+  String conflictDraftWordCount(int count) {
+    return 'Word count: $count words';
+  }
+
+  @override
+  String get conflictDraftSynced => 'Synced to cloud';
+
+  @override
+  String get conflictDraftAiResearch => 'AI citation research';
+
+  @override
+  String get conflictDraftManualSearch => 'Manual citation search';
+
+  @override
+  String get conflictDraftDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictDraftLoadError =>
+      'The draft workspace could not be loaded.';
 }

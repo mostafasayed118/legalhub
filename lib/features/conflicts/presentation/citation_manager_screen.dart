@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
+import 'package:legalhub/app/router.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/conflicts/domain/citation_manager.dart';
@@ -103,6 +105,12 @@ class _CitationSurfaceState extends State<_CitationSurface> {
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: LegalHubTheme.spaceXs),
+                OutlinedButton.icon(
+                  onPressed: () => context.push(AppRoutes.conflictsDraft),
+                  icon: const Icon(Icons.edit_document),
+                  label: Text(l10n.conflictDraftTitle),
                 ),
                 const SizedBox(height: LegalHubTheme.spaceMd),
                 TextField(

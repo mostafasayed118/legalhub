@@ -2149,5 +2149,15 @@
   "conflictCitationNoResults": "لا توجد استشهادات مطابقة لهذه الفلاتر.",
   "conflictCitationViewText": "عرض النص الكامل",
   "conflictCitationDemo": "نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.",
-  "conflictCitationLoadError": "تعذّر تحميل مدير الاستشهادات."
+  "conflictCitationLoadError": "تعذّر تحميل مدير الاستشهادات.",
+  "conflictDraftTitle": "مساحة المسودة",
+  "conflictDraftCheck": "فحص الاستشهادات",
+  "conflictDraftSave": "حفظ المسودة",
+  "conflictDraftPlaceholder": "تابع صياغة الحجة القانونية هنا...",
+  "conflictDraftWordCount": "عدد الكلمات: {count} كلمة",
+  "conflictDraftSynced": "متزامن مع السحابة",
+  "conflictDraftAiResearch": "بحث الاستشهادات بالذكاء الاصطناعي",
+  "conflictDraftManualSearch": "بحث يدوي عن الاستشهادات",
+  "conflictDraftDemo": "نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.",
+  "conflictDraftLoadError": "تعذّر تحميل مساحة المسودة."
 }
