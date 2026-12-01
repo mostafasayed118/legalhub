@@ -4889,4 +4889,72 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictAdvLoadError => 'تعذّر تحميل نظرة التحليلات.';
+
+  @override
+  String get conflictPortfolioTitle => 'إدارة القضايا';
+
+  @override
+  String get conflictPortfolioSubtitle => 'نظرة عامة على المحفظة';
+
+  @override
+  String get conflictPortfolioActive => 'قضايا نشطة';
+
+  @override
+  String get conflictPortfolioPending => 'إجراءات معلّقة';
+
+  @override
+  String get conflictPortfolioHearings => 'جلسات قادمة';
+
+  @override
+  String get conflictPortfolioTasks => 'مهام عاجلة';
+
+  @override
+  String get conflictPortfolioViewAll => 'عرض الكل';
+
+  @override
+  String get conflictPortfolioFilings => 'الإيداعات الأخيرة';
+
+  @override
+  String get conflictPortfolioQuick => 'إجراءات سريعة';
+
+  @override
+  String get conflictPortfolioNewCase => 'قضية جديدة';
+
+  @override
+  String get conflictPortfolioUpload => 'رفع';
+
+  @override
+  String get conflictPortfolioSchedule => 'جدولة اجتماع';
+
+  @override
+  String get conflictPortfolioLibrary => 'الوصول للمكتبة';
+
+  @override
+  String get conflictPortfolioLibraryBody =>
+      'استكشف أكثر من 2.4 مليون سابقة قضائية وتشريع.';
+
+  @override
+  String get conflictPortfolioGoLibrary => 'الذهاب للمكتبة';
+
+  @override
+  String get conflictPortfolioNextHearing => 'الجلسة القادمة';
+
+  @override
+  String get conflictPortfolioPrepare => 'تحضير المستندات';
+
+  @override
+  String get conflictPortfolioUrgent => 'عاجل';
+
+  @override
+  String get conflictPortfolioHigh => 'مرتفع';
+
+  @override
+  String get conflictPortfolioMedium => 'متوسط';
+
+  @override
+  String get conflictPortfolioDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictPortfolioLoadError => 'تعذّر تحميل محفظة القضايا.';
 }

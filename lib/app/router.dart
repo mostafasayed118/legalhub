@@ -21,6 +21,7 @@ import 'package:legalhub/features/billing/presentation/invoice_details_screen.da
 import 'package:legalhub/features/booking/presentation/booking_screen.dart';
 import 'package:legalhub/features/compliance/presentation/compliance_alerts_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/advanced_analytics_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/case_management_dashboard_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/citation_manager_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_analytics_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_check_screen.dart';
@@ -144,6 +145,7 @@ class AppRoutes {
   static const String conflictsFiling = '/compliance/filing';
   static const String conflictsFilings = '/compliance/filings';
   static const String conflictsAdvancedAnalytics = '/analytics/advanced';
+  static const String conflictsCaseDashboard = '/cases/dashboard';
   static const String tasks = '/tasks';
   static const String approvals = '/approvals';
   static const String research = '/research';
@@ -376,6 +378,11 @@ GoRouter createAppRouter(
       path: AppRoutes.conflictsAdvancedAnalytics,
       builder: (BuildContext context, GoRouterState state) =>
           const AdvancedAnalyticsScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.conflictsCaseDashboard,
+      builder: (BuildContext context, GoRouterState state) =>
+          const CaseManagementDashboardScreen(),
     ),
     ShellRoute(
       builder: (BuildContext context, GoRouterState state, Widget child) =>

@@ -8885,6 +8885,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The analytics overview could not be loaded.'**
   String get conflictAdvLoadError;
+
+  /// No description provided for @conflictPortfolioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Case management'**
+  String get conflictPortfolioTitle;
+
+  /// No description provided for @conflictPortfolioSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio overview'**
+  String get conflictPortfolioSubtitle;
+
+  /// No description provided for @conflictPortfolioActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active cases'**
+  String get conflictPortfolioActive;
+
+  /// No description provided for @conflictPortfolioPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending actions'**
+  String get conflictPortfolioPending;
+
+  /// No description provided for @conflictPortfolioHearings.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming hearings'**
+  String get conflictPortfolioHearings;
+
+  /// No description provided for @conflictPortfolioTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority tasks'**
+  String get conflictPortfolioTasks;
+
+  /// No description provided for @conflictPortfolioViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get conflictPortfolioViewAll;
+
+  /// No description provided for @conflictPortfolioFilings.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent filings'**
+  String get conflictPortfolioFilings;
+
+  /// No description provided for @conflictPortfolioQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get conflictPortfolioQuick;
+
+  /// No description provided for @conflictPortfolioNewCase.
+  ///
+  /// In en, this message translates to:
+  /// **'New case'**
+  String get conflictPortfolioNewCase;
+
+  /// No description provided for @conflictPortfolioUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get conflictPortfolioUpload;
+
+  /// No description provided for @conflictPortfolioSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule meeting'**
+  String get conflictPortfolioSchedule;
+
+  /// No description provided for @conflictPortfolioLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library access'**
+  String get conflictPortfolioLibrary;
+
+  /// No description provided for @conflictPortfolioLibraryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore over 2.4 million case precedents and statutes.'**
+  String get conflictPortfolioLibraryBody;
+
+  /// No description provided for @conflictPortfolioGoLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to library'**
+  String get conflictPortfolioGoLibrary;
+
+  /// No description provided for @conflictPortfolioNextHearing.
+  ///
+  /// In en, this message translates to:
+  /// **'Next hearing'**
+  String get conflictPortfolioNextHearing;
+
+  /// No description provided for @conflictPortfolioPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare documents'**
+  String get conflictPortfolioPrepare;
+
+  /// No description provided for @conflictPortfolioUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get conflictPortfolioUrgent;
+
+  /// No description provided for @conflictPortfolioHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get conflictPortfolioHigh;
+
+  /// No description provided for @conflictPortfolioMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get conflictPortfolioMedium;
+
+  /// No description provided for @conflictPortfolioDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictPortfolioDemo;
+
+  /// No description provided for @conflictPortfolioLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The case portfolio could not be loaded.'**
+  String get conflictPortfolioLoadError;
 }
 
 class _AppLocalizationsDelegate
