@@ -95,4 +95,9 @@ void _registerDemoGateways() {
       FakeFilingWorkspaceGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<RegulatoryFilingsGateway>()) {
+    serviceLocator.registerLazySingleton<RegulatoryFilingsGateway>(
+      FakeRegulatoryFilingsGateway.new,
+    );
+  }
 }

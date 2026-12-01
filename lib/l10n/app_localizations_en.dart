@@ -4802,4 +4802,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictFilingLoadError =>
       'The filing workspace could not be loaded.';
+
+  @override
+  String get conflictFilingsTitle => 'Regulatory filings';
+
+  @override
+  String get conflictFilingsSubtitle =>
+      'Monitor and manage institutional regulatory submissions across global jurisdictions.';
+
+  @override
+  String get conflictFilingsNew => 'New filing';
+
+  @override
+  String get conflictFilingsPending => 'Pending';
+
+  @override
+  String get conflictFilingsActionRequired => 'Action required';
+
+  @override
+  String get conflictFilingsCompleted => 'Completed (monthly)';
+
+  @override
+  String get conflictFilingsAllAgencies => 'All agencies';
+
+  @override
+  String get conflictFilingsLatest => 'Latest submissions';
+
+  @override
+  String get conflictFilingsDueSoonest => 'Due soonest';
+
+  @override
+  String get conflictFilingsUrgent => 'Urgent only';
+
+  @override
+  String get conflictFilingsFlagged => 'Flagged';
+
+  @override
+  String get conflictFilingsInProgress => 'In progress';
+
+  @override
+  String get conflictFilingsSubmitted => 'Submitted';
+
+  @override
+  String conflictFilingsShowing(int shown, int total) {
+    return 'Showing $shown of $total filings';
+  }
+
+  @override
+  String get conflictFilingsPrevious => 'Previous page';
+
+  @override
+  String get conflictFilingsNext => 'Next page';
+
+  @override
+  String get conflictFilingsMore => 'Filing actions';
+
+  @override
+  String get conflictFilingsDue => 'Due';
+
+  @override
+  String get conflictFilingsEmpty => 'No filings match these filters.';
+
+  @override
+  String get conflictFilingsDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictFilingsLoadError =>
+      'The filings dashboard could not be loaded.';
 }
