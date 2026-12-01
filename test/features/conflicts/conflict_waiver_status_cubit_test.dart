@@ -72,9 +72,17 @@ void main() {
 class _EmptyWaiverGateway implements ConflictWaiverGateway {
   @override
   Future<List<ConflictWaiver>> list() async => const <ConflictWaiver>[];
+
+  @override
+  Future<ConflictWaiver> request(ConflictWaiverDraft draft) async =>
+      throw UnimplementedError();
 }
 
 class _ThrowingWaiverGateway implements ConflictWaiverGateway {
   @override
   Future<List<ConflictWaiver>> list() async => throw Exception('provider down');
+
+  @override
+  Future<ConflictWaiver> request(ConflictWaiverDraft draft) async =>
+      throw UnimplementedError();
 }

@@ -6647,6 +6647,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waivers'**
   String get conflictWaiversLink;
+
+  /// No description provided for @conflictWaiverRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Conflict Waiver'**
+  String get conflictWaiverRequestTitle;
+
+  /// No description provided for @conflictWaiverRequestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare a formal waiver justification for submission to the Ethics Committee regarding the detected relationship.'**
+  String get conflictWaiverRequestBody;
+
+  /// No description provided for @conflictWaiverEntityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Entity Under Review'**
+  String get conflictWaiverEntityLabel;
+
+  /// No description provided for @conflictWaiverConflictDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict detected'**
+  String get conflictWaiverConflictDetected;
+
+  /// No description provided for @conflictWaiverMatterRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Matter reference'**
+  String get conflictWaiverMatterRef;
+
+  /// No description provided for @conflictWaiverAssignedPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned partner'**
+  String get conflictWaiverAssignedPartner;
+
+  /// No description provided for @conflictWaiverDetectionDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Detection date'**
+  String get conflictWaiverDetectionDate;
+
+  /// No description provided for @conflictWaiverJustificationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Justification for waiver'**
+  String get conflictWaiverJustificationLabel;
+
+  /// No description provided for @conflictWaiverJustificationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum 500 characters recommended for expedited review.'**
+  String get conflictWaiverJustificationHint;
+
+  /// No description provided for @conflictWaiverJustificationTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Please provide at least 50 characters.'**
+  String get conflictWaiverJustificationTooShort;
+
+  /// No description provided for @conflictWaiverUrgentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent review'**
+  String get conflictWaiverUrgentTitle;
+
+  /// No description provided for @conflictWaiverUrgentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires Managing Partner sign-off'**
+  String get conflictWaiverUrgentBody;
+
+  /// No description provided for @conflictWaiverDocumentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting documents'**
+  String get conflictWaiverDocumentsTitle;
+
+  /// No description provided for @conflictWaiverDocumentsDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Document upload arrives with the server slice; the demo attaches one analysis report.'**
+  String get conflictWaiverDocumentsDemo;
+
+  /// No description provided for @conflictWaiverSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for approval'**
+  String get conflictWaiverSubmit;
+
+  /// No description provided for @conflictWaiverAffirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'By submitting, you affirm that the representations in this request are accurate.'**
+  String get conflictWaiverAffirmation;
+
+  /// No description provided for @conflictWaiverSubmitFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The waiver request could not be submitted.'**
+  String get conflictWaiverSubmitFailed;
+
+  /// No description provided for @conflictWaiverNewRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'New waiver request'**
+  String get conflictWaiverNewRequest;
 }
 
 class _AppLocalizationsDelegate
