@@ -35,6 +35,7 @@ import 'package:legalhub/features/conflicts/presentation/disclosure_wizard_scree
 import 'package:legalhub/features/conflicts/presentation/ethical_wall_audit_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/legal_draft_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/risk_dashboard_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/shared_case_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/statutory_research_screen.dart';
 import 'package:legalhub/features/discovery/presentation/attorney_profile_screen.dart';
 import 'package:legalhub/features/discovery/presentation/attorney_search_screen.dart';
@@ -134,6 +135,7 @@ class AppRoutes {
   static const String conflictsResearchBrowser = '/research/browser';
   static const String conflictsCitations = '/research/citations';
   static const String conflictsDraft = '/research/draft';
+  static const String conflictsSharedCase = '/research/shared-case';
   static const String tasks = '/tasks';
   static const String approvals = '/approvals';
   static const String research = '/research';
@@ -341,6 +343,11 @@ GoRouter createAppRouter(
       path: AppRoutes.conflictsDraft,
       builder: (BuildContext context, GoRouterState state) =>
           const LegalDraftScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.conflictsSharedCase,
+      builder: (BuildContext context, GoRouterState state) =>
+          const SharedCaseScreen(),
     ),
     ShellRoute(
       builder: (BuildContext context, GoRouterState state, Widget child) =>

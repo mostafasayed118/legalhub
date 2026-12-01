@@ -4670,4 +4670,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictDraftLoadError =>
       'The draft workspace could not be loaded.';
+
+  @override
+  String get conflictSharedTitle => 'Shared case workspace';
+
+  @override
+  String get conflictSharedNewFiling => 'New filing';
+
+  @override
+  String get conflictSharedSettings => 'Matter settings';
+
+  @override
+  String get conflictSharedDocuments => 'Shared documents';
+
+  @override
+  String get conflictSharedViewAll => 'View all files';
+
+  @override
+  String get conflictSharedStatusDrafting => 'Drafting';
+
+  @override
+  String get conflictSharedStatusFiled => 'Filed';
+
+  @override
+  String get conflictSharedStatusReview => 'Review';
+
+  @override
+  String get conflictSharedProgression => 'Matter progression';
+
+  @override
+  String get conflictSharedTeam => 'Team presence';
+
+  @override
+  String get conflictSharedActivity => 'Activity feed';
+
+  @override
+  String get conflictSharedDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictSharedLoadError =>
+      'The shared workspace could not be loaded.';
 }

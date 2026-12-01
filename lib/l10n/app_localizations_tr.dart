@@ -4664,4 +4664,44 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictDraftLoadError => 'Taslak çalışma alanı yüklenemedi.';
+
+  @override
+  String get conflictSharedTitle => 'Paylaşılan dava çalışma alanı';
+
+  @override
+  String get conflictSharedNewFiling => 'Yeni dosyalama';
+
+  @override
+  String get conflictSharedSettings => 'Dosya ayarları';
+
+  @override
+  String get conflictSharedDocuments => 'Paylaşılan belgeler';
+
+  @override
+  String get conflictSharedViewAll => 'Tüm dosyaları gör';
+
+  @override
+  String get conflictSharedStatusDrafting => 'Hazırlanıyor';
+
+  @override
+  String get conflictSharedStatusFiled => 'Dosyalandı';
+
+  @override
+  String get conflictSharedStatusReview => 'İnceleme';
+
+  @override
+  String get conflictSharedProgression => 'Dosya ilerlemesi';
+
+  @override
+  String get conflictSharedTeam => 'Ekip varlığı';
+
+  @override
+  String get conflictSharedActivity => 'Etkinlik akışı';
+
+  @override
+  String get conflictSharedDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictSharedLoadError => 'Paylaşılan çalışma alanı yüklenemedi.';
 }

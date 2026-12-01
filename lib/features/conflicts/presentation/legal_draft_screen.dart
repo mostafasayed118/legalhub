@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
+import 'package:legalhub/app/router.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/conflicts/domain/legal_draft.dart';
@@ -167,6 +169,11 @@ class _DraftSurface extends StatelessWidget {
                   onPressed: () => _demo(context, l10n),
                   icon: const Icon(Icons.search),
                   label: Text(l10n.conflictDraftManualSearch),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => context.push(AppRoutes.conflictsSharedCase),
+                  icon: const Icon(Icons.group_work_outlined),
+                  label: Text(l10n.conflictSharedTitle),
                 ),
               ],
             );

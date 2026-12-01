@@ -2159,5 +2159,18 @@
   "conflictDraftAiResearch": "بحث الاستشهادات بالذكاء الاصطناعي",
   "conflictDraftManualSearch": "بحث يدوي عن الاستشهادات",
   "conflictDraftDemo": "نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.",
-  "conflictDraftLoadError": "تعذّر تحميل مساحة المسودة."
+  "conflictDraftLoadError": "تعذّر تحميل مساحة المسودة.",
+  "conflictSharedTitle": "مساحة القضية المشتركة",
+  "conflictSharedNewFiling": "ملف جديد",
+  "conflictSharedSettings": "إعدادات الملف",
+  "conflictSharedDocuments": "المستندات المشتركة",
+  "conflictSharedViewAll": "عرض كل الملفات",
+  "conflictSharedStatusDrafting": "صياغة",
+  "conflictSharedStatusFiled": "مُودَع",
+  "conflictSharedStatusReview": "مراجعة",
+  "conflictSharedProgression": "تقدم الملف",
+  "conflictSharedTeam": "حضور الفريق",
+  "conflictSharedActivity": "سجل النشاط",
+  "conflictSharedDemo": "نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.",
+  "conflictSharedLoadError": "تعذّر تحميل المساحة المشتركة."
 }
