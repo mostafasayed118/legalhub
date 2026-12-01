@@ -7337,6 +7337,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take action'**
   String get conflictActionEntry;
+
+  /// No description provided for @conflictWallStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 04: Ethical wall deployment'**
+  String get conflictWallStep;
+
+  /// No description provided for @conflictWallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure information barrier'**
+  String get conflictWallTitle;
+
+  /// No description provided for @conflictWallBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Establish a formal ethical wall to prevent the flow of sensitive information between conflicted parties and ensure compliance with regulatory standards.'**
+  String get conflictWallBody;
+
+  /// No description provided for @conflictWallMatter.
+  ///
+  /// In en, this message translates to:
+  /// **'Matter identification'**
+  String get conflictWallMatter;
+
+  /// No description provided for @conflictWallClientEntity.
+  ///
+  /// In en, this message translates to:
+  /// **'Client entity'**
+  String get conflictWallClientEntity;
+
+  /// No description provided for @conflictWallActiveConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Active conflict: adverse party representation'**
+  String get conflictWallActiveConflict;
+
+  /// No description provided for @conflictWallAdminOverride.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrative override req.'**
+  String get conflictWallAdminOverride;
+
+  /// No description provided for @conflictWallScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Define barrier scope'**
+  String get conflictWallScope;
+
+  /// No description provided for @conflictWallScopeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Identify departments or individuals to be isolated from this matter.'**
+  String get conflictWallScopeBody;
+
+  /// No description provided for @conflictWallBlockedAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked practice areas'**
+  String get conflictWallBlockedAreas;
+
+  /// No description provided for @conflictWallAreaMergers.
+  ///
+  /// In en, this message translates to:
+  /// **'Mergers & Acq.'**
+  String get conflictWallAreaMergers;
+
+  /// No description provided for @conflictWallAreaLitigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Litigation'**
+  String get conflictWallAreaLitigation;
+
+  /// No description provided for @conflictWallAreaIp.
+  ///
+  /// In en, this message translates to:
+  /// **'Intellectual Prop.'**
+  String get conflictWallAreaIp;
+
+  /// No description provided for @conflictWallAreaTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxation'**
+  String get conflictWallAreaTax;
+
+  /// No description provided for @conflictWallIsolation.
+  ///
+  /// In en, this message translates to:
+  /// **'Targeted professional isolation'**
+  String get conflictWallIsolation;
+
+  /// No description provided for @conflictWallBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get conflictWallBlock;
+
+  /// No description provided for @conflictWallBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get conflictWallBlocked;
+
+  /// No description provided for @conflictWallAddIndividual.
+  ///
+  /// In en, this message translates to:
+  /// **'Add individual'**
+  String get conflictWallAddIndividual;
+
+  /// No description provided for @conflictWallProtocols.
+  ///
+  /// In en, this message translates to:
+  /// **'Security protocols'**
+  String get conflictWallProtocols;
+
+  /// No description provided for @conflictWallProtocolDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Restrict document access'**
+  String get conflictWallProtocolDocs;
+
+  /// No description provided for @conflictWallProtocolDocsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediate lockdown of iManage and SharePoint folders.'**
+  String get conflictWallProtocolDocsBody;
+
+  /// No description provided for @conflictWallProtocolCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable shared calendar'**
+  String get conflictWallProtocolCalendar;
+
+  /// No description provided for @conflictWallProtocolCalendarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Block visibility of matter-related meeting schedules.'**
+  String get conflictWallProtocolCalendarBody;
+
+  /// No description provided for @conflictWallProtocolEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email monitoring'**
+  String get conflictWallProtocolEmail;
+
+  /// No description provided for @conflictWallProtocolEmailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated lexical scanning for matter keywords.'**
+  String get conflictWallProtocolEmailBody;
+
+  /// No description provided for @conflictWallProtocolPhysical.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical office separation'**
+  String get conflictWallProtocolPhysical;
+
+  /// No description provided for @conflictWallProtocolPhysicalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted badge access to designated floors.'**
+  String get conflictWallProtocolPhysicalBody;
+
+  /// No description provided for @conflictWallQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'The information barrier must be robust enough to withstand regulatory audit. Any breach will trigger an immediate compliance incident.'**
+  String get conflictWallQuote;
+
+  /// No description provided for @conflictWallQuoteBy.
+  ///
+  /// In en, this message translates to:
+  /// **'— Chief Compliance Officer'**
+  String get conflictWallQuoteBy;
+
+  /// No description provided for @conflictWallWorkflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Workflow status'**
+  String get conflictWallWorkflow;
+
+  /// No description provided for @conflictWallWorkflowDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict detected'**
+  String get conflictWallWorkflowDetected;
+
+  /// No description provided for @conflictWallWorkflowReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mitigation reviewed'**
+  String get conflictWallWorkflowReviewed;
+
+  /// No description provided for @conflictWallWorkflowConfig.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall configuration'**
+  String get conflictWallWorkflowConfig;
+
+  /// No description provided for @conflictWallWorkflowPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending deploy'**
+  String get conflictWallWorkflowPending;
+
+  /// No description provided for @conflictWallConfigStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration status'**
+  String get conflictWallConfigStatus;
+
+  /// No description provided for @conflictWallConfigValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid & audit-ready'**
+  String get conflictWallConfigValid;
+
+  /// No description provided for @conflictWallSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get conflictWallSaveDraft;
+
+  /// No description provided for @conflictWallDeploy.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledge & deploy'**
+  String get conflictWallDeploy;
+
+  /// No description provided for @conflictWallDeployTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deploy ethical wall?'**
+  String get conflictWallDeployTitle;
+
+  /// No description provided for @conflictWallDeployBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This establishes the barrier and records the deployment in the audit trail.'**
+  String get conflictWallDeployBody;
+
+  /// No description provided for @conflictWallDeployConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Deploy'**
+  String get conflictWallDeployConfirm;
+
+  /// No description provided for @conflictWallDeployed.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethical wall deployed (demo).'**
+  String get conflictWallDeployed;
+
+  /// No description provided for @conflictWallDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictWallDemo;
 }
 
 class _AppLocalizationsDelegate

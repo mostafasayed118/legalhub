@@ -41,7 +41,7 @@ class ConflictTakeActionScreen extends StatelessWidget {
               title: l10n.conflictActionEthicalWall,
               eta: l10n.conflictActionEthicalWallEta,
               body: l10n.conflictActionEthicalWallBody,
-              onSelect: () => _demo(context, l10n),
+              onSelect: () => context.push(AppRoutes.conflictsEthicalWall),
             ),
             const SizedBox(height: LegalHubTheme.spaceSm),
             _ProcedureCard(
