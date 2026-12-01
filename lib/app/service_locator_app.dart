@@ -45,4 +45,9 @@ void _registerDemoGateways() {
       FakeResolutionDashboardGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<ConflictAnalyticsGateway>()) {
+    serviceLocator.registerLazySingleton<ConflictAnalyticsGateway>(
+      FakeConflictAnalyticsGateway.new,
+    );
+  }
 }

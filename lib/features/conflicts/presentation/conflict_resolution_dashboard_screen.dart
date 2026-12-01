@@ -77,7 +77,8 @@ class _DashboardSurface extends StatelessWidget {
                   runSpacing: LegalHubTheme.spaceSm,
                   children: <Widget>[
                     OutlinedButton(
-                      onPressed: () => _demoAction(context, l10n),
+                      onPressed: () =>
+                          context.push(AppRoutes.conflictsAnalytics),
                       child: Text(l10n.conflictDashboardGenerateReport),
                     ),
                     OutlinedButton(

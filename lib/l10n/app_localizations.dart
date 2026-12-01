@@ -7595,6 +7595,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Demo only — this action lands with the server slice.'**
   String get conflictWallDemo;
+
+  /// No description provided for @conflictAnalyticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict analytics'**
+  String get conflictAnalyticsTitle;
+
+  /// No description provided for @conflictAnalyticsOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Q3 conflict clearance overview'**
+  String get conflictAnalyticsOverview;
+
+  /// No description provided for @conflictAnalyticsCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical conflicts identified'**
+  String get conflictAnalyticsCritical;
+
+  /// No description provided for @conflictAnalyticsFromLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'from last week'**
+  String get conflictAnalyticsFromLastWeek;
+
+  /// No description provided for @conflictAnalyticsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending clearance'**
+  String get conflictAnalyticsPending;
+
+  /// No description provided for @conflictAnalyticsTurnaround.
+  ///
+  /// In en, this message translates to:
+  /// **'Average turnaround: 2.4 days'**
+  String get conflictAnalyticsTurnaround;
+
+  /// No description provided for @conflictAnalyticsCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared matters (MTD)'**
+  String get conflictAnalyticsCleared;
+
+  /// No description provided for @conflictAnalyticsVsLastQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'vs last quarter'**
+  String get conflictAnalyticsVsLastQuarter;
+
+  /// No description provided for @conflictAnalyticsRiskByArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk by practice area'**
+  String get conflictAnalyticsRiskByArea;
+
+  /// No description provided for @conflictAnalyticsGlobalRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Global jurisdictional risk'**
+  String get conflictAnalyticsGlobalRisk;
+
+  /// No description provided for @conflictAnalyticsViewMap.
+  ///
+  /// In en, this message translates to:
+  /// **'View map'**
+  String get conflictAnalyticsViewMap;
+
+  /// No description provided for @conflictAnalyticsFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent flagged entities'**
+  String get conflictAnalyticsFlagged;
+
+  /// No description provided for @conflictAnalyticsDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get conflictAnalyticsDetails;
+
+  /// No description provided for @conflictAnalyticsRiskCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical'**
+  String get conflictAnalyticsRiskCritical;
+
+  /// No description provided for @conflictAnalyticsRiskElevated.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevated'**
+  String get conflictAnalyticsRiskElevated;
+
+  /// No description provided for @conflictAnalyticsRiskStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get conflictAnalyticsRiskStandard;
+
+  /// No description provided for @conflictAnalyticsStatusWaiverPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiver pending'**
+  String get conflictAnalyticsStatusWaiverPending;
+
+  /// No description provided for @conflictAnalyticsStatusUnderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get conflictAnalyticsStatusUnderReview;
+
+  /// No description provided for @conflictAnalyticsStatusCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared (auto)'**
+  String get conflictAnalyticsStatusCleared;
+
+  /// No description provided for @conflictAnalyticsDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictAnalyticsDemo;
+
+  /// No description provided for @conflictAnalyticsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The analytics report could not be loaded.'**
+  String get conflictAnalyticsLoadError;
 }
 
 class _AppLocalizationsDelegate

@@ -4194,4 +4194,69 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get conflictWallDemo =>
       'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictAnalyticsTitle => 'تحليلات التعارض';
+
+  @override
+  String get conflictAnalyticsOverview =>
+      'نظرة عامة على تخليص التعارضات — الربع الثالث';
+
+  @override
+  String get conflictAnalyticsCritical => 'التعارضات الحرجة المكتشفة';
+
+  @override
+  String get conflictAnalyticsFromLastWeek => 'من الأسبوع الماضي';
+
+  @override
+  String get conflictAnalyticsPending => 'بانتظار التخليص';
+
+  @override
+  String get conflictAnalyticsTurnaround => 'متوسط زمن المعالجة: 2.4 يوم';
+
+  @override
+  String get conflictAnalyticsCleared => 'الملفات المخلّصة (هذا الشهر)';
+
+  @override
+  String get conflictAnalyticsVsLastQuarter => 'مقارنة بالربع الماضي';
+
+  @override
+  String get conflictAnalyticsRiskByArea => 'الخطورة حسب مجال الممارسة';
+
+  @override
+  String get conflictAnalyticsGlobalRisk => 'الخطورة القضائية العالمية';
+
+  @override
+  String get conflictAnalyticsViewMap => 'عرض الخريطة';
+
+  @override
+  String get conflictAnalyticsFlagged => 'الكيانات الموسومة حديثًا';
+
+  @override
+  String get conflictAnalyticsDetails => 'التفاصيل';
+
+  @override
+  String get conflictAnalyticsRiskCritical => 'حرجة';
+
+  @override
+  String get conflictAnalyticsRiskElevated => 'مرتفعة';
+
+  @override
+  String get conflictAnalyticsRiskStandard => 'قياسية';
+
+  @override
+  String get conflictAnalyticsStatusWaiverPending => 'بانتظار التنازل';
+
+  @override
+  String get conflictAnalyticsStatusUnderReview => 'قيد المراجعة';
+
+  @override
+  String get conflictAnalyticsStatusCleared => 'مخلّص (تلقائي)';
+
+  @override
+  String get conflictAnalyticsDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictAnalyticsLoadError => 'تعذّر تحميل تقرير التحليلات.';
 }
