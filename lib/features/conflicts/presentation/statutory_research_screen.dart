@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
+import 'package:legalhub/app/router.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/conflicts/domain/statutory_research.dart';
@@ -96,6 +98,12 @@ class _ResearchSurfaceState extends State<_ResearchSurface> {
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: LegalHubTheme.spaceXs),
+                OutlinedButton.icon(
+                  onPressed: () => context.push(AppRoutes.conflictsCitations),
+                  icon: const Icon(Icons.bookmarks_outlined),
+                  label: Text(l10n.conflictCitationTitle),
                 ),
                 const SizedBox(height: LegalHubTheme.spaceMd),
                 TextField(

@@ -20,6 +20,7 @@ import 'package:legalhub/features/billing/presentation/billing_invoices_screen.d
 import 'package:legalhub/features/billing/presentation/invoice_details_screen.dart';
 import 'package:legalhub/features/booking/presentation/booking_screen.dart';
 import 'package:legalhub/features/compliance/presentation/compliance_alerts_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/citation_manager_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_analytics_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_check_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_ethical_wall_screen.dart';
@@ -130,6 +131,7 @@ class AppRoutes {
   static const String conflictsWallAudit = '/conflicts/ethical-wall-audit';
   static const String conflictsRisk = '/conflicts/risk';
   static const String conflictsResearchBrowser = '/research/browser';
+  static const String conflictsCitations = '/research/citations';
   static const String tasks = '/tasks';
   static const String approvals = '/approvals';
   static const String research = '/research';
@@ -327,6 +329,11 @@ GoRouter createAppRouter(
       path: AppRoutes.conflictsResearchBrowser,
       builder: (BuildContext context, GoRouterState state) =>
           const StatutoryResearchScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.conflictsCitations,
+      builder: (BuildContext context, GoRouterState state) =>
+          const CitationManagerScreen(),
     ),
     ShellRoute(
       builder: (BuildContext context, GoRouterState state, Widget child) =>

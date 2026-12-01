@@ -70,4 +70,9 @@ void _registerDemoGateways() {
       FakeStatutoryResearchGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<CitationManagerGateway>()) {
+    serviceLocator.registerLazySingleton<CitationManagerGateway>(
+      FakeCitationManagerGateway.new,
+    );
+  }
 }

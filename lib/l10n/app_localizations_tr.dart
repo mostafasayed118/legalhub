@@ -4571,4 +4571,63 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictResearchLoadError => 'Araştırma tarayıcısı yüklenemedi.';
+
+  @override
+  String get conflictCitationTitle => 'Atıf yöneticisi';
+
+  @override
+  String get conflictCitationExport => 'Tabloyu dışa aktar';
+
+  @override
+  String get conflictCitationAdd => 'Atıf ekle';
+
+  @override
+  String get conflictCitationSearchHint => 'Atıflarda ara';
+
+  @override
+  String get conflictCitationAllAuthority => 'Tüm yetki düzeyleri';
+
+  @override
+  String get conflictCitationSupreme => 'Yüksek Mahkeme';
+
+  @override
+  String get conflictCitationAppellate => 'Temyiz';
+
+  @override
+  String get conflictCitationDistrict => 'Bölge';
+
+  @override
+  String get conflictCitationAllSignals => 'Tüm işaretler';
+
+  @override
+  String get conflictCitationPositive => 'Olumlu';
+
+  @override
+  String get conflictCitationWarning => 'Uyarı';
+
+  @override
+  String get conflictCitationNegative => 'Olumsuz';
+
+  @override
+  String conflictCitationEntries(int count) {
+    return '$count kayıt';
+  }
+
+  @override
+  String conflictCitationShowing(int shown, int total, String matter) {
+    return '\'$matter\' dosyası için $shown / $total atıf gösteriliyor';
+  }
+
+  @override
+  String get conflictCitationNoResults => 'Bu filtrelerle eşleşen atıf yok.';
+
+  @override
+  String get conflictCitationViewText => 'Tam metni gör';
+
+  @override
+  String get conflictCitationDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictCitationLoadError => 'Atıf yöneticisi yüklenemedi.';
 }

@@ -4534,4 +4534,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictResearchLoadError => 'تعذّر تحميل متصفح البحث.';
+
+  @override
+  String get conflictCitationTitle => 'مدير الاستشهادات';
+
+  @override
+  String get conflictCitationExport => 'تصدير الجدول';
+
+  @override
+  String get conflictCitationAdd => 'إضافة استشهاد';
+
+  @override
+  String get conflictCitationSearchHint => 'بحث في الاستشهادات';
+
+  @override
+  String get conflictCitationAllAuthority => 'كل مستويات السلطة';
+
+  @override
+  String get conflictCitationSupreme => 'المحكمة العليا';
+
+  @override
+  String get conflictCitationAppellate => 'الاستئناف';
+
+  @override
+  String get conflictCitationDistrict => 'الابتدائي';
+
+  @override
+  String get conflictCitationAllSignals => 'كل الإشارات';
+
+  @override
+  String get conflictCitationPositive => 'إيجابي';
+
+  @override
+  String get conflictCitationWarning => 'تحذير';
+
+  @override
+  String get conflictCitationNegative => 'سلبي';
+
+  @override
+  String conflictCitationEntries(int count) {
+    return '$count إدخالات';
+  }
+
+  @override
+  String conflictCitationShowing(int shown, int total, String matter) {
+    return 'عرض $shown من $total استشهادًا للملف \'$matter\'';
+  }
+
+  @override
+  String get conflictCitationNoResults =>
+      'لا توجد استشهادات مطابقة لهذه الفلاتر.';
+
+  @override
+  String get conflictCitationViewText => 'عرض النص الكامل';
+
+  @override
+  String get conflictCitationDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictCitationLoadError => 'تعذّر تحميل مدير الاستشهادات.';
 }
