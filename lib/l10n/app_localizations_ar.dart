@@ -4824,4 +4824,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictFilingsLoadError => 'تعذّر تحميل لوحة الإفصاحات.';
+
+  @override
+  String get conflictAdvTitle => 'التحليلات المتقدمة';
+
+  @override
+  String get conflictAdvSubtitle => 'تشخيص عام لكفاءة المكتب وتحقيق الإيرادات.';
+
+  @override
+  String get conflictAdvMonthly => 'شهري';
+
+  @override
+  String get conflictAdvQuarterly => 'ربع سنوي';
+
+  @override
+  String get conflictAdvResolution => 'متوسط حل القضايا';
+
+  @override
+  String conflictAdvDays(int count) {
+    return '$count يومًا';
+  }
+
+  @override
+  String get conflictAdvRealization => 'تحقيق الفواتير';
+
+  @override
+  String get conflictAdvMatters => 'الملفات النشطة';
+
+  @override
+  String get conflictAdvStable => 'مستقر';
+
+  @override
+  String get conflictAdvRevenueYtd => 'نمو الإيرادات منذ بداية العام';
+
+  @override
+  String get conflictAdvRevenueQuarter => 'نمو الإيرادات الربع سنوي';
+
+  @override
+  String get conflictAdvInvoiced => 'الملفات المفوتَرة';
+
+  @override
+  String get conflictAdvRetainer => 'أموال الأتعاب المسبقة';
+
+  @override
+  String get conflictAdvDownload => 'تنزيل البيان المالي';
+
+  @override
+  String get conflictAdvDistribution => 'توزيع مجالات الممارسة';
+
+  @override
+  String conflictAdvActiveAreas(int count) {
+    return '$count مجالًا نشطًا';
+  }
+
+  @override
+  String get conflictAdvLead => 'كفاءة القيادة';
+
+  @override
+  String get conflictAdvViewReport => 'عرض التقرير';
+
+  @override
+  String get conflictAdvDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictAdvLoadError => 'تعذّر تحميل نظرة التحليلات.';
 }

@@ -100,4 +100,9 @@ void _registerDemoGateways() {
       FakeRegulatoryFilingsGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<AdvancedAnalyticsGateway>()) {
+    serviceLocator.registerLazySingleton<AdvancedAnalyticsGateway>(
+      FakeAdvancedAnalyticsGateway.new,
+    );
+  }
 }

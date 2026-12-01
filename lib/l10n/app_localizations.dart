@@ -8765,6 +8765,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The filings dashboard could not be loaded.'**
   String get conflictFilingsLoadError;
+
+  /// No description provided for @conflictAdvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced analytics'**
+  String get conflictAdvTitle;
+
+  /// No description provided for @conflictAdvSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'High-level diagnostics of firm-wide efficiency and realization.'**
+  String get conflictAdvSubtitle;
+
+  /// No description provided for @conflictAdvMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get conflictAdvMonthly;
+
+  /// No description provided for @conflictAdvQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get conflictAdvQuarterly;
+
+  /// No description provided for @conflictAdvResolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg case resolution'**
+  String get conflictAdvResolution;
+
+  /// No description provided for @conflictAdvDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String conflictAdvDays(int count);
+
+  /// No description provided for @conflictAdvRealization.
+  ///
+  /// In en, this message translates to:
+  /// **'Billable realization'**
+  String get conflictAdvRealization;
+
+  /// No description provided for @conflictAdvMatters.
+  ///
+  /// In en, this message translates to:
+  /// **'Active matters'**
+  String get conflictAdvMatters;
+
+  /// No description provided for @conflictAdvStable.
+  ///
+  /// In en, this message translates to:
+  /// **'Stable'**
+  String get conflictAdvStable;
+
+  /// No description provided for @conflictAdvRevenueYtd.
+  ///
+  /// In en, this message translates to:
+  /// **'YTD revenue growth'**
+  String get conflictAdvRevenueYtd;
+
+  /// No description provided for @conflictAdvRevenueQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly revenue growth'**
+  String get conflictAdvRevenueQuarter;
+
+  /// No description provided for @conflictAdvInvoiced.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced matters'**
+  String get conflictAdvInvoiced;
+
+  /// No description provided for @conflictAdvRetainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Retainer funds'**
+  String get conflictAdvRetainer;
+
+  /// No description provided for @conflictAdvDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download financial statement'**
+  String get conflictAdvDownload;
+
+  /// No description provided for @conflictAdvDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice area distribution'**
+  String get conflictAdvDistribution;
+
+  /// No description provided for @conflictAdvActiveAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active areas'**
+  String conflictAdvActiveAreas(int count);
+
+  /// No description provided for @conflictAdvLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead efficiency'**
+  String get conflictAdvLead;
+
+  /// No description provided for @conflictAdvViewReport.
+  ///
+  /// In en, this message translates to:
+  /// **'View report'**
+  String get conflictAdvViewReport;
+
+  /// No description provided for @conflictAdvDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictAdvDemo;
+
+  /// No description provided for @conflictAdvLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The analytics overview could not be loaded.'**
+  String get conflictAdvLoadError;
 }
 
 class _AppLocalizationsDelegate
