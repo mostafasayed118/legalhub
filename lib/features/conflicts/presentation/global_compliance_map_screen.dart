@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
+import 'package:legalhub/app/router.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/conflicts/domain/global_compliance_map.dart';
@@ -113,6 +115,12 @@ class _MapSurface extends StatelessWidget {
                   onPressed: () => _demo(context, l10n),
                   icon: const Icon(Icons.download_outlined),
                   label: Text(l10n.conflictMapExport),
+                ),
+                const SizedBox(height: LegalHubTheme.spaceXs),
+                OutlinedButton.icon(
+                  onPressed: () => context.push(AppRoutes.conflictsFiling),
+                  icon: const Icon(Icons.upload_file_outlined),
+                  label: Text(l10n.conflictFilingTitle),
                 ),
               ],
             );

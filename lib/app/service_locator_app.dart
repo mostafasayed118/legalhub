@@ -90,4 +90,9 @@ void _registerDemoGateways() {
       FakeGlobalComplianceMapGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<FilingWorkspaceGateway>()) {
+    serviceLocator.registerLazySingleton<FilingWorkspaceGateway>(
+      FakeFilingWorkspaceGateway.new,
+    );
+  }
 }

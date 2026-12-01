@@ -4751,4 +4751,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conflictMapLoadError => 'The compliance map could not be loaded.';
+
+  @override
+  String get conflictFilingTitle => 'Filing submission';
+
+  @override
+  String get conflictFilingTargetAgency => 'Target agency';
+
+  @override
+  String get conflictFilingSaveDraft => 'Save draft';
+
+  @override
+  String get conflictFilingSubmit => 'Submit for review';
+
+  @override
+  String get conflictFilingAttachments => 'Required attachments';
+
+  @override
+  String conflictFilingUploaded(int done, int total) {
+    return '$done of $total uploaded';
+  }
+
+  @override
+  String get conflictFilingUploadHint =>
+      'Click to browse or drag and drop files';
+
+  @override
+  String get conflictFilingComments => 'Comments/justification';
+
+  @override
+  String get conflictFilingCommentsNote =>
+      'Comments will be visible to the legal review team only.';
+
+  @override
+  String get conflictFilingChecklist => 'Submission checklist';
+
+  @override
+  String get conflictFilingHealth => 'Filing health';
+
+  @override
+  String get conflictFilingScore => 'Automated compliance score';
+
+  @override
+  String get conflictFilingMissing => '1 missing required attachment';
+
+  @override
+  String get conflictFilingDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictFilingLoadError =>
+      'The filing workspace could not be loaded.';
 }

@@ -4707,4 +4707,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictMapLoadError => 'تعذّر تحميل خريطة الامتثال.';
+
+  @override
+  String get conflictFilingTitle => 'تقديم الإفصاح';
+
+  @override
+  String get conflictFilingTargetAgency => 'الجهة المستهدفة';
+
+  @override
+  String get conflictFilingSaveDraft => 'حفظ مسودة';
+
+  @override
+  String get conflictFilingSubmit => 'تقديم للمراجعة';
+
+  @override
+  String get conflictFilingAttachments => 'المرفقات المطلوبة';
+
+  @override
+  String conflictFilingUploaded(int done, int total) {
+    return '$done من $total مرفوعة';
+  }
+
+  @override
+  String get conflictFilingUploadHint =>
+      'اضغط للاستعراض أو اسحب الملفات وأفلتها';
+
+  @override
+  String get conflictFilingComments => 'التعليقات/المبرر';
+
+  @override
+  String get conflictFilingCommentsNote =>
+      'التعليقات مرئية لفريق المراجعة القانونية فقط.';
+
+  @override
+  String get conflictFilingChecklist => 'قائمة تقديم';
+
+  @override
+  String get conflictFilingHealth => 'سلامة الإفصاح';
+
+  @override
+  String get conflictFilingScore => 'درجة الامتثال الآلية';
+
+  @override
+  String get conflictFilingMissing => 'مرفق مطلوب واحد مفقود';
+
+  @override
+  String get conflictFilingDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictFilingLoadError => 'تعذّر تحميل مساحة الإفصاح.';
 }

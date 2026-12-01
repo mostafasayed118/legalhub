@@ -1717,5 +1717,21 @@
   "conflictMapInReview": "In review",
   "conflictMapExport": "Export global risk report",
   "conflictMapDemo": "Demo only — this action lands with the server slice.",
-  "conflictMapLoadError": "The compliance map could not be loaded."
+  "conflictMapLoadError": "The compliance map could not be loaded.",
+  "conflictFilingTitle": "Filing submission",
+  "conflictFilingTargetAgency": "Target agency",
+  "conflictFilingSaveDraft": "Save draft",
+  "conflictFilingSubmit": "Submit for review",
+  "conflictFilingAttachments": "Required attachments",
+  "conflictFilingUploaded": "{done} of {total} uploaded",
+  "@conflictFilingUploaded": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "conflictFilingUploadHint": "Click to browse or drag and drop files",
+  "conflictFilingComments": "Comments/justification",
+  "conflictFilingCommentsNote": "Comments will be visible to the legal review team only.",
+  "conflictFilingChecklist": "Submission checklist",
+  "conflictFilingHealth": "Filing health",
+  "conflictFilingScore": "Automated compliance score",
+  "conflictFilingMissing": "1 missing required attachment",
+  "conflictFilingDemo": "Demo only — this action lands with the server slice.",
+  "conflictFilingLoadError": "The filing workspace could not be loaded."
 }

@@ -2185,5 +2185,20 @@
   "conflictMapInReview": "İnceleniyor",
   "conflictMapExport": "Küresel risk raporunu dışa aktar",
   "conflictMapDemo": "Yalnızca demo — bu işlem sunucu dilimiyle gelir.",
-  "conflictMapLoadError": "Uyum haritası yüklenemedi."
+  "conflictMapLoadError": "Uyum haritası yüklenemedi.",
+  "conflictFilingTitle": "Başvuru gönderimi",
+  "conflictFilingTargetAgency": "Hedef kurum",
+  "conflictFilingSaveDraft": "Taslağı kaydet",
+  "conflictFilingSubmit": "İncelemeye gönder",
+  "conflictFilingAttachments": "Gerekli ekler",
+  "conflictFilingUploaded": "{done} / {total} yüklendi",
+  "conflictFilingUploadHint": "Gözatmak için tıklayın veya dosyaları sürükleyin",
+  "conflictFilingComments": "Yorumlar/gerekçe",
+  "conflictFilingCommentsNote": "Yorumlar yalnızca hukuki inceleme ekibi tarafından görülebilir.",
+  "conflictFilingChecklist": "Gönderim kontrol listesi",
+  "conflictFilingHealth": "Başvuru sağlığı",
+  "conflictFilingScore": "Otomatik uyum puanı",
+  "conflictFilingMissing": "1 gerekli ek eksik",
+  "conflictFilingDemo": "Yalnızca demo — bu işlem sunucu dilimiyle gelir.",
+  "conflictFilingLoadError": "Başvuru çalışma alanı yüklenemedi."
 }
