@@ -7835,6 +7835,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Low'**
   String get conflictSummaryRiskLow;
+
+  /// No description provided for @conflictWallAuditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethical wall audit'**
+  String get conflictWallAuditTitle;
+
+  /// No description provided for @conflictWallAuditDetailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed view'**
+  String get conflictWallAuditDetailed;
+
+  /// No description provided for @conflictWallAuditExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export report'**
+  String get conflictWallAuditExport;
+
+  /// No description provided for @conflictWallAuditIntegrity.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall integrity score'**
+  String get conflictWallAuditIntegrity;
+
+  /// No description provided for @conflictWallAuditCompliant.
+  ///
+  /// In en, this message translates to:
+  /// **'Compliant'**
+  String get conflictWallAuditCompliant;
+
+  /// No description provided for @conflictWallAuditIntegrityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall effectiveness of information barriers across all active matters based on recent automated scans.'**
+  String get conflictWallAuditIntegrityBody;
+
+  /// No description provided for @conflictWallAuditBarriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Active information barriers'**
+  String get conflictWallAuditBarriers;
+
+  /// No description provided for @conflictWallAuditIntactDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Intact ({days}d)'**
+  String conflictWallAuditIntactDays(int days);
+
+  /// No description provided for @conflictWallAuditReviewDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Review ({days}d)'**
+  String conflictWallAuditReviewDays(int days);
+
+  /// No description provided for @conflictWallAuditViewAllWalls.
+  ///
+  /// In en, this message translates to:
+  /// **'View all active walls'**
+  String get conflictWallAuditViewAllWalls;
+
+  /// No description provided for @conflictWallAuditFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Live audit feed'**
+  String get conflictWallAuditFeed;
+
+  /// No description provided for @conflictWallAuditScan.
+  ///
+  /// In en, this message translates to:
+  /// **'System scan completed'**
+  String get conflictWallAuditScan;
+
+  /// No description provided for @conflictWallAuditDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Access request flagged'**
+  String get conflictWallAuditDenied;
+
+  /// No description provided for @conflictWallAuditOnboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Personnel onboarded to wall'**
+  String get conflictWallAuditOnboard;
+
+  /// No description provided for @conflictWallAuditScreened.
+  ///
+  /// In en, this message translates to:
+  /// **'Highly screened professionals'**
+  String get conflictWallAuditScreened;
+
+  /// No description provided for @conflictWallAuditScreenedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Individuals operating under multiple active walls'**
+  String get conflictWallAuditScreenedBody;
+
+  /// No description provided for @conflictWallAuditActiveWalls.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active walls'**
+  String conflictWallAuditActiveWalls(int count);
+
+  /// No description provided for @conflictWallAuditRegistry.
+  ///
+  /// In en, this message translates to:
+  /// **'View full registry'**
+  String get conflictWallAuditRegistry;
+
+  /// No description provided for @conflictWallAuditDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictWallAuditDemo;
+
+  /// No description provided for @conflictWallAuditLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The wall audit could not be loaded.'**
+  String get conflictWallAuditLoadError;
 }
 
 class _AppLocalizationsDelegate

@@ -55,4 +55,9 @@ void _registerDemoGateways() {
       FakeConflictExecutiveSummaryGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<EthicalWallAuditGateway>()) {
+    serviceLocator.registerLazySingleton<EthicalWallAuditGateway>(
+      FakeEthicalWallAuditGateway.new,
+    );
+  }
 }

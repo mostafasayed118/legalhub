@@ -4319,4 +4319,72 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictSummaryRiskLow => 'منخفضة';
+
+  @override
+  String get conflictWallAuditTitle => 'تدقيق الجدران الأخلاقية';
+
+  @override
+  String get conflictWallAuditDetailed => 'عرض تفصيلي';
+
+  @override
+  String get conflictWallAuditExport => 'تصدير التقرير';
+
+  @override
+  String get conflictWallAuditIntegrity => 'درجة سلامة الجدار';
+
+  @override
+  String get conflictWallAuditCompliant => 'متوافق';
+
+  @override
+  String get conflictWallAuditIntegrityBody =>
+      'الفعالية الإجمالية لحواجز المعلومات عبر جميع الملفات النشطة بناءً على الفحوص الآلية الأخيرة.';
+
+  @override
+  String get conflictWallAuditBarriers => 'حواجز معلومات نشطة';
+
+  @override
+  String conflictWallAuditIntactDays(int days) {
+    return 'سليم ($days يوم)';
+  }
+
+  @override
+  String conflictWallAuditReviewDays(int days) {
+    return 'مراجعة ($days يوم)';
+  }
+
+  @override
+  String get conflictWallAuditViewAllWalls => 'عرض كل الجدران النشطة';
+
+  @override
+  String get conflictWallAuditFeed => 'سجل التدقيق المباشر';
+
+  @override
+  String get conflictWallAuditScan => 'اكتمل الفحص الآلي';
+
+  @override
+  String get conflictWallAuditDenied => 'تم رصد طلب وصول';
+
+  @override
+  String get conflictWallAuditOnboard => 'تمت إضافة أفراد إلى الجدار';
+
+  @override
+  String get conflictWallAuditScreened => 'مهنيون خاضعون لفحص مكثف';
+
+  @override
+  String get conflictWallAuditScreenedBody => 'أفراد يعملون تحت عدة جدران نشطة';
+
+  @override
+  String conflictWallAuditActiveWalls(int count) {
+    return '$count جدران نشطة';
+  }
+
+  @override
+  String get conflictWallAuditRegistry => 'عرض السجل الكامل';
+
+  @override
+  String get conflictWallAuditDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictWallAuditLoadError => 'تعذّر تحميل تدقيق الجدران.';
 }

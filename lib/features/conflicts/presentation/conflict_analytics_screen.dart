@@ -66,10 +66,22 @@ class _AnalyticsSurface extends StatelessWidget {
               children: <Widget>[
                 Text(l10n.conflictAnalyticsOverview, style: text.titleMedium),
                 const SizedBox(height: LegalHubTheme.spaceXs),
-                OutlinedButton.icon(
-                  onPressed: () => context.push(AppRoutes.conflictsSummary),
-                  icon: const Icon(Icons.summarize_outlined),
-                  label: Text(l10n.conflictSummaryTitle),
+                Wrap(
+                  spacing: LegalHubTheme.spaceSm,
+                  runSpacing: LegalHubTheme.spaceXs,
+                  children: <Widget>[
+                    OutlinedButton.icon(
+                      onPressed: () => context.push(AppRoutes.conflictsSummary),
+                      icon: const Icon(Icons.summarize_outlined),
+                      label: Text(l10n.conflictSummaryTitle),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          context.push(AppRoutes.conflictsWallAudit),
+                      icon: const Icon(Icons.fact_check_outlined),
+                      label: Text(l10n.conflictWallAuditTitle),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: LegalHubTheme.spaceMd),
                 _KpiCard(

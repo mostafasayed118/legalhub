@@ -4356,4 +4356,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conflictSummaryRiskLow => 'Low';
+
+  @override
+  String get conflictWallAuditTitle => 'Ethical wall audit';
+
+  @override
+  String get conflictWallAuditDetailed => 'Detailed view';
+
+  @override
+  String get conflictWallAuditExport => 'Export report';
+
+  @override
+  String get conflictWallAuditIntegrity => 'Wall integrity score';
+
+  @override
+  String get conflictWallAuditCompliant => 'Compliant';
+
+  @override
+  String get conflictWallAuditIntegrityBody =>
+      'Overall effectiveness of information barriers across all active matters based on recent automated scans.';
+
+  @override
+  String get conflictWallAuditBarriers => 'Active information barriers';
+
+  @override
+  String conflictWallAuditIntactDays(int days) {
+    return 'Intact (${days}d)';
+  }
+
+  @override
+  String conflictWallAuditReviewDays(int days) {
+    return 'Review (${days}d)';
+  }
+
+  @override
+  String get conflictWallAuditViewAllWalls => 'View all active walls';
+
+  @override
+  String get conflictWallAuditFeed => 'Live audit feed';
+
+  @override
+  String get conflictWallAuditScan => 'System scan completed';
+
+  @override
+  String get conflictWallAuditDenied => 'Access request flagged';
+
+  @override
+  String get conflictWallAuditOnboard => 'Personnel onboarded to wall';
+
+  @override
+  String get conflictWallAuditScreened => 'Highly screened professionals';
+
+  @override
+  String get conflictWallAuditScreenedBody =>
+      'Individuals operating under multiple active walls';
+
+  @override
+  String conflictWallAuditActiveWalls(int count) {
+    return '$count active walls';
+  }
+
+  @override
+  String get conflictWallAuditRegistry => 'View full registry';
+
+  @override
+  String get conflictWallAuditDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictWallAuditLoadError =>
+      'The wall audit could not be loaded.';
 }
