@@ -4465,4 +4465,73 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictRiskLoadError => 'تعذّر تحميل لوحة المخاطر.';
+
+  @override
+  String get conflictResearchTitle => 'متصفح البحث';
+
+  @override
+  String get conflictResearchSubtitle =>
+      'بحث مُحسَّن للامتثال التنظيمي والسوابق القضائية.';
+
+  @override
+  String get conflictResearchExport => 'تصدير النتائج';
+
+  @override
+  String get conflictResearchSaved => 'عمليات بحث محفوظة';
+
+  @override
+  String get conflictResearchFederal => 'القوانين الفيدرالية';
+
+  @override
+  String get conflictResearchState => 'سوابق الولايات';
+
+  @override
+  String get conflictResearchSecondary => 'مصادر ثانوية';
+
+  @override
+  String get conflictResearchDateRange => 'النطاق الزمني';
+
+  @override
+  String get conflictResearchLast12 => 'آخر 12 شهرًا';
+
+  @override
+  String get conflictResearchJurisdiction => 'الاختصاص القضائي';
+
+  @override
+  String conflictResearchMatch(int percent) {
+    return '$percent% تطابق';
+  }
+
+  @override
+  String conflictResearchPage(int page, int total) {
+    return 'صفحة $page من $total';
+  }
+
+  @override
+  String get conflictResearchSearchHint => 'ابحث في القوانين والسوابق والمصادر';
+
+  @override
+  String get conflictResearchSummarize => 'تلخيص النتائج بالذكاء الاصطناعي';
+
+  @override
+  String get conflictResearchHistory => 'السجل';
+
+  @override
+  String get conflictResearchSavedItems => 'المحفوظات';
+
+  @override
+  String get conflictResearchProjects => 'المشاريع';
+
+  @override
+  String get conflictResearchDrafts => 'المسودات';
+
+  @override
+  String get conflictResearchNoResults => 'لا توجد نتائج مطابقة لهذا البحث.';
+
+  @override
+  String get conflictResearchDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictResearchLoadError => 'تعذّر تحميل متصفح البحث.';
 }

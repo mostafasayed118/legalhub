@@ -4504,4 +4504,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conflictRiskLoadError => 'The risk dashboard could not be loaded.';
+
+  @override
+  String get conflictResearchTitle => 'Research browser';
+
+  @override
+  String get conflictResearchSubtitle =>
+      'Refined search for regulatory compliance and case law.';
+
+  @override
+  String get conflictResearchExport => 'Export results';
+
+  @override
+  String get conflictResearchSaved => 'Saved searches';
+
+  @override
+  String get conflictResearchFederal => 'Federal statutes';
+
+  @override
+  String get conflictResearchState => 'State case law';
+
+  @override
+  String get conflictResearchSecondary => 'Secondary sources';
+
+  @override
+  String get conflictResearchDateRange => 'Date range';
+
+  @override
+  String get conflictResearchLast12 => 'Last 12 months';
+
+  @override
+  String get conflictResearchJurisdiction => 'Jurisdiction';
+
+  @override
+  String conflictResearchMatch(int percent) {
+    return '$percent% match';
+  }
+
+  @override
+  String conflictResearchPage(int page, int total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String get conflictResearchSearchHint =>
+      'Search statutes, case law and sources';
+
+  @override
+  String get conflictResearchSummarize => 'AI summarize results';
+
+  @override
+  String get conflictResearchHistory => 'History';
+
+  @override
+  String get conflictResearchSavedItems => 'Saved';
+
+  @override
+  String get conflictResearchProjects => 'Projects';
+
+  @override
+  String get conflictResearchDrafts => 'Drafts';
+
+  @override
+  String get conflictResearchNoResults => 'No results match this search.';
+
+  @override
+  String get conflictResearchDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictResearchLoadError =>
+      'The research browser could not be loaded.';
 }

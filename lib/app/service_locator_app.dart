@@ -65,4 +65,9 @@ void _registerDemoGateways() {
       FakeRiskDashboardGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<StatutoryResearchGateway>()) {
+    serviceLocator.registerLazySingleton<StatutoryResearchGateway>(
+      FakeStatutoryResearchGateway.new,
+    );
+  }
 }
