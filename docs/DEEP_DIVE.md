@@ -122,7 +122,7 @@ recorded prerequisites are approved — see
   Wired into presentation via `SignUpCubit`/`SignUpGateway`; the redaction
   invariant is pinned by a failure-path `blocTest` in
   `test/features/auth/sign_up_cubit_test.dart`.
-- Tests (2527 total) — full suite green 2026-11-26 (2555 at runtime; 12 capture-only tests skipped by default; "total" counts tracked `test(`/`testWidgets(`/`blocTest(` declarations, "at runtime" counts executed cases after parameterisation): Result, AppError, UseCase, ViewState, AuthCubit (demo
+- Tests (2532 total) — full suite green 2026-11-26 (2560 at runtime; 12 capture-only tests skipped by default; "total" counts tracked `test(`/`testWidgets(`/`blocTest(` declarations, "at runtime" counts executed cases after parameterisation): Result, AppError, UseCase, ViewState, AuthCubit (demo
   session + gateway-failure error path), LocaleCubit (locale persistence +
   unsupported-code rejection), ThemeCubit (mode persistence + restart
   restore), Redactor (password/OTP/email/Bearer redaction with leak guards),
@@ -475,8 +475,8 @@ HTTP layer and lock the exact postgrest await shape the app depends on —
 (2: `from().select()` plain + chained `.eq()` → raw row list). A future
 postgrest upgrade that changes the await contract fails loudly in CI, not on
 a device (the on-device create-org crash this class caused is recorded in
-`docs/current_applied_surface_2026-08-08.md` §1d). Current suite: **2527 tests**
-(2527 tracked `test(`/`testWidgets(`/`blocTest(` declarations, 2555 executed
+`docs/current_applied_surface_2026-08-08.md` §1d). Current suite: **2532 tests**
+(2532 tracked `test(`/`testWidgets(`/`blocTest(` declarations, 2560 executed
 cases at runtime; 12 capture-only tests skipped by default; ledger
 `verify_ledger.sh` PASS).
 

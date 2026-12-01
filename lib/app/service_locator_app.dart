@@ -50,4 +50,9 @@ void _registerDemoGateways() {
       FakeConflictAnalyticsGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<ConflictExecutiveSummaryGateway>()) {
+    serviceLocator.registerLazySingleton<ConflictExecutiveSummaryGateway>(
+      FakeConflictExecutiveSummaryGateway.new,
+    );
+  }
 }

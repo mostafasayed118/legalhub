@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
+import 'package:legalhub/app/router.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/conflicts/domain/conflict_analytics.dart';
@@ -63,6 +65,12 @@ class _AnalyticsSurface extends StatelessWidget {
               ),
               children: <Widget>[
                 Text(l10n.conflictAnalyticsOverview, style: text.titleMedium),
+                const SizedBox(height: LegalHubTheme.spaceXs),
+                OutlinedButton.icon(
+                  onPressed: () => context.push(AppRoutes.conflictsSummary),
+                  icon: const Icon(Icons.summarize_outlined),
+                  label: Text(l10n.conflictSummaryTitle),
+                ),
                 const SizedBox(height: LegalHubTheme.spaceMd),
                 _KpiCard(
                   label: l10n.conflictAnalyticsCritical,

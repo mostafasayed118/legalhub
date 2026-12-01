@@ -4295,4 +4295,65 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictAnalyticsLoadError =>
       'The analytics report could not be loaded.';
+
+  @override
+  String get conflictSummaryTitle => 'Executive summary';
+
+  @override
+  String get conflictSummaryPeriod => 'Q3 2023 overview';
+
+  @override
+  String get conflictSummaryTotalChecked => 'Total conflicts checked';
+
+  @override
+  String get conflictSummaryAvgRisk => 'Average risk score';
+
+  @override
+  String get conflictSummaryRiskModerate => 'Moderate';
+
+  @override
+  String get conflictSummaryWaiverRate => 'Waiver approval rate';
+
+  @override
+  String get conflictSummaryNarrative => 'Executive narrative';
+
+  @override
+  String get conflictSummaryNarrativeBody =>
+      'Analysis of Q3 conflict vectors indicates a stable domestic environment, heavily offset by elevated risk detected in cross-border M&A transactions.';
+
+  @override
+  String get conflictSummaryQuote =>
+      'The integration of legacy European subsidiaries has triggered multiple lateral ethical wall deployments, requiring immediate compliance review.';
+
+  @override
+  String get conflictSummaryQuoteBy => '— Office of the General Counsel';
+
+  @override
+  String get conflictSummaryBriefing => 'View full briefing';
+
+  @override
+  String get conflictSummaryRiskByArea => 'Risk by practice area';
+
+  @override
+  String get conflictSummaryDensity => 'Global conflict density';
+
+  @override
+  String get conflictSummaryExport => 'Export PDF';
+
+  @override
+  String get conflictSummaryDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictSummaryLoadError =>
+      'The executive summary could not be loaded.';
+
+  @override
+  String get conflictSummaryRiskHigh => 'High risk';
+
+  @override
+  String get conflictSummaryRiskElevated => 'Elevated';
+
+  @override
+  String get conflictSummaryRiskLow => 'Low';
 }

@@ -23,6 +23,7 @@ import 'package:legalhub/features/compliance/presentation/compliance_alerts_scre
 import 'package:legalhub/features/conflicts/presentation/conflict_analytics_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_check_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_ethical_wall_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/conflict_executive_summary_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_resolution_dashboard_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_resolution_overview_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_take_action_screen.dart';
@@ -122,6 +123,7 @@ class AppRoutes {
   static const String conflictsTakeAction = '/conflicts/take-action';
   static const String conflictsEthicalWall = '/conflicts/ethical-wall';
   static const String conflictsAnalytics = '/conflicts/analytics';
+  static const String conflictsSummary = '/conflicts/analytics/summary';
   static const String tasks = '/tasks';
   static const String approvals = '/approvals';
   static const String research = '/research';
@@ -299,6 +301,11 @@ GoRouter createAppRouter(
       path: AppRoutes.conflictsAnalytics,
       builder: (BuildContext context, GoRouterState state) =>
           const ConflictAnalyticsScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.conflictsSummary,
+      builder: (BuildContext context, GoRouterState state) =>
+          const ConflictExecutiveSummaryScreen(),
     ),
     ShellRoute(
       builder: (BuildContext context, GoRouterState state, Widget child) =>
