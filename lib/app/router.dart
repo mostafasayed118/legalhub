@@ -32,6 +32,7 @@ import 'package:legalhub/features/conflicts/presentation/conflict_waiver_review_
 import 'package:legalhub/features/conflicts/presentation/conflict_waiver_status_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/disclosure_wizard_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/ethical_wall_audit_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/risk_dashboard_screen.dart';
 import 'package:legalhub/features/discovery/presentation/attorney_profile_screen.dart';
 import 'package:legalhub/features/discovery/presentation/attorney_search_screen.dart';
 import 'package:legalhub/features/documents/presentation/document_details_screen.dart';
@@ -126,6 +127,7 @@ class AppRoutes {
   static const String conflictsAnalytics = '/conflicts/analytics';
   static const String conflictsSummary = '/conflicts/analytics/summary';
   static const String conflictsWallAudit = '/conflicts/ethical-wall-audit';
+  static const String conflictsRisk = '/conflicts/risk';
   static const String tasks = '/tasks';
   static const String approvals = '/approvals';
   static const String research = '/research';
@@ -313,6 +315,11 @@ GoRouter createAppRouter(
       path: AppRoutes.conflictsWallAudit,
       builder: (BuildContext context, GoRouterState state) =>
           const EthicalWallAuditScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.conflictsRisk,
+      builder: (BuildContext context, GoRouterState state) =>
+          const RiskDashboardScreen(),
     ),
     ShellRoute(
       builder: (BuildContext context, GoRouterState state, Widget child) =>

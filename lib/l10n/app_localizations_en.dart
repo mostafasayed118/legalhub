@@ -4426,4 +4426,82 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictWallAuditLoadError =>
       'The wall audit could not be loaded.';
+
+  @override
+  String get conflictRiskTitle => 'Risk dashboard';
+
+  @override
+  String get conflictRiskKpiWaivers => 'Active waivers';
+
+  @override
+  String get conflictRiskKpiPending => 'Pending reviews';
+
+  @override
+  String get conflictRiskKpiConflicts => 'Direct conflicts found';
+
+  @override
+  String get conflictRiskImmediate => 'Immediate action required';
+
+  @override
+  String get conflictRiskDistribution => 'Risk distribution';
+
+  @override
+  String get conflictRiskDistributionBody =>
+      'Cross-practice area analysis of identified liabilities.';
+
+  @override
+  String get conflictRiskGenerate => 'Generate report';
+
+  @override
+  String conflictRiskVolatility(int percent) {
+    return '$percent% volatility';
+  }
+
+  @override
+  String get conflictRiskPipeline => 'Waiver pipeline';
+
+  @override
+  String get conflictRiskDrafting => 'Drafting';
+
+  @override
+  String get conflictRiskLegalReview => 'Legal review';
+
+  @override
+  String get conflictRiskSignature => 'Signature';
+
+  @override
+  String get conflictRiskFiled => 'Filed';
+
+  @override
+  String get conflictRiskQuote =>
+      'Current waiver processing time has decreased by 14% since the last audit cycle. We recommend prioritizing the \'AeroDynamics\' conflict waiver before the Friday close.';
+
+  @override
+  String get conflictRiskQuoteBy => '— Compliance Director Justification';
+
+  @override
+  String get conflictRiskAlerts => 'Priority alerts';
+
+  @override
+  String get conflictRiskViewFeed => 'View full feed';
+
+  @override
+  String get conflictRiskQuarterly => 'Quarterly review';
+
+  @override
+  String get conflictRiskQuarterlyBody =>
+      'Deep dive into enterprise-wide conflict resolutions and liability management.';
+
+  @override
+  String get conflictRiskOpenDossier => 'Open dossier';
+
+  @override
+  String get conflictRiskDocuments => 'Recent case documents';
+
+  @override
+  String get conflictRiskDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictRiskLoadError => 'The risk dashboard could not be loaded.';
 }
