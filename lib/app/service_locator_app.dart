@@ -60,4 +60,9 @@ void _registerDemoGateways() {
       FakeEthicalWallAuditGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<RiskDashboardGateway>()) {
+    serviceLocator.registerLazySingleton<RiskDashboardGateway>(
+      FakeRiskDashboardGateway.new,
+    );
+  }
 }

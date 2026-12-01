@@ -7955,6 +7955,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The wall audit could not be loaded.'**
   String get conflictWallAuditLoadError;
+
+  /// No description provided for @conflictRiskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk dashboard'**
+  String get conflictRiskTitle;
+
+  /// No description provided for @conflictRiskKpiWaivers.
+  ///
+  /// In en, this message translates to:
+  /// **'Active waivers'**
+  String get conflictRiskKpiWaivers;
+
+  /// No description provided for @conflictRiskKpiPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending reviews'**
+  String get conflictRiskKpiPending;
+
+  /// No description provided for @conflictRiskKpiConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct conflicts found'**
+  String get conflictRiskKpiConflicts;
+
+  /// No description provided for @conflictRiskImmediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediate action required'**
+  String get conflictRiskImmediate;
+
+  /// No description provided for @conflictRiskDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk distribution'**
+  String get conflictRiskDistribution;
+
+  /// No description provided for @conflictRiskDistributionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross-practice area analysis of identified liabilities.'**
+  String get conflictRiskDistributionBody;
+
+  /// No description provided for @conflictRiskGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate report'**
+  String get conflictRiskGenerate;
+
+  /// No description provided for @conflictRiskVolatility.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% volatility'**
+  String conflictRiskVolatility(int percent);
+
+  /// No description provided for @conflictRiskPipeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiver pipeline'**
+  String get conflictRiskPipeline;
+
+  /// No description provided for @conflictRiskDrafting.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafting'**
+  String get conflictRiskDrafting;
+
+  /// No description provided for @conflictRiskLegalReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal review'**
+  String get conflictRiskLegalReview;
+
+  /// No description provided for @conflictRiskSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature'**
+  String get conflictRiskSignature;
+
+  /// No description provided for @conflictRiskFiled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filed'**
+  String get conflictRiskFiled;
+
+  /// No description provided for @conflictRiskQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Current waiver processing time has decreased by 14% since the last audit cycle. We recommend prioritizing the \'AeroDynamics\' conflict waiver before the Friday close.'**
+  String get conflictRiskQuote;
+
+  /// No description provided for @conflictRiskQuoteBy.
+  ///
+  /// In en, this message translates to:
+  /// **'— Compliance Director Justification'**
+  String get conflictRiskQuoteBy;
+
+  /// No description provided for @conflictRiskAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority alerts'**
+  String get conflictRiskAlerts;
+
+  /// No description provided for @conflictRiskViewFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'View full feed'**
+  String get conflictRiskViewFeed;
+
+  /// No description provided for @conflictRiskQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly review'**
+  String get conflictRiskQuarterly;
+
+  /// No description provided for @conflictRiskQuarterlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep dive into enterprise-wide conflict resolutions and liability management.'**
+  String get conflictRiskQuarterlyBody;
+
+  /// No description provided for @conflictRiskOpenDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'Open dossier'**
+  String get conflictRiskOpenDossier;
+
+  /// No description provided for @conflictRiskDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent case documents'**
+  String get conflictRiskDocuments;
+
+  /// No description provided for @conflictRiskDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictRiskDemo;
+
+  /// No description provided for @conflictRiskLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The risk dashboard could not be loaded.'**
+  String get conflictRiskLoadError;
 }
 
 class _AppLocalizationsDelegate

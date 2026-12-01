@@ -113,12 +113,14 @@ import 'package:legalhub/features/conflicts/data/fake_conflict_resolution_gatewa
 import 'package:legalhub/features/conflicts/data/fake_conflict_waiver_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_ethical_wall_audit_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_resolution_dashboard_gateway.dart';
+import 'package:legalhub/features/conflicts/data/fake_risk_dashboard_gateway.dart';
 import 'package:legalhub/features/conflicts/domain/conflict_analytics.dart';
 import 'package:legalhub/features/conflicts/domain/conflict_dashboard.dart';
 import 'package:legalhub/features/conflicts/domain/conflict_executive_summary.dart';
 import 'package:legalhub/features/conflicts/domain/conflict_resolution.dart';
 import 'package:legalhub/features/conflicts/domain/conflict_waiver.dart';
 import 'package:legalhub/features/conflicts/domain/ethical_wall_audit.dart';
+import 'package:legalhub/features/conflicts/domain/risk_dashboard.dart';
 import 'package:legalhub/features/discovery/data/fake_attorney_admin_gateway.dart';
 import 'package:legalhub/features/discovery/data/fake_attorney_gateway.dart';
 import 'package:legalhub/features/discovery/data/supabase_attorney_gateway.dart';

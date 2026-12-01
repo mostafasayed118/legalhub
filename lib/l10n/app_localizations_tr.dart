@@ -4423,4 +4423,82 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictWallAuditLoadError => 'Duvar denetimi yüklenemedi.';
+
+  @override
+  String get conflictRiskTitle => 'Risk panosu';
+
+  @override
+  String get conflictRiskKpiWaivers => 'Aktif feragatlar';
+
+  @override
+  String get conflictRiskKpiPending => 'Bekleyen incelemeler';
+
+  @override
+  String get conflictRiskKpiConflicts => 'Tespit edilen doğrudan çatışmalar';
+
+  @override
+  String get conflictRiskImmediate => 'Derhal işlem gerekli';
+
+  @override
+  String get conflictRiskDistribution => 'Risk dağılımı';
+
+  @override
+  String get conflictRiskDistributionBody =>
+      'Tespit edilen yükümlülüklerin uygulama alanları arası analizi.';
+
+  @override
+  String get conflictRiskGenerate => 'Rapor oluştur';
+
+  @override
+  String conflictRiskVolatility(int percent) {
+    return '%$percent oynaklık';
+  }
+
+  @override
+  String get conflictRiskPipeline => 'Feragat hattı';
+
+  @override
+  String get conflictRiskDrafting => 'Hazırlanıyor';
+
+  @override
+  String get conflictRiskLegalReview => 'Hukuki inceleme';
+
+  @override
+  String get conflictRiskSignature => 'İmza';
+
+  @override
+  String get conflictRiskFiled => 'Dosyalandı';
+
+  @override
+  String get conflictRiskQuote =>
+      'Mevcut feragat işlem süresi son denetim döngüsünden bu yana %14 azaldı. \'AeroDynamics\' feragatına Cuma kapanışından önce öncelik verilmesini öneriyoruz.';
+
+  @override
+  String get conflictRiskQuoteBy => '— Uyum Direktörü Gerekçesi';
+
+  @override
+  String get conflictRiskAlerts => 'Öncelikli uyarılar';
+
+  @override
+  String get conflictRiskViewFeed => 'Tam akışı gör';
+
+  @override
+  String get conflictRiskQuarterly => 'Üç aylık inceleme';
+
+  @override
+  String get conflictRiskQuarterlyBody =>
+      'Kurum genelinde çatışma çözümleri ve yükümlülük yönetimine derin bakış.';
+
+  @override
+  String get conflictRiskOpenDossier => 'Dosyayı aç';
+
+  @override
+  String get conflictRiskDocuments => 'Son dava belgeleri';
+
+  @override
+  String get conflictRiskDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictRiskLoadError => 'Risk panosu yüklenemedi.';
 }

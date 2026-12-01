@@ -4387,4 +4387,82 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictWallAuditLoadError => 'تعذّر تحميل تدقيق الجدران.';
+
+  @override
+  String get conflictRiskTitle => 'لوحة المخاطر';
+
+  @override
+  String get conflictRiskKpiWaivers => 'تنازلات نشطة';
+
+  @override
+  String get conflictRiskKpiPending => 'مراجعات معلّقة';
+
+  @override
+  String get conflictRiskKpiConflicts => 'تعارضات مباشرة مكتشفة';
+
+  @override
+  String get conflictRiskImmediate => 'إجراء فوري مطلوب';
+
+  @override
+  String get conflictRiskDistribution => 'توزيع المخاطر';
+
+  @override
+  String get conflictRiskDistributionBody =>
+      'تحليل عبر مجالات الممارسة للالتزامات المكتشفة.';
+
+  @override
+  String get conflictRiskGenerate => 'إنشاء تقرير';
+
+  @override
+  String conflictRiskVolatility(int percent) {
+    return '$percent% تقلب';
+  }
+
+  @override
+  String get conflictRiskPipeline => 'مسار التنازلات';
+
+  @override
+  String get conflictRiskDrafting => 'صياغة';
+
+  @override
+  String get conflictRiskLegalReview => 'مراجعة قانونية';
+
+  @override
+  String get conflictRiskSignature => 'توقيع';
+
+  @override
+  String get conflictRiskFiled => 'مُودَع';
+
+  @override
+  String get conflictRiskQuote =>
+      'انخفض وقت معالجة التنازلات الحالي بنسبة 14% منذ دورة التدقيق الأخيرة. نوصي بإعطاء أولوية لتنازل \'AeroDynamics\' قبل إغلاق الجمعة.';
+
+  @override
+  String get conflictRiskQuoteBy => '— مبرر مدير الامتثال';
+
+  @override
+  String get conflictRiskAlerts => 'تنبيهات الأولوية';
+
+  @override
+  String get conflictRiskViewFeed => 'عرض التغذية الكاملة';
+
+  @override
+  String get conflictRiskQuarterly => 'المراجعة الربعية';
+
+  @override
+  String get conflictRiskQuarterlyBody =>
+      'نظرة معمقة على حلول التعارضات وإدارة المسؤوليات على مستوى المؤسسة.';
+
+  @override
+  String get conflictRiskOpenDossier => 'فتح الملف';
+
+  @override
+  String get conflictRiskDocuments => 'مستندات القضايا الحديثة';
+
+  @override
+  String get conflictRiskDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictRiskLoadError => 'تعذّر تحميل لوحة المخاطر.';
 }
