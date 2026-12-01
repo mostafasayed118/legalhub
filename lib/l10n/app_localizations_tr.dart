@@ -3785,4 +3785,62 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictWaiverNewRequest => 'Yeni feragat talebi';
+
+  @override
+  String get conflictWaiverReviewTitle => 'Feragat incelemesi';
+
+  @override
+  String get conflictWaiverEntityIdentity => 'Taraf kimliği';
+
+  @override
+  String get conflictWaiverClientId => 'Müvekkil kimliği';
+
+  @override
+  String get conflictWaiverIndustry => 'Sektör';
+
+  @override
+  String get conflictWaiverJurisdiction => 'Yargı yetkisi';
+
+  @override
+  String get conflictWaiverCurrentStatus => 'Mevcut durum';
+
+  @override
+  String get conflictWaiverAttachedDocs => 'Ekli belgeler';
+
+  @override
+  String get conflictWaiverExecutiveSummary => 'Yönetici özeti';
+
+  @override
+  String get conflictWaiverRequestId => 'Talep kimliği';
+
+  @override
+  String get conflictWaiverSubmittedBy => 'Gönderen';
+
+  @override
+  String get conflictWaiverConflictDetectedTitle => 'Çatışma tespit edildi';
+
+  @override
+  String get conflictWaiverProposedSafeguard => 'Önerilen güvence';
+
+  @override
+  String get conflictWaiverJustificationSection =>
+      'Avukat gerekçesi ve analizi';
+
+  @override
+  String get conflictWaiverApprovalHistory => 'Onay geçmişi';
+
+  @override
+  String get conflictWaiverApprove => 'Feragatı onayla';
+
+  @override
+  String get conflictWaiverRequestInfo => 'Daha fazla bilgi iste';
+
+  @override
+  String get conflictWaiverReviewLoadError => 'Bu feragat yüklenemedi.';
+
+  @override
+  String get conflictWaiverNotFound => 'Feragat bulunamadı.';
+
+  @override
+  String get conflictWaiverDecisionFailed => 'Karar kaydedilemedi.';
 }

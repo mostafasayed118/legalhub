@@ -6755,6 +6755,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New waiver request'**
   String get conflictWaiverNewRequest;
+
+  /// No description provided for @conflictWaiverReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiver review'**
+  String get conflictWaiverReviewTitle;
+
+  /// No description provided for @conflictWaiverEntityIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Entity identity'**
+  String get conflictWaiverEntityIdentity;
+
+  /// No description provided for @conflictWaiverClientId.
+  ///
+  /// In en, this message translates to:
+  /// **'Client ID'**
+  String get conflictWaiverClientId;
+
+  /// No description provided for @conflictWaiverIndustry.
+  ///
+  /// In en, this message translates to:
+  /// **'Industry'**
+  String get conflictWaiverIndustry;
+
+  /// No description provided for @conflictWaiverJurisdiction.
+  ///
+  /// In en, this message translates to:
+  /// **'Jurisdiction'**
+  String get conflictWaiverJurisdiction;
+
+  /// No description provided for @conflictWaiverCurrentStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Current status'**
+  String get conflictWaiverCurrentStatus;
+
+  /// No description provided for @conflictWaiverAttachedDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached documents'**
+  String get conflictWaiverAttachedDocs;
+
+  /// No description provided for @conflictWaiverExecutiveSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive summary'**
+  String get conflictWaiverExecutiveSummary;
+
+  /// No description provided for @conflictWaiverRequestId.
+  ///
+  /// In en, this message translates to:
+  /// **'Request ID'**
+  String get conflictWaiverRequestId;
+
+  /// No description provided for @conflictWaiverSubmittedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted by'**
+  String get conflictWaiverSubmittedBy;
+
+  /// No description provided for @conflictWaiverConflictDetectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict detected'**
+  String get conflictWaiverConflictDetectedTitle;
+
+  /// No description provided for @conflictWaiverProposedSafeguard.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed safeguard'**
+  String get conflictWaiverProposedSafeguard;
+
+  /// No description provided for @conflictWaiverJustificationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Attorney justification & analysis'**
+  String get conflictWaiverJustificationSection;
+
+  /// No description provided for @conflictWaiverApprovalHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval history'**
+  String get conflictWaiverApprovalHistory;
+
+  /// No description provided for @conflictWaiverApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve waiver'**
+  String get conflictWaiverApprove;
+
+  /// No description provided for @conflictWaiverRequestInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Request more information'**
+  String get conflictWaiverRequestInfo;
+
+  /// No description provided for @conflictWaiverReviewLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this waiver.'**
+  String get conflictWaiverReviewLoadError;
+
+  /// No description provided for @conflictWaiverNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiver not found.'**
+  String get conflictWaiverNotFound;
+
+  /// No description provided for @conflictWaiverDecisionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The decision could not be saved.'**
+  String get conflictWaiverDecisionFailed;
 }
 
 class _AppLocalizationsDelegate

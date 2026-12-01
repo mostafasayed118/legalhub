@@ -3783,4 +3783,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conflictWaiverNewRequest => 'New waiver request';
+
+  @override
+  String get conflictWaiverReviewTitle => 'Waiver review';
+
+  @override
+  String get conflictWaiverEntityIdentity => 'Entity identity';
+
+  @override
+  String get conflictWaiverClientId => 'Client ID';
+
+  @override
+  String get conflictWaiverIndustry => 'Industry';
+
+  @override
+  String get conflictWaiverJurisdiction => 'Jurisdiction';
+
+  @override
+  String get conflictWaiverCurrentStatus => 'Current status';
+
+  @override
+  String get conflictWaiverAttachedDocs => 'Attached documents';
+
+  @override
+  String get conflictWaiverExecutiveSummary => 'Executive summary';
+
+  @override
+  String get conflictWaiverRequestId => 'Request ID';
+
+  @override
+  String get conflictWaiverSubmittedBy => 'Submitted by';
+
+  @override
+  String get conflictWaiverConflictDetectedTitle => 'Conflict detected';
+
+  @override
+  String get conflictWaiverProposedSafeguard => 'Proposed safeguard';
+
+  @override
+  String get conflictWaiverJustificationSection =>
+      'Attorney justification & analysis';
+
+  @override
+  String get conflictWaiverApprovalHistory => 'Approval history';
+
+  @override
+  String get conflictWaiverApprove => 'Approve waiver';
+
+  @override
+  String get conflictWaiverRequestInfo => 'Request more information';
+
+  @override
+  String get conflictWaiverReviewLoadError => 'Could not load this waiver.';
+
+  @override
+  String get conflictWaiverNotFound => 'Waiver not found.';
+
+  @override
+  String get conflictWaiverDecisionFailed => 'The decision could not be saved.';
 }
