@@ -1,8 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:legalhub/app/active_org_store.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
-import 'package:legalhub/app/router.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/roles/user_role.dart';
@@ -69,15 +67,7 @@ class AiResearchScreen extends StatelessWidget {
       );
     }
     return Scaffold(
-      appBar: AppBar(
-        title: Text(AppLocalizations.of(context).aiResearchTitle),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => context.push(AppRoutes.conflictsResearchBrowser),
-            child: Text(AppLocalizations.of(context).conflictResearchTitle),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: Text(AppLocalizations.of(context).aiResearchTitle)),
       body: BlocProvider<AiResearchCubit>(
         create: (BuildContext context) => AiResearchCubit(
           serviceLocator<AiGateway>(),
