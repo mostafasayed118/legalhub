@@ -2159,5 +2159,18 @@
   "conflictDraftAiResearch": "AI atıf araştırması",
   "conflictDraftManualSearch": "Manuel atıf araması",
   "conflictDraftDemo": "Yalnızca demo — bu işlem sunucu dilimiyle gelir.",
-  "conflictDraftLoadError": "Taslak çalışma alanı yüklenemedi."
+  "conflictDraftLoadError": "Taslak çalışma alanı yüklenemedi.",
+  "conflictSharedTitle": "Paylaşılan dava çalışma alanı",
+  "conflictSharedNewFiling": "Yeni dosyalama",
+  "conflictSharedSettings": "Dosya ayarları",
+  "conflictSharedDocuments": "Paylaşılan belgeler",
+  "conflictSharedViewAll": "Tüm dosyaları gör",
+  "conflictSharedStatusDrafting": "Hazırlanıyor",
+  "conflictSharedStatusFiled": "Dosyalandı",
+  "conflictSharedStatusReview": "İnceleme",
+  "conflictSharedProgression": "Dosya ilerlemesi",
+  "conflictSharedTeam": "Ekip varlığı",
+  "conflictSharedActivity": "Etkinlik akışı",
+  "conflictSharedDemo": "Yalnızca demo — bu işlem sunucu dilimiyle gelir.",
+  "conflictSharedLoadError": "Paylaşılan çalışma alanı yüklenemedi."
 }

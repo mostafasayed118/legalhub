@@ -4627,4 +4627,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictDraftLoadError => 'تعذّر تحميل مساحة المسودة.';
+
+  @override
+  String get conflictSharedTitle => 'مساحة القضية المشتركة';
+
+  @override
+  String get conflictSharedNewFiling => 'ملف جديد';
+
+  @override
+  String get conflictSharedSettings => 'إعدادات الملف';
+
+  @override
+  String get conflictSharedDocuments => 'المستندات المشتركة';
+
+  @override
+  String get conflictSharedViewAll => 'عرض كل الملفات';
+
+  @override
+  String get conflictSharedStatusDrafting => 'صياغة';
+
+  @override
+  String get conflictSharedStatusFiled => 'مُودَع';
+
+  @override
+  String get conflictSharedStatusReview => 'مراجعة';
+
+  @override
+  String get conflictSharedProgression => 'تقدم الملف';
+
+  @override
+  String get conflictSharedTeam => 'حضور الفريق';
+
+  @override
+  String get conflictSharedActivity => 'سجل النشاط';
+
+  @override
+  String get conflictSharedDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictSharedLoadError => 'تعذّر تحميل المساحة المشتركة.';
 }

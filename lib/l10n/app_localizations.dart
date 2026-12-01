@@ -8393,6 +8393,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The draft workspace could not be loaded.'**
   String get conflictDraftLoadError;
+
+  /// No description provided for @conflictSharedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared case workspace'**
+  String get conflictSharedTitle;
+
+  /// No description provided for @conflictSharedNewFiling.
+  ///
+  /// In en, this message translates to:
+  /// **'New filing'**
+  String get conflictSharedNewFiling;
+
+  /// No description provided for @conflictSharedSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Matter settings'**
+  String get conflictSharedSettings;
+
+  /// No description provided for @conflictSharedDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared documents'**
+  String get conflictSharedDocuments;
+
+  /// No description provided for @conflictSharedViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all files'**
+  String get conflictSharedViewAll;
+
+  /// No description provided for @conflictSharedStatusDrafting.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafting'**
+  String get conflictSharedStatusDrafting;
+
+  /// No description provided for @conflictSharedStatusFiled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filed'**
+  String get conflictSharedStatusFiled;
+
+  /// No description provided for @conflictSharedStatusReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get conflictSharedStatusReview;
+
+  /// No description provided for @conflictSharedProgression.
+  ///
+  /// In en, this message translates to:
+  /// **'Matter progression'**
+  String get conflictSharedProgression;
+
+  /// No description provided for @conflictSharedTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team presence'**
+  String get conflictSharedTeam;
+
+  /// No description provided for @conflictSharedActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity feed'**
+  String get conflictSharedActivity;
+
+  /// No description provided for @conflictSharedDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictSharedDemo;
+
+  /// No description provided for @conflictSharedLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The shared workspace could not be loaded.'**
+  String get conflictSharedLoadError;
 }
 
 class _AppLocalizationsDelegate

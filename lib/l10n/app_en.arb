@@ -1691,5 +1691,18 @@
   "conflictDraftAiResearch": "AI citation research",
   "conflictDraftManualSearch": "Manual citation search",
   "conflictDraftDemo": "Demo only — this action lands with the server slice.",
-  "conflictDraftLoadError": "The draft workspace could not be loaded."
+  "conflictDraftLoadError": "The draft workspace could not be loaded.",
+  "conflictSharedTitle": "Shared case workspace",
+  "conflictSharedNewFiling": "New filing",
+  "conflictSharedSettings": "Matter settings",
+  "conflictSharedDocuments": "Shared documents",
+  "conflictSharedViewAll": "View all files",
+  "conflictSharedStatusDrafting": "Drafting",
+  "conflictSharedStatusFiled": "Filed",
+  "conflictSharedStatusReview": "Review",
+  "conflictSharedProgression": "Matter progression",
+  "conflictSharedTeam": "Team presence",
+  "conflictSharedActivity": "Activity feed",
+  "conflictSharedDemo": "Demo only — this action lands with the server slice.",
+  "conflictSharedLoadError": "The shared workspace could not be loaded."
 }

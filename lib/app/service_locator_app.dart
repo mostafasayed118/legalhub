@@ -80,4 +80,9 @@ void _registerDemoGateways() {
       FakeLegalDraftGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<SharedCaseGateway>()) {
+    serviceLocator.registerLazySingleton<SharedCaseGateway>(
+      FakeSharedCaseGateway.new,
+    );
+  }
 }
