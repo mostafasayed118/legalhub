@@ -3693,4 +3693,63 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictWaiversLink => 'التنازلات';
+
+  @override
+  String get conflictWaiverRequestTitle => 'طلب تنازل عن تعارض';
+
+  @override
+  String get conflictWaiverRequestBody =>
+      'جهّز مبررًا رسميًا للتنازل لتقديمه إلى لجنة الأخلاقيات بشأن العلاقة المكتشفة.';
+
+  @override
+  String get conflictWaiverEntityLabel => 'الجهة قيد المراجعة';
+
+  @override
+  String get conflictWaiverConflictDetected => 'تم اكتشاف تعارض';
+
+  @override
+  String get conflictWaiverMatterRef => 'مرجع الملف';
+
+  @override
+  String get conflictWaiverAssignedPartner => 'الشريك المسؤول';
+
+  @override
+  String get conflictWaiverDetectionDate => 'تاريخ الاكتشاف';
+
+  @override
+  String get conflictWaiverJustificationLabel => 'مبرر التنازل';
+
+  @override
+  String get conflictWaiverJustificationHint =>
+      'يُفضّل 500 حرف على الأقل للمراجعة السريعة.';
+
+  @override
+  String get conflictWaiverJustificationTooShort =>
+      'يرجى إدخال 50 حرفًا على الأقل.';
+
+  @override
+  String get conflictWaiverUrgentTitle => 'مراجعة عاجلة';
+
+  @override
+  String get conflictWaiverUrgentBody => 'تتطلب موافقة الشريك الإداري';
+
+  @override
+  String get conflictWaiverDocumentsTitle => 'المستندات الداعمة';
+
+  @override
+  String get conflictWaiverDocumentsDemo =>
+      'رفع المستندات يأتي مع شريحة الخادم؛ النسخة التجريبية ترفق تقرير تحليل واحد.';
+
+  @override
+  String get conflictWaiverSubmit => 'تقديم للموافقة';
+
+  @override
+  String get conflictWaiverAffirmation =>
+      'بتقديمك، تؤكد أن الإقرارات الواردة في هذا الطلب دقيقة.';
+
+  @override
+  String get conflictWaiverSubmitFailed => 'تعذّر تقديم طلب التنازل.';
+
+  @override
+  String get conflictWaiverNewRequest => 'طلب تنازل جديد';
 }

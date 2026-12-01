@@ -3726,4 +3726,63 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictWaiversLink => 'Feragatlar';
+
+  @override
+  String get conflictWaiverRequestTitle => 'Feragat Talebi';
+
+  @override
+  String get conflictWaiverRequestBody =>
+      'Etik Komitesine sunulmak üzere tespit edilen ilişkiye dair resmi bir feragat gerekçesi hazırlayın.';
+
+  @override
+  String get conflictWaiverEntityLabel => 'İncelenen Taraf';
+
+  @override
+  String get conflictWaiverConflictDetected => 'Çatışma tespit edildi';
+
+  @override
+  String get conflictWaiverMatterRef => 'Dosya referansı';
+
+  @override
+  String get conflictWaiverAssignedPartner => 'Atanan ortak';
+
+  @override
+  String get conflictWaiverDetectionDate => 'Tespit tarihi';
+
+  @override
+  String get conflictWaiverJustificationLabel => 'Feragat gerekçesi';
+
+  @override
+  String get conflictWaiverJustificationHint =>
+      'Hızlandırılmış inceleme için en az 500 karakter önerilir.';
+
+  @override
+  String get conflictWaiverJustificationTooShort =>
+      'Lütfen en az 50 karakter girin.';
+
+  @override
+  String get conflictWaiverUrgentTitle => 'Acil inceleme';
+
+  @override
+  String get conflictWaiverUrgentBody => 'Yönetici ortak onayı gerektirir';
+
+  @override
+  String get conflictWaiverDocumentsTitle => 'Destekleyici belgeler';
+
+  @override
+  String get conflictWaiverDocumentsDemo =>
+      'Belge yükleme sunucu dilimiyle gelir; demo bir analiz raporu ekler.';
+
+  @override
+  String get conflictWaiverSubmit => 'Onaya gönder';
+
+  @override
+  String get conflictWaiverAffirmation =>
+      'Göndererek bu talepteki beyanların doğru olduğunu onaylarsınız.';
+
+  @override
+  String get conflictWaiverSubmitFailed => 'Feragat talebi gönderilemedi.';
+
+  @override
+  String get conflictWaiverNewRequest => 'Yeni feragat talebi';
 }

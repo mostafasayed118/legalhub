@@ -33,8 +33,28 @@ class ConflictWaiver {
   final WaiverStatus status;
 }
 
-/// Read seam for the waiver-status surface. Returns the full active list;
-/// filtering is presentation-side so the counts stay honest.
+/// Read/write seam for the waiver surfaces. [list] returns the full active
+/// list; [request] appends a submitted waiver (demo-only until a server
+/// surface exists).
 abstract interface class ConflictWaiverGateway {
   Future<List<ConflictWaiver>> list();
+
+  Future<ConflictWaiver> request(ConflictWaiverDraft draft);
+}
+
+/// The submitted form for a new waiver request.
+class ConflictWaiverDraft {
+  const ConflictWaiverDraft({
+    required this.entityName,
+    required this.reference,
+    required this.practiceArea,
+    required this.justification,
+    required this.urgent,
+  });
+
+  final String entityName;
+  final String reference;
+  final String practiceArea;
+  final String justification;
+  final bool urgent;
 }

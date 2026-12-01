@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
+import 'package:legalhub/app/router.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/conflicts/domain/conflict_waiver.dart';
@@ -63,6 +65,21 @@ class _WaiverStatusSurface extends StatelessWidget {
                       onSelected: context
                           .read<ConflictWaiverStatusCubit>()
                           .setFilter,
+                    ),
+                    const SizedBox(height: LegalHubTheme.spaceSm),
+                    FilledButton.icon(
+                      onPressed: () async {
+                        final bool? created = await context.push<bool>(
+                          AppRoutes.conflictsWaiverRequest,
+                        );
+                        if (created == true && context.mounted) {
+                          await context
+                              .read<ConflictWaiverStatusCubit>()
+                              .load();
+                        }
+                      },
+                      icon: const Icon(Icons.add),
+                      label: Text(l10n.conflictWaiverNewRequest),
                     ),
                     const SizedBox(height: LegalHubTheme.spaceMd),
                     ..._buildBody(context, l10n, state),

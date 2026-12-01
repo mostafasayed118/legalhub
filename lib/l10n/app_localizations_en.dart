@@ -3723,4 +3723,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conflictWaiversLink => 'Waivers';
+
+  @override
+  String get conflictWaiverRequestTitle => 'Request Conflict Waiver';
+
+  @override
+  String get conflictWaiverRequestBody =>
+      'Prepare a formal waiver justification for submission to the Ethics Committee regarding the detected relationship.';
+
+  @override
+  String get conflictWaiverEntityLabel => 'Entity Under Review';
+
+  @override
+  String get conflictWaiverConflictDetected => 'Conflict detected';
+
+  @override
+  String get conflictWaiverMatterRef => 'Matter reference';
+
+  @override
+  String get conflictWaiverAssignedPartner => 'Assigned partner';
+
+  @override
+  String get conflictWaiverDetectionDate => 'Detection date';
+
+  @override
+  String get conflictWaiverJustificationLabel => 'Justification for waiver';
+
+  @override
+  String get conflictWaiverJustificationHint =>
+      'Minimum 500 characters recommended for expedited review.';
+
+  @override
+  String get conflictWaiverJustificationTooShort =>
+      'Please provide at least 50 characters.';
+
+  @override
+  String get conflictWaiverUrgentTitle => 'Urgent review';
+
+  @override
+  String get conflictWaiverUrgentBody => 'Requires Managing Partner sign-off';
+
+  @override
+  String get conflictWaiverDocumentsTitle => 'Supporting documents';
+
+  @override
+  String get conflictWaiverDocumentsDemo =>
+      'Document upload arrives with the server slice; the demo attaches one analysis report.';
+
+  @override
+  String get conflictWaiverSubmit => 'Submit for approval';
+
+  @override
+  String get conflictWaiverAffirmation =>
+      'By submitting, you affirm that the representations in this request are accurate.';
+
+  @override
+  String get conflictWaiverSubmitFailed =>
+      'The waiver request could not be submitted.';
+
+  @override
+  String get conflictWaiverNewRequest => 'New waiver request';
 }
