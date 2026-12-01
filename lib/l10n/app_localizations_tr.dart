@@ -4704,4 +4704,44 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictSharedLoadError => 'Paylaşılan çalışma alanı yüklenemedi.';
+
+  @override
+  String get conflictMapTitle => 'Küresel uyum haritası';
+
+  @override
+  String get conflictMapRiskElevated => 'Yüksek';
+
+  @override
+  String get conflictMapRiskModerate => 'Orta';
+
+  @override
+  String get conflictMapRiskStandard => 'Standart';
+
+  @override
+  String get conflictMapRegulator => 'Düzenleyici';
+
+  @override
+  String get conflictMapStatute => 'Birincil mevzuat';
+
+  @override
+  String get conflictMapMatters => 'Aktif küresel dosyalar';
+
+  @override
+  String get conflictMapViewAll => 'Tümünü gör';
+
+  @override
+  String get conflictMapActionReq => 'İşlem gerekli';
+
+  @override
+  String get conflictMapInReview => 'İnceleniyor';
+
+  @override
+  String get conflictMapExport => 'Küresel risk raporunu dışa aktar';
+
+  @override
+  String get conflictMapDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictMapLoadError => 'Uyum haritası yüklenemedi.';
 }

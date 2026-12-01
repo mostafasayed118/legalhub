@@ -1704,5 +1704,18 @@
   "conflictSharedTeam": "Team presence",
   "conflictSharedActivity": "Activity feed",
   "conflictSharedDemo": "Demo only — this action lands with the server slice.",
-  "conflictSharedLoadError": "The shared workspace could not be loaded."
+  "conflictSharedLoadError": "The shared workspace could not be loaded.",
+  "conflictMapTitle": "Global compliance map",
+  "conflictMapRiskElevated": "Elevated",
+  "conflictMapRiskModerate": "Moderate",
+  "conflictMapRiskStandard": "Standard",
+  "conflictMapRegulator": "Regulator",
+  "conflictMapStatute": "Primary statute",
+  "conflictMapMatters": "Active global matters",
+  "conflictMapViewAll": "View all",
+  "conflictMapActionReq": "Action required",
+  "conflictMapInReview": "In review",
+  "conflictMapExport": "Export global risk report",
+  "conflictMapDemo": "Demo only — this action lands with the server slice.",
+  "conflictMapLoadError": "The compliance map could not be loaded."
 }

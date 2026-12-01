@@ -4667,4 +4667,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictSharedLoadError => 'تعذّر تحميل المساحة المشتركة.';
+
+  @override
+  String get conflictMapTitle => 'خريطة الامتثال العالمية';
+
+  @override
+  String get conflictMapRiskElevated => 'مرتفعة';
+
+  @override
+  String get conflictMapRiskModerate => 'متوسطة';
+
+  @override
+  String get conflictMapRiskStandard => 'قياسية';
+
+  @override
+  String get conflictMapRegulator => 'الجهة التنظيمية';
+
+  @override
+  String get conflictMapStatute => 'القانون الأساسي';
+
+  @override
+  String get conflictMapMatters => 'ملفات عالمية نشطة';
+
+  @override
+  String get conflictMapViewAll => 'عرض الكل';
+
+  @override
+  String get conflictMapActionReq => 'إجراء مطلوب';
+
+  @override
+  String get conflictMapInReview => 'قيد المراجعة';
+
+  @override
+  String get conflictMapExport => 'تصدير تقرير المخاطر العالمي';
+
+  @override
+  String get conflictMapDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictMapLoadError => 'تعذّر تحميل خريطة الامتثال.';
 }

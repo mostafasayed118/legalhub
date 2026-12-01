@@ -142,7 +142,8 @@ class _AnalyticsSurface extends StatelessWidget {
                         ),
                       ),
                       TextButton(
-                        onPressed: () => _demo(context, l10n),
+                        onPressed: () =>
+                            context.push(AppRoutes.conflictsComplianceMap),
                         child: Text(l10n.conflictAnalyticsViewMap),
                       ),
                     ],
@@ -167,12 +168,6 @@ class _AnalyticsSurface extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  void _demo(BuildContext context, AppLocalizations l10n) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(l10n.conflictAnalyticsDemo)));
   }
 
   void _showEntity(

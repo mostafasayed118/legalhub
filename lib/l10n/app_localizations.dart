@@ -8471,6 +8471,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The shared workspace could not be loaded.'**
   String get conflictSharedLoadError;
+
+  /// No description provided for @conflictMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Global compliance map'**
+  String get conflictMapTitle;
+
+  /// No description provided for @conflictMapRiskElevated.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevated'**
+  String get conflictMapRiskElevated;
+
+  /// No description provided for @conflictMapRiskModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get conflictMapRiskModerate;
+
+  /// No description provided for @conflictMapRiskStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get conflictMapRiskStandard;
+
+  /// No description provided for @conflictMapRegulator.
+  ///
+  /// In en, this message translates to:
+  /// **'Regulator'**
+  String get conflictMapRegulator;
+
+  /// No description provided for @conflictMapStatute.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary statute'**
+  String get conflictMapStatute;
+
+  /// No description provided for @conflictMapMatters.
+  ///
+  /// In en, this message translates to:
+  /// **'Active global matters'**
+  String get conflictMapMatters;
+
+  /// No description provided for @conflictMapViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get conflictMapViewAll;
+
+  /// No description provided for @conflictMapActionReq.
+  ///
+  /// In en, this message translates to:
+  /// **'Action required'**
+  String get conflictMapActionReq;
+
+  /// No description provided for @conflictMapInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get conflictMapInReview;
+
+  /// No description provided for @conflictMapExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export global risk report'**
+  String get conflictMapExport;
+
+  /// No description provided for @conflictMapDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictMapDemo;
+
+  /// No description provided for @conflictMapLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The compliance map could not be loaded.'**
+  String get conflictMapLoadError;
 }
 
 class _AppLocalizationsDelegate
