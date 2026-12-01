@@ -4294,4 +4294,64 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictAnalyticsLoadError => 'Analitik raporu yüklenemedi.';
+
+  @override
+  String get conflictSummaryTitle => 'Yönetici özeti';
+
+  @override
+  String get conflictSummaryPeriod => 'Q3 2023 genel bakışı';
+
+  @override
+  String get conflictSummaryTotalChecked => 'Kontrol edilen toplam çatışma';
+
+  @override
+  String get conflictSummaryAvgRisk => 'Ortalama risk puanı';
+
+  @override
+  String get conflictSummaryRiskModerate => 'Orta';
+
+  @override
+  String get conflictSummaryWaiverRate => 'Feragat onay oranı';
+
+  @override
+  String get conflictSummaryNarrative => 'Yönetici anlatısı';
+
+  @override
+  String get conflictSummaryNarrativeBody =>
+      'Q3 çatışma vektörlerinin analizi, istikrarlı bir yurt içi ortamı gösteriyor; sınır ötesi M&A işlemlerinde tespit edilen yüksek risk bunu büyük ölçüde dengeliyor.';
+
+  @override
+  String get conflictSummaryQuote =>
+      'Eski Avrupa iştiraklerinin entegrasyonu, birden fazla yanal etik duvar konuşlandırmasını tetikledi ve derhal uyum incelemesi gerektiriyor.';
+
+  @override
+  String get conflictSummaryQuoteBy => '— Baş Hukuk Müşavirliği Ofisi';
+
+  @override
+  String get conflictSummaryBriefing => 'Tam brifingi görüntüle';
+
+  @override
+  String get conflictSummaryRiskByArea => 'Uygulama alanına göre risk';
+
+  @override
+  String get conflictSummaryDensity => 'Küresel çatışma yoğunluğu';
+
+  @override
+  String get conflictSummaryExport => 'PDF dışa aktar';
+
+  @override
+  String get conflictSummaryDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictSummaryLoadError => 'Yönetici özeti yüklenemedi.';
+
+  @override
+  String get conflictSummaryRiskHigh => 'Yüksek risk';
+
+  @override
+  String get conflictSummaryRiskElevated => 'Yüksek';
+
+  @override
+  String get conflictSummaryRiskLow => 'Düşük';
 }

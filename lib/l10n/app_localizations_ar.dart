@@ -4259,4 +4259,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictAnalyticsLoadError => 'تعذّر تحميل تقرير التحليلات.';
+
+  @override
+  String get conflictSummaryTitle => 'الملخص التنفيذي';
+
+  @override
+  String get conflictSummaryPeriod => 'نظرة عامة على الربع الثالث 2023';
+
+  @override
+  String get conflictSummaryTotalChecked => 'إجمالي التعارضات المفحوصة';
+
+  @override
+  String get conflictSummaryAvgRisk => 'متوسط درجة الخطورة';
+
+  @override
+  String get conflictSummaryRiskModerate => 'متوسطة';
+
+  @override
+  String get conflictSummaryWaiverRate => 'معدل اعتماد التنازلات';
+
+  @override
+  String get conflictSummaryNarrative => 'السرد التنفيذي';
+
+  @override
+  String get conflictSummaryNarrativeBody =>
+      'يشير تحليل متجهات التعارض في الربع الثالث إلى بيئة محلية مستقرة، يقابلها ارتفاع في المخاطر في صفقات الاندماج والاستحواذ العابرة للحدود.';
+
+  @override
+  String get conflictSummaryQuote =>
+      'أدى دمج الشركات الأوروبية القديمة إلى نشر عدة جدران أخلاقية جانبية، ما يتطلب مراجعة امتثال فورية.';
+
+  @override
+  String get conflictSummaryQuoteBy => '— مكتب المستشار العام';
+
+  @override
+  String get conflictSummaryBriefing => 'عرض الإحاطة الكاملة';
+
+  @override
+  String get conflictSummaryRiskByArea => 'الخطورة حسب مجال الممارسة';
+
+  @override
+  String get conflictSummaryDensity => 'الكثافة العالمية للتعارضات';
+
+  @override
+  String get conflictSummaryExport => 'تصدير PDF';
+
+  @override
+  String get conflictSummaryDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictSummaryLoadError => 'تعذّر تحميل الملخص التنفيذي.';
+
+  @override
+  String get conflictSummaryRiskHigh => 'خطورة عالية';
+
+  @override
+  String get conflictSummaryRiskElevated => 'مرتفعة';
+
+  @override
+  String get conflictSummaryRiskLow => 'منخفضة';
 }

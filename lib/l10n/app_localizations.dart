@@ -7721,6 +7721,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The analytics report could not be loaded.'**
   String get conflictAnalyticsLoadError;
+
+  /// No description provided for @conflictSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive summary'**
+  String get conflictSummaryTitle;
+
+  /// No description provided for @conflictSummaryPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Q3 2023 overview'**
+  String get conflictSummaryPeriod;
+
+  /// No description provided for @conflictSummaryTotalChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Total conflicts checked'**
+  String get conflictSummaryTotalChecked;
+
+  /// No description provided for @conflictSummaryAvgRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Average risk score'**
+  String get conflictSummaryAvgRisk;
+
+  /// No description provided for @conflictSummaryRiskModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get conflictSummaryRiskModerate;
+
+  /// No description provided for @conflictSummaryWaiverRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiver approval rate'**
+  String get conflictSummaryWaiverRate;
+
+  /// No description provided for @conflictSummaryNarrative.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive narrative'**
+  String get conflictSummaryNarrative;
+
+  /// No description provided for @conflictSummaryNarrativeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis of Q3 conflict vectors indicates a stable domestic environment, heavily offset by elevated risk detected in cross-border M&A transactions.'**
+  String get conflictSummaryNarrativeBody;
+
+  /// No description provided for @conflictSummaryQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'The integration of legacy European subsidiaries has triggered multiple lateral ethical wall deployments, requiring immediate compliance review.'**
+  String get conflictSummaryQuote;
+
+  /// No description provided for @conflictSummaryQuoteBy.
+  ///
+  /// In en, this message translates to:
+  /// **'— Office of the General Counsel'**
+  String get conflictSummaryQuoteBy;
+
+  /// No description provided for @conflictSummaryBriefing.
+  ///
+  /// In en, this message translates to:
+  /// **'View full briefing'**
+  String get conflictSummaryBriefing;
+
+  /// No description provided for @conflictSummaryRiskByArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk by practice area'**
+  String get conflictSummaryRiskByArea;
+
+  /// No description provided for @conflictSummaryDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Global conflict density'**
+  String get conflictSummaryDensity;
+
+  /// No description provided for @conflictSummaryExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get conflictSummaryExport;
+
+  /// No description provided for @conflictSummaryDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictSummaryDemo;
+
+  /// No description provided for @conflictSummaryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The executive summary could not be loaded.'**
+  String get conflictSummaryLoadError;
+
+  /// No description provided for @conflictSummaryRiskHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High risk'**
+  String get conflictSummaryRiskHigh;
+
+  /// No description provided for @conflictSummaryRiskElevated.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevated'**
+  String get conflictSummaryRiskElevated;
+
+  /// No description provided for @conflictSummaryRiskLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get conflictSummaryRiskLow;
 }
 
 class _AppLocalizationsDelegate
