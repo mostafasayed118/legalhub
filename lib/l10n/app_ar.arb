@@ -2185,5 +2185,20 @@
   "conflictMapInReview": "قيد المراجعة",
   "conflictMapExport": "تصدير تقرير المخاطر العالمي",
   "conflictMapDemo": "نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.",
-  "conflictMapLoadError": "تعذّر تحميل خريطة الامتثال."
+  "conflictMapLoadError": "تعذّر تحميل خريطة الامتثال.",
+  "conflictFilingTitle": "تقديم الإفصاح",
+  "conflictFilingTargetAgency": "الجهة المستهدفة",
+  "conflictFilingSaveDraft": "حفظ مسودة",
+  "conflictFilingSubmit": "تقديم للمراجعة",
+  "conflictFilingAttachments": "المرفقات المطلوبة",
+  "conflictFilingUploaded": "{done} من {total} مرفوعة",
+  "conflictFilingUploadHint": "اضغط للاستعراض أو اسحب الملفات وأفلتها",
+  "conflictFilingComments": "التعليقات/المبرر",
+  "conflictFilingCommentsNote": "التعليقات مرئية لفريق المراجعة القانونية فقط.",
+  "conflictFilingChecklist": "قائمة تقديم",
+  "conflictFilingHealth": "سلامة الإفصاح",
+  "conflictFilingScore": "درجة الامتثال الآلية",
+  "conflictFilingMissing": "مرفق مطلوب واحد مفقود",
+  "conflictFilingDemo": "نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.",
+  "conflictFilingLoadError": "تعذّر تحميل مساحة الإفصاح."
 }

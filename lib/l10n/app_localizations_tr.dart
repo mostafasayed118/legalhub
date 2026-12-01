@@ -4744,4 +4744,54 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictMapLoadError => 'Uyum haritası yüklenemedi.';
+
+  @override
+  String get conflictFilingTitle => 'Başvuru gönderimi';
+
+  @override
+  String get conflictFilingTargetAgency => 'Hedef kurum';
+
+  @override
+  String get conflictFilingSaveDraft => 'Taslağı kaydet';
+
+  @override
+  String get conflictFilingSubmit => 'İncelemeye gönder';
+
+  @override
+  String get conflictFilingAttachments => 'Gerekli ekler';
+
+  @override
+  String conflictFilingUploaded(int done, int total) {
+    return '$done / $total yüklendi';
+  }
+
+  @override
+  String get conflictFilingUploadHint =>
+      'Gözatmak için tıklayın veya dosyaları sürükleyin';
+
+  @override
+  String get conflictFilingComments => 'Yorumlar/gerekçe';
+
+  @override
+  String get conflictFilingCommentsNote =>
+      'Yorumlar yalnızca hukuki inceleme ekibi tarafından görülebilir.';
+
+  @override
+  String get conflictFilingChecklist => 'Gönderim kontrol listesi';
+
+  @override
+  String get conflictFilingHealth => 'Başvuru sağlığı';
+
+  @override
+  String get conflictFilingScore => 'Otomatik uyum puanı';
+
+  @override
+  String get conflictFilingMissing => '1 gerekli ek eksik';
+
+  @override
+  String get conflictFilingDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictFilingLoadError => 'Başvuru çalışma alanı yüklenemedi.';
 }

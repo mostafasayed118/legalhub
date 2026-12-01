@@ -8549,6 +8549,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The compliance map could not be loaded.'**
   String get conflictMapLoadError;
+
+  /// No description provided for @conflictFilingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filing submission'**
+  String get conflictFilingTitle;
+
+  /// No description provided for @conflictFilingTargetAgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Target agency'**
+  String get conflictFilingTargetAgency;
+
+  /// No description provided for @conflictFilingSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get conflictFilingSaveDraft;
+
+  /// No description provided for @conflictFilingSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for review'**
+  String get conflictFilingSubmit;
+
+  /// No description provided for @conflictFilingAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Required attachments'**
+  String get conflictFilingAttachments;
+
+  /// No description provided for @conflictFilingUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} uploaded'**
+  String conflictFilingUploaded(int done, int total);
+
+  /// No description provided for @conflictFilingUploadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Click to browse or drag and drop files'**
+  String get conflictFilingUploadHint;
+
+  /// No description provided for @conflictFilingComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments/justification'**
+  String get conflictFilingComments;
+
+  /// No description provided for @conflictFilingCommentsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments will be visible to the legal review team only.'**
+  String get conflictFilingCommentsNote;
+
+  /// No description provided for @conflictFilingChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Submission checklist'**
+  String get conflictFilingChecklist;
+
+  /// No description provided for @conflictFilingHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Filing health'**
+  String get conflictFilingHealth;
+
+  /// No description provided for @conflictFilingScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated compliance score'**
+  String get conflictFilingScore;
+
+  /// No description provided for @conflictFilingMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'1 missing required attachment'**
+  String get conflictFilingMissing;
+
+  /// No description provided for @conflictFilingDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictFilingDemo;
+
+  /// No description provided for @conflictFilingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The filing workspace could not be loaded.'**
+  String get conflictFilingLoadError;
 }
 
 class _AppLocalizationsDelegate
