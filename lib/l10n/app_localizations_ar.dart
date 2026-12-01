@@ -3993,4 +3993,67 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictDashboardLoadError => 'تعذّر تحميل لوحة القيادة.';
+
+  @override
+  String get conflictActionTitle => 'حل التعارض';
+
+  @override
+  String get conflictActionRequired => 'إجراء مطلوب';
+
+  @override
+  String get conflictActionBody =>
+      'تم رصد تعارض محتمل في الملف #892-A. اختر الإجراء المناسب أدناه لتخفيف المخاطر وضمان الامتثال.';
+
+  @override
+  String get conflictActionSelect => 'اختيار الإجراء';
+
+  @override
+  String get conflictActionCancel => 'إلغاء';
+
+  @override
+  String get conflictActionEthicalWall => 'بدء جدار أخلاقي';
+
+  @override
+  String get conflictActionEthicalWallEta => 'تقديري 24-48 ساعة';
+
+  @override
+  String get conflictActionEthicalWallBody =>
+      'إنشاء حاجز معلومات بين محامين أو مجموعات ممارسة محددة؛ يتم تقييد الوصول إلى المستندات وتسجيل الاتصالات.';
+
+  @override
+  String get conflictActionWaiver => 'طلب تنازل';
+
+  @override
+  String get conflictActionWaiverEta => 'تقديري 3-5 أيام';
+
+  @override
+  String get conflictActionWaiverBody =>
+      'صياغة وإرسال تنازل رسمي عن التعارض للعملاء المتأثرين؛ يتطلب توقيع العميل وموافقة الشريك.';
+
+  @override
+  String get conflictActionEscalate => 'تصعيد إلى الشريك';
+
+  @override
+  String get conflictActionEscalateEta => 'تقديري 12-24 ساعة';
+
+  @override
+  String get conflictActionEscalateBody =>
+      'توجيه هذا التعارض المحتمل مباشرة إلى الشريك المشرف ولجنة الأخلاقيات للمراجعة والتقرير.';
+
+  @override
+  String get conflictActionDisclosure => 'تقديم إفصاح تنظيمي';
+
+  @override
+  String get conflictActionDisclosureEta => 'تقديري 7-14 يومًا';
+
+  @override
+  String get conflictActionDisclosureBody =>
+      'إعداد إفصاحات خارجية للجهات التنظيمية؛ يؤدي ذلك إلى تشغيل سير عمل الامتثال وتسجيل التدقيق الخارجي.';
+
+  @override
+  String get conflictActionDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictActionEntry => 'اتخاذ إجراء';
 }

@@ -7223,6 +7223,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The dashboard could not be loaded.'**
   String get conflictDashboardLoadError;
+
+  /// No description provided for @conflictActionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict resolution'**
+  String get conflictActionTitle;
+
+  /// No description provided for @conflictActionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Action required'**
+  String get conflictActionRequired;
+
+  /// No description provided for @conflictActionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A potential conflict of interest has been identified in matter #892-A. Please select the appropriate procedural action below to mitigate risk and ensure compliance.'**
+  String get conflictActionBody;
+
+  /// No description provided for @conflictActionSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select procedure'**
+  String get conflictActionSelect;
+
+  /// No description provided for @conflictActionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get conflictActionCancel;
+
+  /// No description provided for @conflictActionEthicalWall.
+  ///
+  /// In en, this message translates to:
+  /// **'Initiate ethical wall'**
+  String get conflictActionEthicalWall;
+
+  /// No description provided for @conflictActionEthicalWallEta.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. 24-48h'**
+  String get conflictActionEthicalWallEta;
+
+  /// No description provided for @conflictActionEthicalWallBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Establish an information barrier between specific attorneys or practice groups; document access is restricted and communications are logged.'**
+  String get conflictActionEthicalWallBody;
+
+  /// No description provided for @conflictActionWaiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Request waiver'**
+  String get conflictActionWaiver;
+
+  /// No description provided for @conflictActionWaiverEta.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. 3-5 days'**
+  String get conflictActionWaiverEta;
+
+  /// No description provided for @conflictActionWaiverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft and route a formal conflict waiver to affected clients; requires client signature and partner approval.'**
+  String get conflictActionWaiverBody;
+
+  /// No description provided for @conflictActionEscalate.
+  ///
+  /// In en, this message translates to:
+  /// **'Escalate to partner'**
+  String get conflictActionEscalate;
+
+  /// No description provided for @conflictActionEscalateEta.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. 12-24h'**
+  String get conflictActionEscalateEta;
+
+  /// No description provided for @conflictActionEscalateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Route this potential conflict directly to the supervising partner and ethics committee for review and determination.'**
+  String get conflictActionEscalateBody;
+
+  /// No description provided for @conflictActionDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'File regulatory disclosure'**
+  String get conflictActionDisclosure;
+
+  /// No description provided for @conflictActionDisclosureEta.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. 7-14 days'**
+  String get conflictActionDisclosureEta;
+
+  /// No description provided for @conflictActionDisclosureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare external disclosures for regulatory bodies; this triggers compliance workflows and external audit logging.'**
+  String get conflictActionDisclosureBody;
+
+  /// No description provided for @conflictActionDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this procedure lands with the server slice.'**
+  String get conflictActionDemo;
+
+  /// No description provided for @conflictActionEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Take action'**
+  String get conflictActionEntry;
 }
 
 class _AppLocalizationsDelegate
