@@ -5006,4 +5006,82 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictPortfolioLoadError =>
       'The case portfolio could not be loaded.';
+
+  @override
+  String get conflictAuditTitle => 'Compliance audit trail';
+
+  @override
+  String get conflictAuditQuote =>
+      'Maintaining a rigorous, transparent record of all conflict determinations and waiver protocols ensures the firm\'s adherence to the highest regulatory standards.';
+
+  @override
+  String get conflictAuditQuoteSource => '— Legal Operations Manual, Sec. 4.2';
+
+  @override
+  String get conflictAuditExport => 'Export PDF';
+
+  @override
+  String get conflictAuditEvents => 'Total events (24h)';
+
+  @override
+  String get conflictAuditWaivers => 'Waiver approvals';
+
+  @override
+  String get conflictAuditFlagged => 'Flagged conflicts';
+
+  @override
+  String get conflictAuditOverrides => 'System overrides';
+
+  @override
+  String get conflictAuditAll => 'All';
+
+  @override
+  String get conflictAuditVerified => 'Verified';
+
+  @override
+  String get conflictAuditFlaggedStatus => 'Flagged';
+
+  @override
+  String get conflictAuditOverridden => 'Overridden';
+
+  @override
+  String get conflictAuditEmpty => 'No entries match this status.';
+
+  @override
+  String conflictAuditShowing(int total) {
+    return 'Showing 4 of $total entries';
+  }
+
+  @override
+  String get conflictAuditSpotlight => 'Integrity spotlight';
+
+  @override
+  String get conflictAuditSystemStatus => 'All nodes operational';
+
+  @override
+  String get conflictAuditSync => 'Last synchronized: 3 minutes ago';
+
+  @override
+  String get conflictAuditIso => 'ISO 27001';
+
+  @override
+  String get conflictAuditNotice =>
+      'This audit log is immutable and generated in accordance with FINRA Rule 3110 and SEC Rule 17a-4. All timestamps are captured at the point of database commitment.';
+
+  @override
+  String get conflictAuditMatter => 'Matter';
+
+  @override
+  String get conflictAuditImmutable =>
+      'This entry is immutable and cannot be edited.';
+
+  @override
+  String get conflictAuditDetails => 'Entry details';
+
+  @override
+  String get conflictAuditDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictAuditLoadError => 'The audit trail could not be loaded.';
 }

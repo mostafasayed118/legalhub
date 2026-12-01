@@ -110,4 +110,9 @@ void _registerDemoGateways() {
       FakeCasePortfolioGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<ComplianceAuditTrailGateway>()) {
+    serviceLocator.registerLazySingleton<ComplianceAuditTrailGateway>(
+      FakeComplianceAuditTrailGateway.new,
+    );
+  }
 }
