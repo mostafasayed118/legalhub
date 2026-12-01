@@ -115,4 +115,9 @@ void _registerDemoGateways() {
       FakeComplianceAuditTrailGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<PartnerNotificationSettingsGateway>()) {
+    serviceLocator.registerLazySingleton<PartnerNotificationSettingsGateway>(
+      FakePartnerNotificationSettingsGateway.new,
+    );
+  }
 }

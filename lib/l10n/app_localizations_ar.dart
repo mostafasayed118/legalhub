@@ -5034,4 +5034,112 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictAuditLoadError => 'تعذّر تحميل سجل التدقيق.';
+
+  @override
+  String get conflictNotifyTitle => 'تنبيهات الشركاء';
+
+  @override
+  String get conflictNotifySubtitle =>
+      'اضبط التنبيهات للمتطلبات الامتثالية الحرجة وتطورات القضايا المهمة وإدارة عمليات المكتب.';
+
+  @override
+  String get conflictNotifyQuiet => 'وضع الصمت الشامل';
+
+  @override
+  String get conflictNotifyQuietBody =>
+      'إسكات كل التنبيهات غير الحرجة على جميع أجهزة المكتب فورًا.';
+
+  @override
+  String get conflictNotifyGroupCompliance => 'الامتثال الحرج';
+
+  @override
+  String get conflictNotifyGroupCase => 'ذكاء القضايا';
+
+  @override
+  String get conflictNotifyGroupPractice => 'إدارة المكتب';
+
+  @override
+  String get conflictNotifyConflictAlerts => 'تنبيهات التعارض';
+
+  @override
+  String get conflictNotifyConflictAlertsBody =>
+      'تنبيهات فورية عند اكتشاف تعارضات محتملة جديدة للعملاء في قاعدة بيانات المكتب.';
+
+  @override
+  String get conflictNotifyWallBreaches => 'اختراقات الحاجز الأخلاقي';
+
+  @override
+  String get conflictNotifyWallBreachesBody =>
+      'إشعار فوري بأي محاولات غير مصرح بها للوصول إلى ملفات قضايا محمية.';
+
+  @override
+  String get conflictNotifyStatutoryUpdates => 'التحديثات التشريعية';
+
+  @override
+  String get conflictNotifyStatutoryUpdatesBody =>
+      'ملخص التغييرات التشريعية المؤثرة على الولايات القضائية النشطة.';
+
+  @override
+  String get conflictNotifyNewFilings => 'الإفصاحات الجديدة';
+
+  @override
+  String get conflictNotifyNewFilingsBody =>
+      'تنبيهات للطلبات الخصومة وإفصاحات الاكتشاف.';
+
+  @override
+  String get conflictNotifyCourtRulings => 'أحكام المحاكم';
+
+  @override
+  String get conflictNotifyCourtRulingsBody =>
+      'القرارات والأوامر القضائية الصادرة في القضايا المُدارة.';
+
+  @override
+  String get conflictNotifyDepositions => 'تنبيهات الإفادات';
+
+  @override
+  String get conflictNotifyDepositionsBody =>
+      'ملخصات الشهادات المجدولة ونصوص الإفادات المكتملة.';
+
+  @override
+  String get conflictNotifyBilling => 'محطات الفوترة';
+
+  @override
+  String get conflictNotifyBillingBody =>
+      'إشعارات حدود حسابات الأمانة ونفاد الأتعاب المسبقة.';
+
+  @override
+  String get conflictNotifyInvoices => 'اعتمادات الفواتير';
+
+  @override
+  String get conflictNotifyInvoicesBody =>
+      'متطلبات توقيع الشريك المعلّقة على فواتير المساعدين والموردين.';
+
+  @override
+  String get conflictNotifyReferrals => 'استفسارات الإحالة';
+
+  @override
+  String get conflictNotifyReferralsBody =>
+      'إشعارات بشأن ملفات محتملة جديدة من شركاء الشبكة الحاليين.';
+
+  @override
+  String get conflictNotifyImmediate => 'فوري';
+
+  @override
+  String get conflictNotifyDailyDigest => 'ملخص يومي';
+
+  @override
+  String get conflictNotifyWeekly => 'أسبوعي';
+
+  @override
+  String get conflictNotifySave => 'حفظ التفضيلات';
+
+  @override
+  String get conflictNotifyReset => 'إعادة لافتراضيات المكتب';
+
+  @override
+  String get conflictNotifyDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictNotifyLoadError => 'تعذّر تحميل إعدادات التنبيهات.';
 }

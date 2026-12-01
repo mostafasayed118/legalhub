@@ -9161,6 +9161,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The audit trail could not be loaded.'**
   String get conflictAuditLoadError;
+
+  /// No description provided for @conflictNotifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner notifications'**
+  String get conflictNotifyTitle;
+
+  /// No description provided for @conflictNotifySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure alerts for high-stakes compliance mandates, crucial case developments, and practice operations management.'**
+  String get conflictNotifySubtitle;
+
+  /// No description provided for @conflictNotifyQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Global quiet mode'**
+  String get conflictNotifyQuiet;
+
+  /// No description provided for @conflictNotifyQuietBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Silence all non-critical alerts across all practice devices immediately.'**
+  String get conflictNotifyQuietBody;
+
+  /// No description provided for @conflictNotifyGroupCompliance.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical compliance'**
+  String get conflictNotifyGroupCompliance;
+
+  /// No description provided for @conflictNotifyGroupCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Case intelligence'**
+  String get conflictNotifyGroupCase;
+
+  /// No description provided for @conflictNotifyGroupPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice management'**
+  String get conflictNotifyGroupPractice;
+
+  /// No description provided for @conflictNotifyConflictAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict alerts'**
+  String get conflictNotifyConflictAlerts;
+
+  /// No description provided for @conflictNotifyConflictAlertsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Real-time alerts when new potential client conflicts are detected within the firm database.'**
+  String get conflictNotifyConflictAlertsBody;
+
+  /// No description provided for @conflictNotifyWallBreaches.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethical wall breaches'**
+  String get conflictNotifyWallBreaches;
+
+  /// No description provided for @conflictNotifyWallBreachesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant notification of any unauthorized attempts to access protected case files.'**
+  String get conflictNotifyWallBreachesBody;
+
+  /// No description provided for @conflictNotifyStatutoryUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Statutory updates'**
+  String get conflictNotifyStatutoryUpdates;
+
+  /// No description provided for @conflictNotifyStatutoryUpdatesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary of legislative changes affecting active practice jurisdictions.'**
+  String get conflictNotifyStatutoryUpdatesBody;
+
+  /// No description provided for @conflictNotifyNewFilings.
+  ///
+  /// In en, this message translates to:
+  /// **'New filings'**
+  String get conflictNotifyNewFilings;
+
+  /// No description provided for @conflictNotifyNewFilingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts for adversarial motions and discovery filings.'**
+  String get conflictNotifyNewFilingsBody;
+
+  /// No description provided for @conflictNotifyCourtRulings.
+  ///
+  /// In en, this message translates to:
+  /// **'Court rulings'**
+  String get conflictNotifyCourtRulings;
+
+  /// No description provided for @conflictNotifyCourtRulingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Judicial decisions and orders issued in managed cases.'**
+  String get conflictNotifyCourtRulingsBody;
+
+  /// No description provided for @conflictNotifyDepositions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposition alerts'**
+  String get conflictNotifyDepositions;
+
+  /// No description provided for @conflictNotifyDepositionsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Summaries of scheduled testimonies and completed deposition transcripts.'**
+  String get conflictNotifyDepositionsBody;
+
+  /// No description provided for @conflictNotifyBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing milestones'**
+  String get conflictNotifyBilling;
+
+  /// No description provided for @conflictNotifyBillingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications for trust account thresholds and retainer exhaustion.'**
+  String get conflictNotifyBillingBody;
+
+  /// No description provided for @conflictNotifyInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice approvals'**
+  String get conflictNotifyInvoices;
+
+  /// No description provided for @conflictNotifyInvoicesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending partner sign-off requirements for associate and vendor invoices.'**
+  String get conflictNotifyInvoicesBody;
+
+  /// No description provided for @conflictNotifyReferrals.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral inquiries'**
+  String get conflictNotifyReferrals;
+
+  /// No description provided for @conflictNotifyReferralsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications regarding new potential matters from existing network partners.'**
+  String get conflictNotifyReferralsBody;
+
+  /// No description provided for @conflictNotifyImmediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediate'**
+  String get conflictNotifyImmediate;
+
+  /// No description provided for @conflictNotifyDailyDigest.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily digest'**
+  String get conflictNotifyDailyDigest;
+
+  /// No description provided for @conflictNotifyWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get conflictNotifyWeekly;
+
+  /// No description provided for @conflictNotifySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save preferences'**
+  String get conflictNotifySave;
+
+  /// No description provided for @conflictNotifyReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to firm defaults'**
+  String get conflictNotifyReset;
+
+  /// No description provided for @conflictNotifyDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictNotifyDemo;
+
+  /// No description provided for @conflictNotifyLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The notification settings could not be loaded.'**
+  String get conflictNotifyLoadError;
 }
 
 class _AppLocalizationsDelegate
