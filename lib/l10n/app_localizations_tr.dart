@@ -4354,4 +4354,73 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictSummaryRiskLow => 'Düşük';
+
+  @override
+  String get conflictWallAuditTitle => 'Etik duvar denetimi';
+
+  @override
+  String get conflictWallAuditDetailed => 'Ayrıntılı görünüm';
+
+  @override
+  String get conflictWallAuditExport => 'Raporu dışa aktar';
+
+  @override
+  String get conflictWallAuditIntegrity => 'Duvar bütünlüğü puanı';
+
+  @override
+  String get conflictWallAuditCompliant => 'Uyumlu';
+
+  @override
+  String get conflictWallAuditIntegrityBody =>
+      'Son otomatik taramalara göre tüm aktif dosyalarda bilgi bariyerlerinin genel etkinliği.';
+
+  @override
+  String get conflictWallAuditBarriers => 'Aktif bilgi bariyerleri';
+
+  @override
+  String conflictWallAuditIntactDays(int days) {
+    return 'Sağlam (${days}g)';
+  }
+
+  @override
+  String conflictWallAuditReviewDays(int days) {
+    return 'İnceleme (${days}g)';
+  }
+
+  @override
+  String get conflictWallAuditViewAllWalls => 'Tüm aktif duvarları gör';
+
+  @override
+  String get conflictWallAuditFeed => 'Canlı denetim akışı';
+
+  @override
+  String get conflictWallAuditScan => 'Sistem taraması tamamlandı';
+
+  @override
+  String get conflictWallAuditDenied => 'Erişim isteği işaretlendi';
+
+  @override
+  String get conflictWallAuditOnboard => 'Personele duvar atandı';
+
+  @override
+  String get conflictWallAuditScreened => 'Yoğun taranan profesyoneller';
+
+  @override
+  String get conflictWallAuditScreenedBody =>
+      'Birden fazla aktif duvar altında çalışan kişiler';
+
+  @override
+  String conflictWallAuditActiveWalls(int count) {
+    return '$count aktif duvar';
+  }
+
+  @override
+  String get conflictWallAuditRegistry => 'Tam kaydı görüntüle';
+
+  @override
+  String get conflictWallAuditDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictWallAuditLoadError => 'Duvar denetimi yüklenemedi.';
 }

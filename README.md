@@ -33,7 +33,7 @@ All 15 images are generated from the demo build by `CAPTURE_SCREENSHOTS=1 flutte
 - **Three languages, RTL throughout.** English, Arabic and Turkish; 1,074 l10n keys per locale with an enforced parity gate.
 - **Phone to tablet.** One breakpoint contract for the navigation rail, two-pane master/detail and RTL-aware spacing.
 - **Accessibility gates.** Tap-target/label guidelines on 12 surfaces; 14 theme token pairs pinned at 4.5:1. See [`docs/accessibility_statement.md`](docs/accessibility_statement.md).
-- **Measured verification.** 2,532 tracked test declarations (2,560 cases run, 12 skipped), 84.8451% line coverage (lcov aggregate LH=18,755 / LF=22,105), 45 screens, 33 migration files, 11 ADRs — all gates run in CI. "Tracked declarations" counts `test(`/`testWidgets(`/`blocTest(` calls; "cases run" is the suite's executed-case count after parameterisation.
+- **Measured verification.** 2,537 tracked test declarations (2,565 cases run, 12 skipped), 84.8451% line coverage (lcov aggregate LH=18,755 / LF=22,105), 45 screens, 33 migration files, 11 ADRs — all gates run in CI. "Tracked declarations" counts `test(`/`testWidgets(`/`blocTest(` calls; "cases run" is the suite's executed-case count after parameterisation.
 
 ## Architecture
 
