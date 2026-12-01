@@ -8225,6 +8225,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The research browser could not be loaded.'**
   String get conflictResearchLoadError;
+
+  /// No description provided for @conflictCitationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Citation manager'**
+  String get conflictCitationTitle;
+
+  /// No description provided for @conflictCitationExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export table'**
+  String get conflictCitationExport;
+
+  /// No description provided for @conflictCitationAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add citation'**
+  String get conflictCitationAdd;
+
+  /// No description provided for @conflictCitationSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search citations'**
+  String get conflictCitationSearchHint;
+
+  /// No description provided for @conflictCitationAllAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'All authority levels'**
+  String get conflictCitationAllAuthority;
+
+  /// No description provided for @conflictCitationSupreme.
+  ///
+  /// In en, this message translates to:
+  /// **'Supreme Court'**
+  String get conflictCitationSupreme;
+
+  /// No description provided for @conflictCitationAppellate.
+  ///
+  /// In en, this message translates to:
+  /// **'Appellate'**
+  String get conflictCitationAppellate;
+
+  /// No description provided for @conflictCitationDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get conflictCitationDistrict;
+
+  /// No description provided for @conflictCitationAllSignals.
+  ///
+  /// In en, this message translates to:
+  /// **'All signals'**
+  String get conflictCitationAllSignals;
+
+  /// No description provided for @conflictCitationPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Positive'**
+  String get conflictCitationPositive;
+
+  /// No description provided for @conflictCitationWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get conflictCitationWarning;
+
+  /// No description provided for @conflictCitationNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative'**
+  String get conflictCitationNegative;
+
+  /// No description provided for @conflictCitationEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} entries'**
+  String conflictCitationEntries(int count);
+
+  /// No description provided for @conflictCitationShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} citations for matter \'{matter}\''**
+  String conflictCitationShowing(int shown, int total, String matter);
+
+  /// No description provided for @conflictCitationNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No citations match these filters.'**
+  String get conflictCitationNoResults;
+
+  /// No description provided for @conflictCitationViewText.
+  ///
+  /// In en, this message translates to:
+  /// **'View full text'**
+  String get conflictCitationViewText;
+
+  /// No description provided for @conflictCitationDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictCitationDemo;
+
+  /// No description provided for @conflictCitationLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The citation manager could not be loaded.'**
+  String get conflictCitationLoadError;
 }
 
 class _AppLocalizationsDelegate

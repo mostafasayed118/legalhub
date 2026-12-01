@@ -4575,4 +4575,64 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictResearchLoadError =>
       'The research browser could not be loaded.';
+
+  @override
+  String get conflictCitationTitle => 'Citation manager';
+
+  @override
+  String get conflictCitationExport => 'Export table';
+
+  @override
+  String get conflictCitationAdd => 'Add citation';
+
+  @override
+  String get conflictCitationSearchHint => 'Search citations';
+
+  @override
+  String get conflictCitationAllAuthority => 'All authority levels';
+
+  @override
+  String get conflictCitationSupreme => 'Supreme Court';
+
+  @override
+  String get conflictCitationAppellate => 'Appellate';
+
+  @override
+  String get conflictCitationDistrict => 'District';
+
+  @override
+  String get conflictCitationAllSignals => 'All signals';
+
+  @override
+  String get conflictCitationPositive => 'Positive';
+
+  @override
+  String get conflictCitationWarning => 'Warning';
+
+  @override
+  String get conflictCitationNegative => 'Negative';
+
+  @override
+  String conflictCitationEntries(int count) {
+    return '$count entries';
+  }
+
+  @override
+  String conflictCitationShowing(int shown, int total, String matter) {
+    return 'Showing $shown of $total citations for matter \'$matter\'';
+  }
+
+  @override
+  String get conflictCitationNoResults => 'No citations match these filters.';
+
+  @override
+  String get conflictCitationViewText => 'View full text';
+
+  @override
+  String get conflictCitationDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictCitationLoadError =>
+      'The citation manager could not be loaded.';
 }
