@@ -3841,4 +3841,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conflictWaiverDecisionFailed => 'The decision could not be saved.';
+
+  @override
+  String get conflictResolutionTitle => 'Conflict Resolution Overview';
+
+  @override
+  String get conflictResolutionNewSearch => 'New conflict search';
+
+  @override
+  String get conflictResolutionHighRisk => 'High risk conflicts';
+
+  @override
+  String get conflictResolutionHighRiskBody =>
+      'Requiring immediate partner review.';
+
+  @override
+  String get conflictResolutionInvestigations => 'Active investigations';
+
+  @override
+  String get conflictResolutionInvestigationsBody =>
+      'Mid-level materiality checks pending.';
+
+  @override
+  String get conflictResolutionClearance => 'Administrative clearance';
+
+  @override
+  String get conflictResolutionClearanceBody =>
+      'Routine conflicts awaiting sign-off.';
+
+  @override
+  String get conflictResolutionQueue => 'Resolution queue';
+
+  @override
+  String get conflictResolutionAssignedTo => 'Assigned to';
+
+  @override
+  String get conflictResolutionDeadline => 'Deadline';
+
+  @override
+  String get conflictResolutionMateriality => 'Materiality';
+
+  @override
+  String get conflictResolutionStatus => 'Status';
+
+  @override
+  String get conflictResolutionRisk => 'Risk';
+
+  @override
+  String get conflictResolutionInitiateWaiver => 'Initiate waiver';
+
+  @override
+  String get conflictResolutionDetails => 'Details';
+
+  @override
+  String get conflictResolutionAssignInvestigator => 'Assign investigator';
+
+  @override
+  String get conflictResolutionMarkCleared => 'Mark as cleared';
+
+  @override
+  String get conflictResolutionHistory => 'Resolution history';
+
+  @override
+  String get conflictResolutionViewArchive => 'View full archive';
+
+  @override
+  String get conflictResolutionActionDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictResolutionPriorityNeedsWaiver => 'Needs waiver';
+
+  @override
+  String get conflictResolutionPriorityInvestigation =>
+      'Investigation required';
+
+  @override
+  String get conflictResolutionPriorityEthicalWall => 'Ethical wall pending';
+
+  @override
+  String get conflictResolutionClearedAgo => 'Cleared • 2 hours ago';
+
+  @override
+  String get conflictResolutionWallAgo => 'Wall active • 5 hours ago';
+
+  @override
+  String get conflictResolutionWithdrawnAgo => 'Conflict withdrawn • yesterday';
+
+  @override
+  String get conflictResolutionLoadError =>
+      'The resolution overview could not be loaded.';
 }

@@ -6869,6 +6869,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The decision could not be saved.'**
   String get conflictWaiverDecisionFailed;
+
+  /// No description provided for @conflictResolutionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict Resolution Overview'**
+  String get conflictResolutionTitle;
+
+  /// No description provided for @conflictResolutionNewSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'New conflict search'**
+  String get conflictResolutionNewSearch;
+
+  /// No description provided for @conflictResolutionHighRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'High risk conflicts'**
+  String get conflictResolutionHighRisk;
+
+  /// No description provided for @conflictResolutionHighRiskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Requiring immediate partner review.'**
+  String get conflictResolutionHighRiskBody;
+
+  /// No description provided for @conflictResolutionInvestigations.
+  ///
+  /// In en, this message translates to:
+  /// **'Active investigations'**
+  String get conflictResolutionInvestigations;
+
+  /// No description provided for @conflictResolutionInvestigationsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Mid-level materiality checks pending.'**
+  String get conflictResolutionInvestigationsBody;
+
+  /// No description provided for @conflictResolutionClearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrative clearance'**
+  String get conflictResolutionClearance;
+
+  /// No description provided for @conflictResolutionClearanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine conflicts awaiting sign-off.'**
+  String get conflictResolutionClearanceBody;
+
+  /// No description provided for @conflictResolutionQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolution queue'**
+  String get conflictResolutionQueue;
+
+  /// No description provided for @conflictResolutionAssignedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to'**
+  String get conflictResolutionAssignedTo;
+
+  /// No description provided for @conflictResolutionDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get conflictResolutionDeadline;
+
+  /// No description provided for @conflictResolutionMateriality.
+  ///
+  /// In en, this message translates to:
+  /// **'Materiality'**
+  String get conflictResolutionMateriality;
+
+  /// No description provided for @conflictResolutionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get conflictResolutionStatus;
+
+  /// No description provided for @conflictResolutionRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk'**
+  String get conflictResolutionRisk;
+
+  /// No description provided for @conflictResolutionInitiateWaiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Initiate waiver'**
+  String get conflictResolutionInitiateWaiver;
+
+  /// No description provided for @conflictResolutionDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get conflictResolutionDetails;
+
+  /// No description provided for @conflictResolutionAssignInvestigator.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign investigator'**
+  String get conflictResolutionAssignInvestigator;
+
+  /// No description provided for @conflictResolutionMarkCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as cleared'**
+  String get conflictResolutionMarkCleared;
+
+  /// No description provided for @conflictResolutionHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolution history'**
+  String get conflictResolutionHistory;
+
+  /// No description provided for @conflictResolutionViewArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'View full archive'**
+  String get conflictResolutionViewArchive;
+
+  /// No description provided for @conflictResolutionActionDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictResolutionActionDemo;
+
+  /// No description provided for @conflictResolutionPriorityNeedsWaiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs waiver'**
+  String get conflictResolutionPriorityNeedsWaiver;
+
+  /// No description provided for @conflictResolutionPriorityInvestigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Investigation required'**
+  String get conflictResolutionPriorityInvestigation;
+
+  /// No description provided for @conflictResolutionPriorityEthicalWall.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethical wall pending'**
+  String get conflictResolutionPriorityEthicalWall;
+
+  /// No description provided for @conflictResolutionClearedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared • 2 hours ago'**
+  String get conflictResolutionClearedAgo;
+
+  /// No description provided for @conflictResolutionWallAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall active • 5 hours ago'**
+  String get conflictResolutionWallAgo;
+
+  /// No description provided for @conflictResolutionWithdrawnAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict withdrawn • yesterday'**
+  String get conflictResolutionWithdrawnAgo;
+
+  /// No description provided for @conflictResolutionLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The resolution overview could not be loaded.'**
+  String get conflictResolutionLoadError;
 }
 
 class _AppLocalizationsDelegate

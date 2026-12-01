@@ -35,4 +35,9 @@ void _registerDemoGateways() {
       FakeConflictWaiverGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<ConflictResolutionGateway>()) {
+    serviceLocator.registerLazySingleton<ConflictResolutionGateway>(
+      FakeConflictResolutionGateway.new,
+    );
+  }
 }

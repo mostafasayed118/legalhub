@@ -3843,4 +3843,92 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictWaiverDecisionFailed => 'Karar kaydedilemedi.';
+
+  @override
+  String get conflictResolutionTitle => 'Çatışma Çözümü Genel Bakışı';
+
+  @override
+  String get conflictResolutionNewSearch => 'Yeni çatışma araması';
+
+  @override
+  String get conflictResolutionHighRisk => 'Yüksek riskli çatışmalar';
+
+  @override
+  String get conflictResolutionHighRiskBody =>
+      'Derhal ortak incelemesi gerektirir.';
+
+  @override
+  String get conflictResolutionInvestigations => 'Aktif soruşturmalar';
+
+  @override
+  String get conflictResolutionInvestigationsBody =>
+      'Orta düzey önem kontrolleri bekliyor.';
+
+  @override
+  String get conflictResolutionClearance => 'İdari onay';
+
+  @override
+  String get conflictResolutionClearanceBody =>
+      'Onay bekleyen rutin çatışmalar.';
+
+  @override
+  String get conflictResolutionQueue => 'Çözüm kuyruğu';
+
+  @override
+  String get conflictResolutionAssignedTo => 'Atanan';
+
+  @override
+  String get conflictResolutionDeadline => 'Son tarih';
+
+  @override
+  String get conflictResolutionMateriality => 'Önem';
+
+  @override
+  String get conflictResolutionStatus => 'Durum';
+
+  @override
+  String get conflictResolutionRisk => 'Risk';
+
+  @override
+  String get conflictResolutionInitiateWaiver => 'Feragat başlat';
+
+  @override
+  String get conflictResolutionDetails => 'Ayrıntılar';
+
+  @override
+  String get conflictResolutionAssignInvestigator => 'Soruşturmacı ata';
+
+  @override
+  String get conflictResolutionMarkCleared => 'Temizlendi olarak işaretle';
+
+  @override
+  String get conflictResolutionHistory => 'Çözüm geçmişi';
+
+  @override
+  String get conflictResolutionViewArchive => 'Tam arşivi görüntüle';
+
+  @override
+  String get conflictResolutionActionDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictResolutionPriorityNeedsWaiver => 'Feragat gerekli';
+
+  @override
+  String get conflictResolutionPriorityInvestigation => 'Soruşturma gerekli';
+
+  @override
+  String get conflictResolutionPriorityEthicalWall => 'Etik duvar beklemede';
+
+  @override
+  String get conflictResolutionClearedAgo => 'Temizlendi • 2 saat önce';
+
+  @override
+  String get conflictResolutionWallAgo => 'Duvar aktif • 5 saat önce';
+
+  @override
+  String get conflictResolutionWithdrawnAgo => 'Çatışma geri çekildi • dün';
+
+  @override
+  String get conflictResolutionLoadError => 'Çözüm genel bakışı yüklenemedi.';
 }
