@@ -4091,4 +4091,143 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conflictActionEntry => 'Take action';
+
+  @override
+  String get conflictWallStep => 'Step 04: Ethical wall deployment';
+
+  @override
+  String get conflictWallTitle => 'Configure information barrier';
+
+  @override
+  String get conflictWallBody =>
+      'Establish a formal ethical wall to prevent the flow of sensitive information between conflicted parties and ensure compliance with regulatory standards.';
+
+  @override
+  String get conflictWallMatter => 'Matter identification';
+
+  @override
+  String get conflictWallClientEntity => 'Client entity';
+
+  @override
+  String get conflictWallActiveConflict =>
+      'Active conflict: adverse party representation';
+
+  @override
+  String get conflictWallAdminOverride => 'Administrative override req.';
+
+  @override
+  String get conflictWallScope => 'Define barrier scope';
+
+  @override
+  String get conflictWallScopeBody =>
+      'Identify departments or individuals to be isolated from this matter.';
+
+  @override
+  String get conflictWallBlockedAreas => 'Blocked practice areas';
+
+  @override
+  String get conflictWallAreaMergers => 'Mergers & Acq.';
+
+  @override
+  String get conflictWallAreaLitigation => 'Litigation';
+
+  @override
+  String get conflictWallAreaIp => 'Intellectual Prop.';
+
+  @override
+  String get conflictWallAreaTax => 'Taxation';
+
+  @override
+  String get conflictWallIsolation => 'Targeted professional isolation';
+
+  @override
+  String get conflictWallBlock => 'Block';
+
+  @override
+  String get conflictWallBlocked => 'Blocked';
+
+  @override
+  String get conflictWallAddIndividual => 'Add individual';
+
+  @override
+  String get conflictWallProtocols => 'Security protocols';
+
+  @override
+  String get conflictWallProtocolDocs => 'Restrict document access';
+
+  @override
+  String get conflictWallProtocolDocsBody =>
+      'Immediate lockdown of iManage and SharePoint folders.';
+
+  @override
+  String get conflictWallProtocolCalendar => 'Disable shared calendar';
+
+  @override
+  String get conflictWallProtocolCalendarBody =>
+      'Block visibility of matter-related meeting schedules.';
+
+  @override
+  String get conflictWallProtocolEmail => 'Email monitoring';
+
+  @override
+  String get conflictWallProtocolEmailBody =>
+      'Automated lexical scanning for matter keywords.';
+
+  @override
+  String get conflictWallProtocolPhysical => 'Physical office separation';
+
+  @override
+  String get conflictWallProtocolPhysicalBody =>
+      'Restricted badge access to designated floors.';
+
+  @override
+  String get conflictWallQuote =>
+      'The information barrier must be robust enough to withstand regulatory audit. Any breach will trigger an immediate compliance incident.';
+
+  @override
+  String get conflictWallQuoteBy => '— Chief Compliance Officer';
+
+  @override
+  String get conflictWallWorkflow => 'Workflow status';
+
+  @override
+  String get conflictWallWorkflowDetected => 'Conflict detected';
+
+  @override
+  String get conflictWallWorkflowReviewed => 'Mitigation reviewed';
+
+  @override
+  String get conflictWallWorkflowConfig => 'Wall configuration';
+
+  @override
+  String get conflictWallWorkflowPending => 'Pending deploy';
+
+  @override
+  String get conflictWallConfigStatus => 'Configuration status';
+
+  @override
+  String get conflictWallConfigValid => 'Valid & audit-ready';
+
+  @override
+  String get conflictWallSaveDraft => 'Save draft';
+
+  @override
+  String get conflictWallDeploy => 'Acknowledge & deploy';
+
+  @override
+  String get conflictWallDeployTitle => 'Deploy ethical wall?';
+
+  @override
+  String get conflictWallDeployBody =>
+      'This establishes the barrier and records the deployment in the audit trail.';
+
+  @override
+  String get conflictWallDeployConfirm => 'Deploy';
+
+  @override
+  String get conflictWallDeployed => 'Ethical wall deployed (demo).';
+
+  @override
+  String get conflictWallDemo =>
+      'Demo only — this action lands with the server slice.';
 }

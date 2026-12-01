@@ -4056,4 +4056,142 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictActionEntry => 'اتخاذ إجراء';
+
+  @override
+  String get conflictWallStep => 'الخطوة 04: نشر الجدار الأخلاقي';
+
+  @override
+  String get conflictWallTitle => 'تكوين حاجز المعلومات';
+
+  @override
+  String get conflictWallBody =>
+      'أنشئ جدارًا أخلاقيًا رسميًا لمنع تدفق المعلومات الحساسة بين الأطراف المتعارضة وضمان الامتثال للمعايير التنظيمية.';
+
+  @override
+  String get conflictWallMatter => 'تعريف الملف';
+
+  @override
+  String get conflictWallClientEntity => 'الجهة العميلة';
+
+  @override
+  String get conflictWallActiveConflict => 'تعارض نشط: تمثيل طرف معارض';
+
+  @override
+  String get conflictWallAdminOverride => 'تجاوز إداري مطلوب.';
+
+  @override
+  String get conflictWallScope => 'تحديد نطاق الحاجز';
+
+  @override
+  String get conflictWallScopeBody =>
+      'حدد الأقسام أو الأفراد المطلوب عزلهم عن هذا الملف.';
+
+  @override
+  String get conflictWallBlockedAreas => 'مجالات الممارسة المحظورة';
+
+  @override
+  String get conflictWallAreaMergers => 'الاندماج والاستحواذ';
+
+  @override
+  String get conflictWallAreaLitigation => 'التقاضي';
+
+  @override
+  String get conflictWallAreaIp => 'الملكية الفكرية';
+
+  @override
+  String get conflictWallAreaTax => 'الضرائب';
+
+  @override
+  String get conflictWallIsolation => 'العزل المهني المستهدف';
+
+  @override
+  String get conflictWallBlock => 'حظر';
+
+  @override
+  String get conflictWallBlocked => 'محظور';
+
+  @override
+  String get conflictWallAddIndividual => 'إضافة فرد';
+
+  @override
+  String get conflictWallProtocols => 'بروتوكولات الأمان';
+
+  @override
+  String get conflictWallProtocolDocs => 'تقييد الوصول إلى المستندات';
+
+  @override
+  String get conflictWallProtocolDocsBody =>
+      'إغلاق فوري لمجلدات iManage وSharePoint.';
+
+  @override
+  String get conflictWallProtocolCalendar => 'تعطيل التقويم المشترك';
+
+  @override
+  String get conflictWallProtocolCalendarBody =>
+      'حظر رؤية جداول الاجتماعات المتعلقة بالملف.';
+
+  @override
+  String get conflictWallProtocolEmail => 'مراقبة البريد الإلكتروني';
+
+  @override
+  String get conflictWallProtocolEmailBody =>
+      'فحص معجمي آلي لكلمات الملف المفتاحية.';
+
+  @override
+  String get conflictWallProtocolPhysical => 'الفصل المكتبي المادي';
+
+  @override
+  String get conflictWallProtocolPhysicalBody =>
+      'وصول مقيّد بالبطاقة إلى الطوابق المحددة.';
+
+  @override
+  String get conflictWallQuote =>
+      'يجب أن يكون حاجز المعلومات قويًا بما يكفي لتحمل التدقيق التنظيمي. أي خرق سيؤدي إلى حادث امتثال فوري.';
+
+  @override
+  String get conflictWallQuoteBy => '— مسؤول الامتثال الرئيسي';
+
+  @override
+  String get conflictWallWorkflow => 'حالة سير العمل';
+
+  @override
+  String get conflictWallWorkflowDetected => 'تم اكتشاف التعارض';
+
+  @override
+  String get conflictWallWorkflowReviewed => 'تمت مراجعة التخفيف';
+
+  @override
+  String get conflictWallWorkflowConfig => 'تكوين الجدار';
+
+  @override
+  String get conflictWallWorkflowPending => 'بانتظار النشر';
+
+  @override
+  String get conflictWallConfigStatus => 'حالة التكوين';
+
+  @override
+  String get conflictWallConfigValid => 'صالح وجاهز للتدقيق';
+
+  @override
+  String get conflictWallSaveDraft => 'حفظ مسودة';
+
+  @override
+  String get conflictWallDeploy => 'الإقرار والنشر';
+
+  @override
+  String get conflictWallDeployTitle => 'نشر الجدار الأخلاقي؟';
+
+  @override
+  String get conflictWallDeployBody =>
+      'يؤدي هذا إلى إنشاء الحاجز وتسجيل النشر في سجل التدقيق.';
+
+  @override
+  String get conflictWallDeployConfirm => 'نشر';
+
+  @override
+  String get conflictWallDeployed => 'تم نشر الجدار الأخلاقي (تجريبي).';
+
+  @override
+  String get conflictWallDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
 }

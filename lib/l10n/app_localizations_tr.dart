@@ -4091,4 +4091,143 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictActionEntry => 'İşlem yap';
+
+  @override
+  String get conflictWallStep => 'Adım 04: Etik duvar konuşlandırma';
+
+  @override
+  String get conflictWallTitle => 'Bilgi bariyerini yapılandır';
+
+  @override
+  String get conflictWallBody =>
+      'Çatışan taraflar arasında hassas bilgi akışını önlemek ve düzenleyici standartlara uyumu sağlamak için resmi bir etik duvar kurun.';
+
+  @override
+  String get conflictWallMatter => 'Dosya tanımlama';
+
+  @override
+  String get conflictWallClientEntity => 'Müvekkil kuruluş';
+
+  @override
+  String get conflictWallActiveConflict => 'Aktif çatışma: karşı taraf temsili';
+
+  @override
+  String get conflictWallAdminOverride => 'Yönetici onayı gerekli.';
+
+  @override
+  String get conflictWallScope => 'Bariyer kapsamını tanımla';
+
+  @override
+  String get conflictWallScopeBody =>
+      'Bu dosyadan izole edilecek departmanları veya kişileri belirleyin.';
+
+  @override
+  String get conflictWallBlockedAreas => 'Engellenen uygulama alanları';
+
+  @override
+  String get conflictWallAreaMergers => 'Birleşme ve Satın Alma';
+
+  @override
+  String get conflictWallAreaLitigation => 'Dava';
+
+  @override
+  String get conflictWallAreaIp => 'Fikri Mülkiyet';
+
+  @override
+  String get conflictWallAreaTax => 'Vergi';
+
+  @override
+  String get conflictWallIsolation => 'Hedefli profesyonel izolasyon';
+
+  @override
+  String get conflictWallBlock => 'Engelle';
+
+  @override
+  String get conflictWallBlocked => 'Engellendi';
+
+  @override
+  String get conflictWallAddIndividual => 'Kişi ekle';
+
+  @override
+  String get conflictWallProtocols => 'Güvenlik protokolleri';
+
+  @override
+  String get conflictWallProtocolDocs => 'Belge erişimini kısıtla';
+
+  @override
+  String get conflictWallProtocolDocsBody =>
+      'iManage ve SharePoint klasörlerinin derhal kilitlenmesi.';
+
+  @override
+  String get conflictWallProtocolCalendar =>
+      'Paylaşılan takvimi devre dışı bırak';
+
+  @override
+  String get conflictWallProtocolCalendarBody =>
+      'Dosyayla ilgili toplantı programlarının görünürlüğünü engelle.';
+
+  @override
+  String get conflictWallProtocolEmail => 'E-posta izleme';
+
+  @override
+  String get conflictWallProtocolEmailBody =>
+      'Dosya anahtar sözcükleri için otomatik sözcüksel tarama.';
+
+  @override
+  String get conflictWallProtocolPhysical => 'Fiziksel ofis ayrımı';
+
+  @override
+  String get conflictWallProtocolPhysicalBody =>
+      'Belirlenen katlara kısıtlı kart erişimi.';
+
+  @override
+  String get conflictWallQuote =>
+      'Bilgi bariyeri, düzenleyici denetime dayanacak kadar güçlü olmalıdır. Herhangi bir ihlal derhal bir uyum olayını tetikler.';
+
+  @override
+  String get conflictWallQuoteBy => '— Baş Uyum Görevlisi';
+
+  @override
+  String get conflictWallWorkflow => 'İş akışı durumu';
+
+  @override
+  String get conflictWallWorkflowDetected => 'Çatışma tespit edildi';
+
+  @override
+  String get conflictWallWorkflowReviewed => 'Azaltma incelendi';
+
+  @override
+  String get conflictWallWorkflowConfig => 'Duvar yapılandırması';
+
+  @override
+  String get conflictWallWorkflowPending => 'Konuşlandırma bekliyor';
+
+  @override
+  String get conflictWallConfigStatus => 'Yapılandırma durumu';
+
+  @override
+  String get conflictWallConfigValid => 'Geçerli ve denetime hazır';
+
+  @override
+  String get conflictWallSaveDraft => 'Taslağı kaydet';
+
+  @override
+  String get conflictWallDeploy => 'Onayla ve konuşlandır';
+
+  @override
+  String get conflictWallDeployTitle => 'Etik duvar konuşlandırılsın mı?';
+
+  @override
+  String get conflictWallDeployBody =>
+      'Bu, bariyeri kurar ve konuşlandırmayı denetim kaydına yazar.';
+
+  @override
+  String get conflictWallDeployConfirm => 'Konuşlandır';
+
+  @override
+  String get conflictWallDeployed => 'Etik duvar konuşlandırıldı (demo).';
+
+  @override
+  String get conflictWallDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
 }
