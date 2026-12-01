@@ -7037,6 +7037,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The resolution overview could not be loaded.'**
   String get conflictResolutionLoadError;
+
+  /// No description provided for @conflictDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive dashboard'**
+  String get conflictDashboardTitle;
+
+  /// No description provided for @conflictDashboardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategic overview of firm-wide ethical compliance.'**
+  String get conflictDashboardSubtitle;
+
+  /// No description provided for @conflictDashboardGenerateReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate report'**
+  String get conflictDashboardGenerateReport;
+
+  /// No description provided for @conflictDashboardNewMatter.
+  ///
+  /// In en, this message translates to:
+  /// **'New matter'**
+  String get conflictDashboardNewMatter;
+
+  /// No description provided for @conflictDashboardActiveConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Active conflicts'**
+  String get conflictDashboardActiveConflicts;
+
+  /// No description provided for @conflictDashboardPendingWaivers.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending waivers'**
+  String get conflictDashboardPendingWaivers;
+
+  /// No description provided for @conflictDashboardPendingWaiversBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting sign-off'**
+  String get conflictDashboardPendingWaiversBody;
+
+  /// No description provided for @conflictDashboardEscalated.
+  ///
+  /// In en, this message translates to:
+  /// **'Escalated matters'**
+  String get conflictDashboardEscalated;
+
+  /// No description provided for @conflictDashboardEscalatedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner review'**
+  String get conflictDashboardEscalatedBody;
+
+  /// No description provided for @conflictDashboardClearedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared today'**
+  String get conflictDashboardClearedToday;
+
+  /// No description provided for @conflictDashboardQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority resolution queue'**
+  String get conflictDashboardQueue;
+
+  /// No description provided for @conflictDashboardViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get conflictDashboardViewAll;
+
+  /// No description provided for @conflictDashboardMatter.
+  ///
+  /// In en, this message translates to:
+  /// **'Matter'**
+  String get conflictDashboardMatter;
+
+  /// No description provided for @conflictDashboardDaysPending.
+  ///
+  /// In en, this message translates to:
+  /// **'days pending'**
+  String get conflictDashboardDaysPending;
+
+  /// No description provided for @conflictDashboardReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get conflictDashboardReview;
+
+  /// No description provided for @conflictDashboardRiskHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High risk'**
+  String get conflictDashboardRiskHigh;
+
+  /// No description provided for @conflictDashboardRiskMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium risk'**
+  String get conflictDashboardRiskMedium;
+
+  /// No description provided for @conflictDashboardRiskLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low risk'**
+  String get conflictDashboardRiskLow;
+
+  /// No description provided for @conflictDashboardRecentWalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent ethical walls'**
+  String get conflictDashboardRecentWalls;
+
+  /// No description provided for @conflictDashboardWallsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Information barriers established in the last 7 days.'**
+  String get conflictDashboardWallsBody;
+
+  /// No description provided for @conflictDashboardBarrier.
+  ///
+  /// In en, this message translates to:
+  /// **'Barrier:'**
+  String get conflictDashboardBarrier;
+
+  /// No description provided for @conflictDashboardLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead'**
+  String get conflictDashboardLead;
+
+  /// No description provided for @conflictDashboardRiskByDept.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk by department'**
+  String get conflictDashboardRiskByDept;
+
+  /// No description provided for @conflictDashboardVelocity.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolution velocity'**
+  String get conflictDashboardVelocity;
+
+  /// No description provided for @conflictDashboardVelocityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Average days to clear conflict per quarter'**
+  String get conflictDashboardVelocityBody;
+
+  /// No description provided for @conflictDashboardCurrentAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Current average'**
+  String get conflictDashboardCurrentAvg;
+
+  /// No description provided for @conflictDashboardDays.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get conflictDashboardDays;
+
+  /// No description provided for @conflictDashboardPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy updates available'**
+  String get conflictDashboardPolicy;
+
+  /// No description provided for @conflictDashboardReviewChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Review changes'**
+  String get conflictDashboardReviewChanges;
+
+  /// No description provided for @conflictDashboardActionDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictDashboardActionDemo;
+
+  /// No description provided for @conflictDashboardLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The dashboard could not be loaded.'**
+  String get conflictDashboardLoadError;
 }
 
 class _AppLocalizationsDelegate

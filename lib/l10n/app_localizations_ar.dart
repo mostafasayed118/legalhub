@@ -3896,4 +3896,101 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictResolutionLoadError => 'تعذّر تحميل نظرة الحل العامة.';
+
+  @override
+  String get conflictDashboardTitle => 'لوحة القيادة التنفيذية';
+
+  @override
+  String get conflictDashboardSubtitle =>
+      'نظرة استراتيجية على الامتثال الأخلاقي على مستوى المكتب.';
+
+  @override
+  String get conflictDashboardGenerateReport => 'إنشاء تقرير';
+
+  @override
+  String get conflictDashboardNewMatter => 'ملف جديد';
+
+  @override
+  String get conflictDashboardActiveConflicts => 'التعارضات النشطة';
+
+  @override
+  String get conflictDashboardPendingWaivers => 'التنازلات المعلّقة';
+
+  @override
+  String get conflictDashboardPendingWaiversBody => 'بانتظار الاعتماد';
+
+  @override
+  String get conflictDashboardEscalated => 'الملفات المصعّدة';
+
+  @override
+  String get conflictDashboardEscalatedBody => 'مراجعة الشريك';
+
+  @override
+  String get conflictDashboardClearedToday => 'تم التخليص اليوم';
+
+  @override
+  String get conflictDashboardQueue => 'طابور الحل ذو الأولوية';
+
+  @override
+  String get conflictDashboardViewAll => 'عرض الكل';
+
+  @override
+  String get conflictDashboardMatter => 'الملف';
+
+  @override
+  String get conflictDashboardDaysPending => 'أيام معلّقة';
+
+  @override
+  String get conflictDashboardReview => 'مراجعة';
+
+  @override
+  String get conflictDashboardRiskHigh => 'خطورة عالية';
+
+  @override
+  String get conflictDashboardRiskMedium => 'خطورة متوسطة';
+
+  @override
+  String get conflictDashboardRiskLow => 'خطورة منخفضة';
+
+  @override
+  String get conflictDashboardRecentWalls => 'الجدران الأخلاقية الحديثة';
+
+  @override
+  String get conflictDashboardWallsBody =>
+      'حواجز المعلومات المنشأة خلال آخر 7 أيام.';
+
+  @override
+  String get conflictDashboardBarrier => 'الحاجز:';
+
+  @override
+  String get conflictDashboardLead => 'المسؤول';
+
+  @override
+  String get conflictDashboardRiskByDept => 'الخطورة حسب القسم';
+
+  @override
+  String get conflictDashboardVelocity => 'سرعة الحل';
+
+  @override
+  String get conflictDashboardVelocityBody =>
+      'متوسط الأيام لحل التعارض لكل ربع';
+
+  @override
+  String get conflictDashboardCurrentAvg => 'المتوسط الحالي';
+
+  @override
+  String get conflictDashboardDays => 'يوم';
+
+  @override
+  String get conflictDashboardPolicy => 'تحديثات السياسات متاحة';
+
+  @override
+  String get conflictDashboardReviewChanges => 'مراجعة التغييرات';
+
+  @override
+  String get conflictDashboardActionDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictDashboardLoadError => 'تعذّر تحميل لوحة القيادة.';
 }

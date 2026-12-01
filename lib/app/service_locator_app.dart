@@ -40,4 +40,9 @@ void _registerDemoGateways() {
       FakeConflictResolutionGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<ResolutionDashboardGateway>()) {
+    serviceLocator.registerLazySingleton<ResolutionDashboardGateway>(
+      FakeResolutionDashboardGateway.new,
+    );
+  }
 }

@@ -109,6 +109,8 @@ import 'package:legalhub/features/compliance/data/supabase_compliance_gateway.da
 import 'package:legalhub/features/compliance/domain/compliance_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_conflict_resolution_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_conflict_waiver_gateway.dart';
+import 'package:legalhub/features/conflicts/data/fake_resolution_dashboard_gateway.dart';
+import 'package:legalhub/features/conflicts/domain/conflict_dashboard.dart';
 import 'package:legalhub/features/conflicts/domain/conflict_resolution.dart';
 import 'package:legalhub/features/conflicts/domain/conflict_waiver.dart';
 import 'package:legalhub/features/discovery/data/fake_attorney_admin_gateway.dart';

@@ -67,6 +67,12 @@ class _ResolutionSurface extends StatelessWidget {
                   icon: const Icon(Icons.search),
                   label: Text(l10n.conflictResolutionNewSearch),
                 ),
+                const SizedBox(height: LegalHubTheme.spaceXs),
+                OutlinedButton.icon(
+                  onPressed: () => context.push(AppRoutes.conflictsDashboard),
+                  icon: const Icon(Icons.dashboard_outlined),
+                  label: Text(l10n.conflictDashboardTitle),
+                ),
                 const SizedBox(height: LegalHubTheme.spaceMd),
                 _KpiCard(
                   icon: Icons.warning_amber_outlined,
