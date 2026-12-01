@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
+import 'package:legalhub/app/router.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/conflicts/domain/filing_workspace.dart';
@@ -187,6 +189,12 @@ class _FilingSurface extends StatelessWidget {
                       ),
                     ],
                   ),
+                ),
+                const SizedBox(height: LegalHubTheme.spaceMd),
+                OutlinedButton.icon(
+                  onPressed: () => context.push(AppRoutes.conflictsFilings),
+                  icon: const Icon(Icons.list_alt_outlined),
+                  label: Text(l10n.conflictFilingsTitle),
                 ),
               ],
             );

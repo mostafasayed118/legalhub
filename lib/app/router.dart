@@ -36,6 +36,7 @@ import 'package:legalhub/features/conflicts/presentation/ethical_wall_audit_scre
 import 'package:legalhub/features/conflicts/presentation/filing_workspace_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/global_compliance_map_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/legal_draft_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/regulatory_filings_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/risk_dashboard_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/shared_case_screen.dart';
 import 'package:legalhub/features/conflicts/presentation/statutory_research_screen.dart';
@@ -140,6 +141,7 @@ class AppRoutes {
   static const String conflictsSharedCase = '/research/shared-case';
   static const String conflictsComplianceMap = '/compliance/map';
   static const String conflictsFiling = '/compliance/filing';
+  static const String conflictsFilings = '/compliance/filings';
   static const String tasks = '/tasks';
   static const String approvals = '/approvals';
   static const String research = '/research';
@@ -362,6 +364,11 @@ GoRouter createAppRouter(
       path: AppRoutes.conflictsFiling,
       builder: (BuildContext context, GoRouterState state) =>
           const FilingWorkspaceScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.conflictsFilings,
+      builder: (BuildContext context, GoRouterState state) =>
+          const RegulatoryFilingsScreen(),
     ),
     ShellRoute(
       builder: (BuildContext context, GoRouterState state, Widget child) =>

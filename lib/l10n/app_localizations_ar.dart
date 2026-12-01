@@ -4757,4 +4757,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictFilingLoadError => 'تعذّر تحميل مساحة الإفصاح.';
+
+  @override
+  String get conflictFilingsTitle => 'الإفصاحات التنظيمية';
+
+  @override
+  String get conflictFilingsSubtitle =>
+      'راقب وأدر الإفصاحات التنظيمية المؤسسية عبر الولايات القضائية العالمية.';
+
+  @override
+  String get conflictFilingsNew => 'إفصاح جديد';
+
+  @override
+  String get conflictFilingsPending => 'قيد الانتظار';
+
+  @override
+  String get conflictFilingsActionRequired => 'إجراء مطلوب';
+
+  @override
+  String get conflictFilingsCompleted => 'مكتمل (شهريًا)';
+
+  @override
+  String get conflictFilingsAllAgencies => 'كل الجهات';
+
+  @override
+  String get conflictFilingsLatest => 'أحدث الإفصاحات';
+
+  @override
+  String get conflictFilingsDueSoonest => 'الأقرب استحقاقًا';
+
+  @override
+  String get conflictFilingsUrgent => 'العاجل فقط';
+
+  @override
+  String get conflictFilingsFlagged => 'مُعلَّم';
+
+  @override
+  String get conflictFilingsInProgress => 'قيد التنفيذ';
+
+  @override
+  String get conflictFilingsSubmitted => 'تم التقديم';
+
+  @override
+  String conflictFilingsShowing(int shown, int total) {
+    return 'عرض $shown من $total إفصاح';
+  }
+
+  @override
+  String get conflictFilingsPrevious => 'الصفحة السابقة';
+
+  @override
+  String get conflictFilingsNext => 'الصفحة التالية';
+
+  @override
+  String get conflictFilingsMore => 'إجراءات الإفصاح';
+
+  @override
+  String get conflictFilingsDue => 'الاستحقاق';
+
+  @override
+  String get conflictFilingsEmpty => 'لا توجد إفصاحات تطابق هذه المرشحات.';
+
+  @override
+  String get conflictFilingsDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictFilingsLoadError => 'تعذّر تحميل لوحة الإفصاحات.';
 }

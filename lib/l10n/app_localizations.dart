@@ -8639,6 +8639,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The filing workspace could not be loaded.'**
   String get conflictFilingLoadError;
+
+  /// No description provided for @conflictFilingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Regulatory filings'**
+  String get conflictFilingsTitle;
+
+  /// No description provided for @conflictFilingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitor and manage institutional regulatory submissions across global jurisdictions.'**
+  String get conflictFilingsSubtitle;
+
+  /// No description provided for @conflictFilingsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New filing'**
+  String get conflictFilingsNew;
+
+  /// No description provided for @conflictFilingsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get conflictFilingsPending;
+
+  /// No description provided for @conflictFilingsActionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Action required'**
+  String get conflictFilingsActionRequired;
+
+  /// No description provided for @conflictFilingsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed (monthly)'**
+  String get conflictFilingsCompleted;
+
+  /// No description provided for @conflictFilingsAllAgencies.
+  ///
+  /// In en, this message translates to:
+  /// **'All agencies'**
+  String get conflictFilingsAllAgencies;
+
+  /// No description provided for @conflictFilingsLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest submissions'**
+  String get conflictFilingsLatest;
+
+  /// No description provided for @conflictFilingsDueSoonest.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soonest'**
+  String get conflictFilingsDueSoonest;
+
+  /// No description provided for @conflictFilingsUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent only'**
+  String get conflictFilingsUrgent;
+
+  /// No description provided for @conflictFilingsFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged'**
+  String get conflictFilingsFlagged;
+
+  /// No description provided for @conflictFilingsInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get conflictFilingsInProgress;
+
+  /// No description provided for @conflictFilingsSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get conflictFilingsSubmitted;
+
+  /// No description provided for @conflictFilingsShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} filings'**
+  String conflictFilingsShowing(int shown, int total);
+
+  /// No description provided for @conflictFilingsPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get conflictFilingsPrevious;
+
+  /// No description provided for @conflictFilingsNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get conflictFilingsNext;
+
+  /// No description provided for @conflictFilingsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Filing actions'**
+  String get conflictFilingsMore;
+
+  /// No description provided for @conflictFilingsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get conflictFilingsDue;
+
+  /// No description provided for @conflictFilingsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No filings match these filters.'**
+  String get conflictFilingsEmpty;
+
+  /// No description provided for @conflictFilingsDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictFilingsDemo;
+
+  /// No description provided for @conflictFilingsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The filings dashboard could not be loaded.'**
+  String get conflictFilingsLoadError;
 }
 
 class _AppLocalizationsDelegate

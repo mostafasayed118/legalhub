@@ -4794,4 +4794,71 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictFilingLoadError => 'Başvuru çalışma alanı yüklenemedi.';
+
+  @override
+  String get conflictFilingsTitle => 'Düzenleyici başvurular';
+
+  @override
+  String get conflictFilingsSubtitle =>
+      'Küresel yargı bölgelerindeki kurumsal düzenleyici başvuruları izleyin ve yönetin.';
+
+  @override
+  String get conflictFilingsNew => 'Yeni başvuru';
+
+  @override
+  String get conflictFilingsPending => 'Beklemede';
+
+  @override
+  String get conflictFilingsActionRequired => 'İşlem gerekli';
+
+  @override
+  String get conflictFilingsCompleted => 'Tamamlandı (aylık)';
+
+  @override
+  String get conflictFilingsAllAgencies => 'Tüm kurumlar';
+
+  @override
+  String get conflictFilingsLatest => 'Son başvurular';
+
+  @override
+  String get conflictFilingsDueSoonest => 'En yakın vadeli';
+
+  @override
+  String get conflictFilingsUrgent => 'Yalnızca acil';
+
+  @override
+  String get conflictFilingsFlagged => 'İşaretlendi';
+
+  @override
+  String get conflictFilingsInProgress => 'Devam ediyor';
+
+  @override
+  String get conflictFilingsSubmitted => 'Gönderildi';
+
+  @override
+  String conflictFilingsShowing(int shown, int total) {
+    return '$shown / $total başvuru gösteriliyor';
+  }
+
+  @override
+  String get conflictFilingsPrevious => 'Önceki sayfa';
+
+  @override
+  String get conflictFilingsNext => 'Sonraki sayfa';
+
+  @override
+  String get conflictFilingsMore => 'Başvuru işlemleri';
+
+  @override
+  String get conflictFilingsDue => 'Vade';
+
+  @override
+  String get conflictFilingsEmpty => 'Bu filtrelerle eşleşen başvuru yok.';
+
+  @override
+  String get conflictFilingsDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictFilingsLoadError => 'Başvurular panosu yüklenemedi.';
 }
