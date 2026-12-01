@@ -8333,6 +8333,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The citation manager could not be loaded.'**
   String get conflictCitationLoadError;
+
+  /// No description provided for @conflictDraftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft workspace'**
+  String get conflictDraftTitle;
+
+  /// No description provided for @conflictDraftCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for citations'**
+  String get conflictDraftCheck;
+
+  /// No description provided for @conflictDraftSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get conflictDraftSave;
+
+  /// No description provided for @conflictDraftPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue drafting legal argument here...'**
+  String get conflictDraftPlaceholder;
+
+  /// No description provided for @conflictDraftWordCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Word count: {count} words'**
+  String conflictDraftWordCount(int count);
+
+  /// No description provided for @conflictDraftSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced to cloud'**
+  String get conflictDraftSynced;
+
+  /// No description provided for @conflictDraftAiResearch.
+  ///
+  /// In en, this message translates to:
+  /// **'AI citation research'**
+  String get conflictDraftAiResearch;
+
+  /// No description provided for @conflictDraftManualSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual citation search'**
+  String get conflictDraftManualSearch;
+
+  /// No description provided for @conflictDraftDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictDraftDemo;
+
+  /// No description provided for @conflictDraftLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft workspace could not be loaded.'**
+  String get conflictDraftLoadError;
 }
 
 class _AppLocalizationsDelegate

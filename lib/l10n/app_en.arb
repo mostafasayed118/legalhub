@@ -1680,5 +1680,16 @@
   "conflictCitationNoResults": "No citations match these filters.",
   "conflictCitationViewText": "View full text",
   "conflictCitationDemo": "Demo only — this action lands with the server slice.",
-  "conflictCitationLoadError": "The citation manager could not be loaded."
+  "conflictCitationLoadError": "The citation manager could not be loaded.",
+  "conflictDraftTitle": "Draft workspace",
+  "conflictDraftCheck": "Check for citations",
+  "conflictDraftSave": "Save draft",
+  "conflictDraftPlaceholder": "Continue drafting legal argument here...",
+  "conflictDraftWordCount": "Word count: {count} words",
+  "@conflictDraftWordCount": {"placeholders": {"count": {"type": "int"}}},
+  "conflictDraftSynced": "Synced to cloud",
+  "conflictDraftAiResearch": "AI citation research",
+  "conflictDraftManualSearch": "Manual citation search",
+  "conflictDraftDemo": "Demo only — this action lands with the server slice.",
+  "conflictDraftLoadError": "The draft workspace could not be loaded."
 }

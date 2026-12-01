@@ -75,4 +75,9 @@ void _registerDemoGateways() {
       FakeCitationManagerGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<LegalDraftGateway>()) {
+    serviceLocator.registerLazySingleton<LegalDraftGateway>(
+      FakeLegalDraftGateway.new,
+    );
+  }
 }

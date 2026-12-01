@@ -4630,4 +4630,38 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictCitationLoadError => 'Atıf yöneticisi yüklenemedi.';
+
+  @override
+  String get conflictDraftTitle => 'Taslak çalışma alanı';
+
+  @override
+  String get conflictDraftCheck => 'Atıfları kontrol et';
+
+  @override
+  String get conflictDraftSave => 'Taslağı kaydet';
+
+  @override
+  String get conflictDraftPlaceholder =>
+      'Hukuki argümanı burada yazmaya devam edin...';
+
+  @override
+  String conflictDraftWordCount(int count) {
+    return 'Kelime sayısı: $count kelime';
+  }
+
+  @override
+  String get conflictDraftSynced => 'Buluta senkronize';
+
+  @override
+  String get conflictDraftAiResearch => 'AI atıf araştırması';
+
+  @override
+  String get conflictDraftManualSearch => 'Manuel atıf araması';
+
+  @override
+  String get conflictDraftDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictDraftLoadError => 'Taslak çalışma alanı yüklenemedi.';
 }
