@@ -4501,4 +4501,74 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictRiskLoadError => 'Risk panosu yüklenemedi.';
+
+  @override
+  String get conflictResearchTitle => 'Araştırma tarayıcısı';
+
+  @override
+  String get conflictResearchSubtitle =>
+      'Düzenleyici uyum ve içtihat için gelişmiş arama.';
+
+  @override
+  String get conflictResearchExport => 'Sonuçları dışa aktar';
+
+  @override
+  String get conflictResearchSaved => 'Kayıtlı aramalar';
+
+  @override
+  String get conflictResearchFederal => 'Federal mevzuat';
+
+  @override
+  String get conflictResearchState => 'Eyalet içtihadı';
+
+  @override
+  String get conflictResearchSecondary => 'İkincil kaynaklar';
+
+  @override
+  String get conflictResearchDateRange => 'Tarih aralığı';
+
+  @override
+  String get conflictResearchLast12 => 'Son 12 ay';
+
+  @override
+  String get conflictResearchJurisdiction => 'Yargı yetkisi';
+
+  @override
+  String conflictResearchMatch(int percent) {
+    return '%$percent eşleşme';
+  }
+
+  @override
+  String conflictResearchPage(int page, int total) {
+    return 'Sayfa $page / $total';
+  }
+
+  @override
+  String get conflictResearchSearchHint =>
+      'Mevzuat, içtihat ve kaynaklarda ara';
+
+  @override
+  String get conflictResearchSummarize => 'Sonuçları AI ile özetle';
+
+  @override
+  String get conflictResearchHistory => 'Geçmiş';
+
+  @override
+  String get conflictResearchSavedItems => 'Kaydedilenler';
+
+  @override
+  String get conflictResearchProjects => 'Projeler';
+
+  @override
+  String get conflictResearchDrafts => 'Taslaklar';
+
+  @override
+  String get conflictResearchNoResults => 'Bu aramayla eşleşen sonuç yok.';
+
+  @override
+  String get conflictResearchDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictResearchLoadError => 'Araştırma tarayıcısı yüklenemedi.';
 }

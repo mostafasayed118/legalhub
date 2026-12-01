@@ -8099,6 +8099,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The risk dashboard could not be loaded.'**
   String get conflictRiskLoadError;
+
+  /// No description provided for @conflictResearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Research browser'**
+  String get conflictResearchTitle;
+
+  /// No description provided for @conflictResearchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refined search for regulatory compliance and case law.'**
+  String get conflictResearchSubtitle;
+
+  /// No description provided for @conflictResearchExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export results'**
+  String get conflictResearchExport;
+
+  /// No description provided for @conflictResearchSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved searches'**
+  String get conflictResearchSaved;
+
+  /// No description provided for @conflictResearchFederal.
+  ///
+  /// In en, this message translates to:
+  /// **'Federal statutes'**
+  String get conflictResearchFederal;
+
+  /// No description provided for @conflictResearchState.
+  ///
+  /// In en, this message translates to:
+  /// **'State case law'**
+  String get conflictResearchState;
+
+  /// No description provided for @conflictResearchSecondary.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary sources'**
+  String get conflictResearchSecondary;
+
+  /// No description provided for @conflictResearchDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get conflictResearchDateRange;
+
+  /// No description provided for @conflictResearchLast12.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months'**
+  String get conflictResearchLast12;
+
+  /// No description provided for @conflictResearchJurisdiction.
+  ///
+  /// In en, this message translates to:
+  /// **'Jurisdiction'**
+  String get conflictResearchJurisdiction;
+
+  /// No description provided for @conflictResearchMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% match'**
+  String conflictResearchMatch(int percent);
+
+  /// No description provided for @conflictResearchPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String conflictResearchPage(int page, int total);
+
+  /// No description provided for @conflictResearchSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search statutes, case law and sources'**
+  String get conflictResearchSearchHint;
+
+  /// No description provided for @conflictResearchSummarize.
+  ///
+  /// In en, this message translates to:
+  /// **'AI summarize results'**
+  String get conflictResearchSummarize;
+
+  /// No description provided for @conflictResearchHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get conflictResearchHistory;
+
+  /// No description provided for @conflictResearchSavedItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get conflictResearchSavedItems;
+
+  /// No description provided for @conflictResearchProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get conflictResearchProjects;
+
+  /// No description provided for @conflictResearchDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get conflictResearchDrafts;
+
+  /// No description provided for @conflictResearchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results match this search.'**
+  String get conflictResearchNoResults;
+
+  /// No description provided for @conflictResearchDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictResearchDemo;
+
+  /// No description provided for @conflictResearchLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The research browser could not be loaded.'**
+  String get conflictResearchLoadError;
 }
 
 class _AppLocalizationsDelegate
