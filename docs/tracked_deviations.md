@@ -285,3 +285,28 @@ comment claimed D-PF2's "the store is read once per load".
 (`e72c4ff`); no feature adopted it. `sample_service.dart`, the entry's
 explicit non-inclusion, was removed separately (`2b9abf9`). D-T9 has no
 remaining tracked file.
+
+## D-T7 (UPDATE, 2026-12-02): the partner-specific screen is now built — Phase 10 W5
+
+The 2026-08-09 decision above rejected a *duplicate* of the shared
+`notification_settings_screen.dart`: the same widget, the same prefs, no
+distinct behavior. The Phase 10 gap plan built a surface that is not that
+duplicate: `lib/features/conflicts/presentation/partner_notification_settings_screen.dart`
+(`32c8d1d`, 2026-12-01) renders the Stitch "Partner Notification Settings"
+with a quiet mode and three channel groups (compliance / case intelligence /
+practice management) over the `PartnerNotificationSettingsGateway` seam
+(`lib/features/conflicts/domain/partner_notification_settings.dart`). It does
+not read or write the shared notification-prefs store.
+
+- **Route:** `/settings/partner-notifications`
+  (`AppRoutes.conflictsPartnerNotifications`, `lib/app/router.dart:152-153`,
+  wired at `lib/app/router.dart:398-400`).
+- **Wiring:** `FakePartnerNotificationSettingsGateway` in the demo
+  composition root (`lib/app/service_locator_app.dart:118-120`). No Supabase
+  table or adapter exists yet — the screen is demo-only, like the rest of
+  the Phase 10 gap screens.
+- **Tests:** `test/features/conflicts/partner_notification_settings_screen_test.dart`,
+  `test/features/conflicts/partner_notification_settings_cubit_test.dart`.
+- **Status:** **SUPERSEDED (2026-12-02)** by the Phase 10 gap plan. The
+  original decision stands as history: it was about cloning a screen, not
+  about a distinct, spec-named surface.
