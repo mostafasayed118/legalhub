@@ -28,7 +28,7 @@ LegalHub is a legal-services client app: consultation booking, attorney
 discovery (with practice-area deep links), matter management, a document
 vault, messaging, approvals, task/compliance boards, organization +
 membership administration (create / roster / invites / roles), a
-platform-admin surface, and a demo-posture video-consultation room — 43
+platform-admin surface, and a demo-posture video-consultation room — 69
 screens behind an auth-aware GoRouter shell.
 
 The **Legal Library** (ADR-0009, ADR-0010) is the newest module and the only one
@@ -56,7 +56,7 @@ SELECT-only grant, RPC-only writes, and no platform-owner access at all.
   collection stays disabled until the Paymob secrets and a dated D-11 exception
   are in place. `research-analyze` and `video-token` are deployed but return
   `provider_not_configured` until `RIVER_*` / `LIVEKIT_*` are added.
-- **Quality gates** — 2480 test declarations (2508 at runtime, 12 skipped
+- **Quality gates** — 2605 test declarations (2633 at runtime, 12 skipped
   capture-only), analyzer-clean, `dart format` pinned to the
   CI toolchain, a hash-pinned governance ledger (`scripts/verify_ledger.sh`)
   reconciling docs claims against the git object database, and
