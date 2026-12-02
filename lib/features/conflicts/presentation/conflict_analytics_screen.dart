@@ -156,6 +156,13 @@ class _AnalyticsSurface extends StatelessWidget {
                   icon: const Icon(Icons.insights_outlined),
                   label: Text(l10n.conflictAdvTitle),
                 ),
+                const SizedBox(height: LegalHubTheme.spaceXs),
+                OutlinedButton.icon(
+                  onPressed: () =>
+                      context.push(AppRoutes.conflictsPartnerNotifications),
+                  icon: const Icon(Icons.notifications_outlined),
+                  label: Text(l10n.conflictNotifyTitle),
+                ),
                 const SizedBox(height: LegalHubTheme.spaceLg),
                 Text(l10n.conflictAnalyticsFlagged, style: text.titleMedium),
                 const SizedBox(height: LegalHubTheme.spaceSm),

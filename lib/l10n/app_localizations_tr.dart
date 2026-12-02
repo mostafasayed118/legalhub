@@ -5073,4 +5073,112 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictAuditLoadError => 'Denetim izi yüklenemedi.';
+
+  @override
+  String get conflictNotifyTitle => 'Ortak bildirimleri';
+
+  @override
+  String get conflictNotifySubtitle =>
+      'Yüksek riskli uyum gereklilikleri, kritik dava gelişmeleri ve büro operasyonları için uyarıları yapılandırın.';
+
+  @override
+  String get conflictNotifyQuiet => 'Genel sessiz mod';
+
+  @override
+  String get conflictNotifyQuietBody =>
+      'Tüm büro cihazlarında kritik olmayan tüm uyarıları hemen susturun.';
+
+  @override
+  String get conflictNotifyGroupCompliance => 'Kritik uyum';
+
+  @override
+  String get conflictNotifyGroupCase => 'Dava istihbaratı';
+
+  @override
+  String get conflictNotifyGroupPractice => 'Büro yönetimi';
+
+  @override
+  String get conflictNotifyConflictAlerts => 'Çatışma uyarıları';
+
+  @override
+  String get conflictNotifyConflictAlertsBody =>
+      'Firma veritabanında yeni potansiyel müvekkil çatışmaları tespit edildiğinde gerçek zamanlı uyarılar.';
+
+  @override
+  String get conflictNotifyWallBreaches => 'Etik duvar ihlalleri';
+
+  @override
+  String get conflictNotifyWallBreachesBody =>
+      'Korumalı dava dosyalarına yetkisiz erişim girişimlerinde anında bildirim.';
+
+  @override
+  String get conflictNotifyStatutoryUpdates => 'Mevzuat güncellemeleri';
+
+  @override
+  String get conflictNotifyStatutoryUpdatesBody =>
+      'Aktif yargı bölgelerini etkileyen yasal değişikliklerin özeti.';
+
+  @override
+  String get conflictNotifyNewFilings => 'Yeni başvurular';
+
+  @override
+  String get conflictNotifyNewFilingsBody =>
+      'Karşı taraf dilekçeleri ve keşif başvuruları için uyarılar.';
+
+  @override
+  String get conflictNotifyCourtRulings => 'Mahkeme kararları';
+
+  @override
+  String get conflictNotifyCourtRulingsBody =>
+      'Yönetilen davalarda verilen yargı kararları ve emirler.';
+
+  @override
+  String get conflictNotifyDepositions => 'İfade uyarıları';
+
+  @override
+  String get conflictNotifyDepositionsBody =>
+      'Planlanan tanıklıkların ve tamamlanan ifade tutanaklarının özetleri.';
+
+  @override
+  String get conflictNotifyBilling => 'Faturalama kilometre taşları';
+
+  @override
+  String get conflictNotifyBillingBody =>
+      'Emanet hesap eşikleri ve avans tükenmesi için bildirimler.';
+
+  @override
+  String get conflictNotifyInvoices => 'Fatura onayları';
+
+  @override
+  String get conflictNotifyInvoicesBody =>
+      'Ortak ve tedarikçi faturaları için bekleyen ortak onayı gereksinimleri.';
+
+  @override
+  String get conflictNotifyReferrals => 'Yönlendirme talepleri';
+
+  @override
+  String get conflictNotifyReferralsBody =>
+      'Mevcut ağ ortaklarından gelen yeni potansiyel dosyalarla ilgili bildirimler.';
+
+  @override
+  String get conflictNotifyImmediate => 'Anında';
+
+  @override
+  String get conflictNotifyDailyDigest => 'Günlük özet';
+
+  @override
+  String get conflictNotifyWeekly => 'Haftalık';
+
+  @override
+  String get conflictNotifySave => 'Tercihleri kaydet';
+
+  @override
+  String get conflictNotifyReset => 'Firma varsayılanlarına dön';
+
+  @override
+  String get conflictNotifyDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictNotifyLoadError => 'Bildirim ayarları yüklenemedi.';
 }

@@ -5084,4 +5084,113 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conflictAuditLoadError => 'The audit trail could not be loaded.';
+
+  @override
+  String get conflictNotifyTitle => 'Partner notifications';
+
+  @override
+  String get conflictNotifySubtitle =>
+      'Configure alerts for high-stakes compliance mandates, crucial case developments, and practice operations management.';
+
+  @override
+  String get conflictNotifyQuiet => 'Global quiet mode';
+
+  @override
+  String get conflictNotifyQuietBody =>
+      'Silence all non-critical alerts across all practice devices immediately.';
+
+  @override
+  String get conflictNotifyGroupCompliance => 'Critical compliance';
+
+  @override
+  String get conflictNotifyGroupCase => 'Case intelligence';
+
+  @override
+  String get conflictNotifyGroupPractice => 'Practice management';
+
+  @override
+  String get conflictNotifyConflictAlerts => 'Conflict alerts';
+
+  @override
+  String get conflictNotifyConflictAlertsBody =>
+      'Real-time alerts when new potential client conflicts are detected within the firm database.';
+
+  @override
+  String get conflictNotifyWallBreaches => 'Ethical wall breaches';
+
+  @override
+  String get conflictNotifyWallBreachesBody =>
+      'Instant notification of any unauthorized attempts to access protected case files.';
+
+  @override
+  String get conflictNotifyStatutoryUpdates => 'Statutory updates';
+
+  @override
+  String get conflictNotifyStatutoryUpdatesBody =>
+      'Summary of legislative changes affecting active practice jurisdictions.';
+
+  @override
+  String get conflictNotifyNewFilings => 'New filings';
+
+  @override
+  String get conflictNotifyNewFilingsBody =>
+      'Alerts for adversarial motions and discovery filings.';
+
+  @override
+  String get conflictNotifyCourtRulings => 'Court rulings';
+
+  @override
+  String get conflictNotifyCourtRulingsBody =>
+      'Judicial decisions and orders issued in managed cases.';
+
+  @override
+  String get conflictNotifyDepositions => 'Deposition alerts';
+
+  @override
+  String get conflictNotifyDepositionsBody =>
+      'Summaries of scheduled testimonies and completed deposition transcripts.';
+
+  @override
+  String get conflictNotifyBilling => 'Billing milestones';
+
+  @override
+  String get conflictNotifyBillingBody =>
+      'Notifications for trust account thresholds and retainer exhaustion.';
+
+  @override
+  String get conflictNotifyInvoices => 'Invoice approvals';
+
+  @override
+  String get conflictNotifyInvoicesBody =>
+      'Pending partner sign-off requirements for associate and vendor invoices.';
+
+  @override
+  String get conflictNotifyReferrals => 'Referral inquiries';
+
+  @override
+  String get conflictNotifyReferralsBody =>
+      'Notifications regarding new potential matters from existing network partners.';
+
+  @override
+  String get conflictNotifyImmediate => 'Immediate';
+
+  @override
+  String get conflictNotifyDailyDigest => 'Daily digest';
+
+  @override
+  String get conflictNotifyWeekly => 'Weekly';
+
+  @override
+  String get conflictNotifySave => 'Save preferences';
+
+  @override
+  String get conflictNotifyReset => 'Reset to firm defaults';
+
+  @override
+  String get conflictNotifyDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictNotifyLoadError =>
+      'The notification settings could not be loaded.';
 }

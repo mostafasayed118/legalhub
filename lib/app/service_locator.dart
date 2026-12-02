@@ -119,6 +119,7 @@ import 'package:legalhub/features/conflicts/data/fake_ethical_wall_audit_gateway
 import 'package:legalhub/features/conflicts/data/fake_filing_workspace_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_global_compliance_map_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_legal_draft_gateway.dart';
+import 'package:legalhub/features/conflicts/data/fake_partner_notification_settings_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_regulatory_filings_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_resolution_dashboard_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_risk_dashboard_gateway.dart';
@@ -137,6 +138,7 @@ import 'package:legalhub/features/conflicts/domain/ethical_wall_audit.dart';
 import 'package:legalhub/features/conflicts/domain/filing_workspace.dart';
 import 'package:legalhub/features/conflicts/domain/global_compliance_map.dart';
 import 'package:legalhub/features/conflicts/domain/legal_draft.dart';
+import 'package:legalhub/features/conflicts/domain/partner_notification_settings.dart';
 import 'package:legalhub/features/conflicts/domain/regulatory_filings.dart';
 import 'package:legalhub/features/conflicts/domain/risk_dashboard.dart';
 import 'package:legalhub/features/conflicts/domain/shared_case.dart';
