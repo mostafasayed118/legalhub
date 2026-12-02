@@ -62,13 +62,14 @@ class _ConflictEthicalWallScreenState extends State<ConflictEthicalWallScreen> {
               ],
             ),
             const SizedBox(height: LegalHubTheme.spaceLg),
-            Row(
+            Wrap(
+              spacing: LegalHubTheme.spaceSm,
+              runSpacing: LegalHubTheme.spaceXs,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: <Widget>[
-                Expanded(
-                  child: Text(
-                    l10n.conflictWallScope,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                Text(
+                  l10n.conflictWallScope,
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
                 LabelChip(
                   label: l10n.conflictWallAdminOverride,

@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_ethical_wall_screen.dart';
+import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/pump_app.dart';
@@ -106,6 +108,75 @@ void main() {
 
       expect(find.text('Deploy ethical wall?'), findsNothing);
       expect(find.text('Configure information barrier'), findsOneWidget);
+    });
+
+    testWidgets('the scope header survives 320dp at text scale 2.0', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        home: const ConflictEthicalWallScreen(),
+        size: const Size(320, 2400),
+        textScale: 2.0,
+      );
+
+      expect(find.text('Define barrier scope'), findsOneWidget);
+      expect(find.text('Administrative override req.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('confirming the deploy pops back with the deployed note', (
+      tester,
+    ) async {
+      final GoRouter router = GoRouter(
+        routes: <RouteBase>[
+          GoRoute(
+            path: '/',
+            builder: (BuildContext context, GoRouterState state) => Scaffold(
+              body: Center(
+                child: Builder(
+                  builder: (BuildContext context) => TextButton(
+                    onPressed: () => context.push('/wall'),
+                    child: const Text('open'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/wall',
+            builder: (BuildContext context, GoRouterState state) =>
+                const ConflictEthicalWallScreen(),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      tester.view.physicalSize = const Size(800, 2400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp.router(
+          routerConfig: router,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Acknowledge & deploy'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text('Deploy'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Ethical wall deployed (demo).'), findsOneWidget);
+      expect(find.text('Configure information barrier'), findsNothing);
     });
   });
 }
