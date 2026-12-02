@@ -4995,4 +4995,82 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictPortfolioLoadError => 'Dava portföyü yüklenemedi.';
+
+  @override
+  String get conflictAuditTitle => 'Uyum denetim izi';
+
+  @override
+  String get conflictAuditQuote =>
+      'Tüm çıkar çatışması kararlarının ve feragat protokollerinin titiz ve şeffaf kaydını tutmak, firmanın en yüksek düzenleyici standartlara uyumunu sağlar.';
+
+  @override
+  String get conflictAuditQuoteSource =>
+      '— Hukuki Operasyon El Kitabı, Bölüm 4.2';
+
+  @override
+  String get conflictAuditExport => 'PDF dışa aktar';
+
+  @override
+  String get conflictAuditEvents => 'Toplam olay (24s)';
+
+  @override
+  String get conflictAuditWaivers => 'Feragat onayları';
+
+  @override
+  String get conflictAuditFlagged => 'İşaretli çatışmalar';
+
+  @override
+  String get conflictAuditOverrides => 'Sistem geçersiz kılmaları';
+
+  @override
+  String get conflictAuditAll => 'Tümü';
+
+  @override
+  String get conflictAuditVerified => 'Doğrulandı';
+
+  @override
+  String get conflictAuditFlaggedStatus => 'İşaretlendi';
+
+  @override
+  String get conflictAuditOverridden => 'Geçersiz kılındı';
+
+  @override
+  String get conflictAuditEmpty => 'Bu durumla eşleşen kayıt yok.';
+
+  @override
+  String conflictAuditShowing(int total) {
+    return '$total kayıttan 4 tanesi gösteriliyor';
+  }
+
+  @override
+  String get conflictAuditSpotlight => 'Dürüstlük odağı';
+
+  @override
+  String get conflictAuditSystemStatus => 'Tüm düğümler çalışıyor';
+
+  @override
+  String get conflictAuditSync => 'Son eşitleme: 3 dakika önce';
+
+  @override
+  String get conflictAuditIso => 'ISO 27001';
+
+  @override
+  String get conflictAuditNotice =>
+      'Bu denetim günlüğü değiştirilemez ve FINRA Kural 3110 ile SEC Kural 17a-4 uyarınca oluşturulur. Tüm zaman damgaları veritabanı kaydı anında alınır.';
+
+  @override
+  String get conflictAuditMatter => 'Dosya';
+
+  @override
+  String get conflictAuditImmutable => 'Bu kayıt değiştirilemez.';
+
+  @override
+  String get conflictAuditDetails => 'Kayıt ayrıntıları';
+
+  @override
+  String get conflictAuditDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictAuditLoadError => 'Denetim izi yüklenemedi.';
 }

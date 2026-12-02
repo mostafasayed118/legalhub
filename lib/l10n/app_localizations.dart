@@ -9017,6 +9017,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The case portfolio could not be loaded.'**
   String get conflictPortfolioLoadError;
+
+  /// No description provided for @conflictAuditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compliance audit trail'**
+  String get conflictAuditTitle;
+
+  /// No description provided for @conflictAuditQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintaining a rigorous, transparent record of all conflict determinations and waiver protocols ensures the firm\'s adherence to the highest regulatory standards.'**
+  String get conflictAuditQuote;
+
+  /// No description provided for @conflictAuditQuoteSource.
+  ///
+  /// In en, this message translates to:
+  /// **'— Legal Operations Manual, Sec. 4.2'**
+  String get conflictAuditQuoteSource;
+
+  /// No description provided for @conflictAuditExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get conflictAuditExport;
+
+  /// No description provided for @conflictAuditEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Total events (24h)'**
+  String get conflictAuditEvents;
+
+  /// No description provided for @conflictAuditWaivers.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiver approvals'**
+  String get conflictAuditWaivers;
+
+  /// No description provided for @conflictAuditFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged conflicts'**
+  String get conflictAuditFlagged;
+
+  /// No description provided for @conflictAuditOverrides.
+  ///
+  /// In en, this message translates to:
+  /// **'System overrides'**
+  String get conflictAuditOverrides;
+
+  /// No description provided for @conflictAuditAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get conflictAuditAll;
+
+  /// No description provided for @conflictAuditVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get conflictAuditVerified;
+
+  /// No description provided for @conflictAuditFlaggedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged'**
+  String get conflictAuditFlaggedStatus;
+
+  /// No description provided for @conflictAuditOverridden.
+  ///
+  /// In en, this message translates to:
+  /// **'Overridden'**
+  String get conflictAuditOverridden;
+
+  /// No description provided for @conflictAuditEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries match this status.'**
+  String get conflictAuditEmpty;
+
+  /// No description provided for @conflictAuditShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing 4 of {total} entries'**
+  String conflictAuditShowing(int total);
+
+  /// No description provided for @conflictAuditSpotlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Integrity spotlight'**
+  String get conflictAuditSpotlight;
+
+  /// No description provided for @conflictAuditSystemStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'All nodes operational'**
+  String get conflictAuditSystemStatus;
+
+  /// No description provided for @conflictAuditSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synchronized: 3 minutes ago'**
+  String get conflictAuditSync;
+
+  /// No description provided for @conflictAuditIso.
+  ///
+  /// In en, this message translates to:
+  /// **'ISO 27001'**
+  String get conflictAuditIso;
+
+  /// No description provided for @conflictAuditNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This audit log is immutable and generated in accordance with FINRA Rule 3110 and SEC Rule 17a-4. All timestamps are captured at the point of database commitment.'**
+  String get conflictAuditNotice;
+
+  /// No description provided for @conflictAuditMatter.
+  ///
+  /// In en, this message translates to:
+  /// **'Matter'**
+  String get conflictAuditMatter;
+
+  /// No description provided for @conflictAuditImmutable.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry is immutable and cannot be edited.'**
+  String get conflictAuditImmutable;
+
+  /// No description provided for @conflictAuditDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry details'**
+  String get conflictAuditDetails;
+
+  /// No description provided for @conflictAuditDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get conflictAuditDemo;
+
+  /// No description provided for @conflictAuditLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The audit trail could not be loaded.'**
+  String get conflictAuditLoadError;
 }
 
 class _AppLocalizationsDelegate

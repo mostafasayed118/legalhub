@@ -4957,4 +4957,81 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictPortfolioLoadError => 'تعذّر تحميل محفظة القضايا.';
+
+  @override
+  String get conflictAuditTitle => 'سجل التدقيق الامتثالي';
+
+  @override
+  String get conflictAuditQuote =>
+      'الحفاظ على سجل دقيق وشفاف لكل قرارات التعارض وبروتوكولات التنازل يضمن التزام المكتب بأعلى المعايير التنظيمية.';
+
+  @override
+  String get conflictAuditQuoteSource => '— دليل العمليات القانونية، القسم 4.2';
+
+  @override
+  String get conflictAuditExport => 'تصدير PDF';
+
+  @override
+  String get conflictAuditEvents => 'إجمالي الأحداث (24 ساعة)';
+
+  @override
+  String get conflictAuditWaivers => 'موافقات التنازل';
+
+  @override
+  String get conflictAuditFlagged => 'تعارضات مُعلَّمة';
+
+  @override
+  String get conflictAuditOverrides => 'تجاوزات النظام';
+
+  @override
+  String get conflictAuditAll => 'الكل';
+
+  @override
+  String get conflictAuditVerified => 'مُتحقَّق';
+
+  @override
+  String get conflictAuditFlaggedStatus => 'مُعلَّم';
+
+  @override
+  String get conflictAuditOverridden => 'مُتجاوَز';
+
+  @override
+  String get conflictAuditEmpty => 'لا توجد مدخلات تطابق هذه الحالة.';
+
+  @override
+  String conflictAuditShowing(int total) {
+    return 'عرض 4 من $total مدخل';
+  }
+
+  @override
+  String get conflictAuditSpotlight => 'تسليط الضوء على النزاهة';
+
+  @override
+  String get conflictAuditSystemStatus => 'كل العُقد تعمل';
+
+  @override
+  String get conflictAuditSync => 'آخر مزامنة: منذ 3 دقائق';
+
+  @override
+  String get conflictAuditIso => 'ISO 27001';
+
+  @override
+  String get conflictAuditNotice =>
+      'سجل التدقيق هذا غير قابل للتعديل ويُنشأ وفقًا لقاعدة FINRA 3110 وقاعدة SEC 17a-4. تُسجَّل كل الطوابع الزمنية عند لحظة تثبيت قاعدة البيانات.';
+
+  @override
+  String get conflictAuditMatter => 'الملف';
+
+  @override
+  String get conflictAuditImmutable => 'هذا المدخل غير قابل للتعديل.';
+
+  @override
+  String get conflictAuditDetails => 'تفاصيل المدخل';
+
+  @override
+  String get conflictAuditDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get conflictAuditLoadError => 'تعذّر تحميل سجل التدقيق.';
 }

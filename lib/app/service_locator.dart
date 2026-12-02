@@ -110,6 +110,7 @@ import 'package:legalhub/features/compliance/domain/compliance_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_advanced_analytics_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_case_portfolio_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_citation_manager_gateway.dart';
+import 'package:legalhub/features/conflicts/data/fake_compliance_audit_trail_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_conflict_analytics_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_conflict_executive_summary_gateway.dart';
 import 'package:legalhub/features/conflicts/data/fake_conflict_resolution_gateway.dart';
@@ -126,6 +127,7 @@ import 'package:legalhub/features/conflicts/data/fake_statutory_research_gateway
 import 'package:legalhub/features/conflicts/domain/advanced_analytics.dart';
 import 'package:legalhub/features/conflicts/domain/case_portfolio.dart';
 import 'package:legalhub/features/conflicts/domain/citation_manager.dart';
+import 'package:legalhub/features/conflicts/domain/compliance_audit_trail.dart';
 import 'package:legalhub/features/conflicts/domain/conflict_analytics.dart';
 import 'package:legalhub/features/conflicts/domain/conflict_dashboard.dart';
 import 'package:legalhub/features/conflicts/domain/conflict_executive_summary.dart';

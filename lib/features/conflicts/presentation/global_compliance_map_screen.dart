@@ -122,6 +122,12 @@ class _MapSurface extends StatelessWidget {
                   icon: const Icon(Icons.upload_file_outlined),
                   label: Text(l10n.conflictFilingTitle),
                 ),
+                const SizedBox(height: LegalHubTheme.spaceXs),
+                OutlinedButton.icon(
+                  onPressed: () => context.push(AppRoutes.conflictsAuditTrail),
+                  icon: const Icon(Icons.receipt_long_outlined),
+                  label: Text(l10n.conflictAuditTitle),
+                ),
               ],
             );
           },
