@@ -89,12 +89,12 @@ class _ComplianceAlertsScreenState extends State<ComplianceAlertsScreen> {
         IconButton(
           icon: const Icon(Icons.search),
           tooltip: l10n.conflictsCheckEntry,
-          onPressed: () => context.go(AppRoutes.conflictsCheck),
+          onPressed: () => context.push(AppRoutes.conflictsCheck),
         ),
         IconButton(
           icon: const Icon(Icons.gavel_outlined),
           tooltip: l10n.conflictsNewDisclosure,
-          onPressed: () => context.go(AppRoutes.conflictsDisclose),
+          onPressed: () => context.push(AppRoutes.conflictsDisclose),
         ),
       ],
     );
