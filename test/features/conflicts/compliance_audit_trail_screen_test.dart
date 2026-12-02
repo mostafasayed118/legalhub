@@ -79,6 +79,7 @@ void main() {
         ),
         findsOneWidget,
       );
+      expect(find.text('Matter: M-2023-9941'), findsNWidgets(3));
     });
   });
 }
