@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
+import 'package:legalhub/app/router.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/conflicts/domain/shared_case.dart';
@@ -120,6 +122,13 @@ class _SharedCaseSurface extends StatelessWidget {
                 const SizedBox(height: LegalHubTheme.spaceXs),
                 for (final ActivityEntry entry in workspace.activity)
                   _ActivityRow(entry: entry),
+                const SizedBox(height: LegalHubTheme.spaceMd),
+                OutlinedButton.icon(
+                  onPressed: () =>
+                      context.push(AppRoutes.conflictsCaseDashboard),
+                  icon: const Icon(Icons.dashboard_outlined),
+                  label: Text(l10n.conflictPortfolioTitle),
+                ),
               ],
             );
           },

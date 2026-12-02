@@ -4927,4 +4927,72 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictAdvLoadError => 'Analitik özeti yüklenemedi.';
+
+  @override
+  String get conflictPortfolioTitle => 'Dava yönetimi';
+
+  @override
+  String get conflictPortfolioSubtitle => 'Portföy özeti';
+
+  @override
+  String get conflictPortfolioActive => 'Aktif davalar';
+
+  @override
+  String get conflictPortfolioPending => 'Bekleyen işlemler';
+
+  @override
+  String get conflictPortfolioHearings => 'Yaklaşan duruşmalar';
+
+  @override
+  String get conflictPortfolioTasks => 'Öncelikli görevler';
+
+  @override
+  String get conflictPortfolioViewAll => 'Tümünü gör';
+
+  @override
+  String get conflictPortfolioFilings => 'Son başvurular';
+
+  @override
+  String get conflictPortfolioQuick => 'Hızlı işlemler';
+
+  @override
+  String get conflictPortfolioNewCase => 'Yeni dava';
+
+  @override
+  String get conflictPortfolioUpload => 'Yükle';
+
+  @override
+  String get conflictPortfolioSchedule => 'Toplantı planla';
+
+  @override
+  String get conflictPortfolioLibrary => 'Kütüphane erişimi';
+
+  @override
+  String get conflictPortfolioLibraryBody =>
+      '2,4 milyondan fazla dava emsali ve mevzuatı keşfedin.';
+
+  @override
+  String get conflictPortfolioGoLibrary => 'Kütüphaneye git';
+
+  @override
+  String get conflictPortfolioNextHearing => 'Sonraki duruşma';
+
+  @override
+  String get conflictPortfolioPrepare => 'Belgeleri hazırla';
+
+  @override
+  String get conflictPortfolioUrgent => 'Acil';
+
+  @override
+  String get conflictPortfolioHigh => 'Yüksek';
+
+  @override
+  String get conflictPortfolioMedium => 'Orta';
+
+  @override
+  String get conflictPortfolioDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get conflictPortfolioLoadError => 'Dava portföyü yüklenemedi.';
 }

@@ -105,4 +105,9 @@ void _registerDemoGateways() {
       FakeAdvancedAnalyticsGateway.new,
     );
   }
+  if (!serviceLocator.isRegistered<CasePortfolioGateway>()) {
+    serviceLocator.registerLazySingleton<CasePortfolioGateway>(
+      FakeCasePortfolioGateway.new,
+    );
+  }
 }

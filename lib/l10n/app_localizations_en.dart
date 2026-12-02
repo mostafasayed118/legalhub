@@ -4937,4 +4937,73 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictAdvLoadError =>
       'The analytics overview could not be loaded.';
+
+  @override
+  String get conflictPortfolioTitle => 'Case management';
+
+  @override
+  String get conflictPortfolioSubtitle => 'Portfolio overview';
+
+  @override
+  String get conflictPortfolioActive => 'Active cases';
+
+  @override
+  String get conflictPortfolioPending => 'Pending actions';
+
+  @override
+  String get conflictPortfolioHearings => 'Upcoming hearings';
+
+  @override
+  String get conflictPortfolioTasks => 'Priority tasks';
+
+  @override
+  String get conflictPortfolioViewAll => 'View all';
+
+  @override
+  String get conflictPortfolioFilings => 'Recent filings';
+
+  @override
+  String get conflictPortfolioQuick => 'Quick actions';
+
+  @override
+  String get conflictPortfolioNewCase => 'New case';
+
+  @override
+  String get conflictPortfolioUpload => 'Upload';
+
+  @override
+  String get conflictPortfolioSchedule => 'Schedule meeting';
+
+  @override
+  String get conflictPortfolioLibrary => 'Library access';
+
+  @override
+  String get conflictPortfolioLibraryBody =>
+      'Explore over 2.4 million case precedents and statutes.';
+
+  @override
+  String get conflictPortfolioGoLibrary => 'Go to library';
+
+  @override
+  String get conflictPortfolioNextHearing => 'Next hearing';
+
+  @override
+  String get conflictPortfolioPrepare => 'Prepare documents';
+
+  @override
+  String get conflictPortfolioUrgent => 'Urgent';
+
+  @override
+  String get conflictPortfolioHigh => 'High';
+
+  @override
+  String get conflictPortfolioMedium => 'Medium';
+
+  @override
+  String get conflictPortfolioDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get conflictPortfolioLoadError =>
+      'The case portfolio could not be loaded.';
 }
