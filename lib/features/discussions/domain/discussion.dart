@@ -1,0 +1,135 @@
+import 'package:equatable/equatable.dart';
+
+/// Demo domain for the Stitch "Matter Discussion" surface (Phase 10 §2.2
+/// promotion, 2026-12-03).
+///
+/// Demo-only: the fake gateway serves the fixed synthetic threads and posts
+/// below and nothing here reaches a backend. The shape carries the design's
+/// discussion fields — a matter reference, a last-message preview,
+/// attachments, a cited authority and a review flag — that the live
+/// messaging contracts (`MessageThread`/`Message`) deliberately exclude
+/// (D-MSG1/D-LT1). Keeping them on a separate type is what lets this surface
+/// exist without widening those frozen contracts.
+class DiscussionThread extends Equatable {
+  const DiscussionThread({
+    required this.id,
+    required this.title,
+    required this.matterRef,
+    required this.participants,
+    required this.preview,
+    required this.lastActivityAt,
+  });
+
+  final String id;
+
+  /// Synthetic demo title (R1: never a real case or communication).
+  final String title;
+
+  /// The matter reference as the design renders it (`#2024-082`).
+  final String matterRef;
+
+  /// Demo roster names; the detail header derives its participant count and
+  /// avatar stack from this list only.
+  final List<String> participants;
+
+  /// Last-message excerpt for the list card. Independent of the detail's
+  /// post list (the design's preview is not the transcript's last post).
+  final String preview;
+
+  final DateTime lastActivityAt;
+
+  int get participantCount => participants.length;
+
+  @override
+  List<Object?> get props => <Object?>[
+    id,
+    title,
+    matterRef,
+    participants,
+    preview,
+    lastActivityAt,
+  ];
+}
+
+class DiscussionPost extends Equatable {
+  const DiscussionPost({
+    required this.id,
+    required this.authorName,
+    required this.sentAt,
+    required this.body,
+    this.isOwnPost = false,
+    this.attachments = const <DiscussionAttachment>[],
+    this.citation,
+    this.flagged = false,
+  });
+
+  final String id;
+
+  /// The author's stored display name. Ignored at render time when
+  /// [isOwnPost] is true (the reader's own label is localized there).
+  final String authorName;
+
+  /// True for the reader's own rows; the schema has no identity claim.
+  final bool isOwnPost;
+
+  final DateTime sentAt;
+  final String body;
+  final List<DiscussionAttachment> attachments;
+  final DiscussionCitation? citation;
+
+  /// Renders the design's "Flagged for review" chip.
+  final bool flagged;
+
+  @override
+  List<Object?> get props => <Object?>[
+    id,
+    authorName,
+    isOwnPost,
+    sentAt,
+    body,
+    attachments,
+    citation,
+    flagged,
+  ];
+}
+
+class DiscussionAttachment extends Equatable {
+  const DiscussionAttachment({required this.fileName});
+
+  final String fileName;
+
+  @override
+  List<Object?> get props => <Object?>[fileName];
+}
+
+/// A cited authority rendered as the design's inline quotation card.
+class DiscussionCitation extends Equatable {
+  const DiscussionCitation({
+    required this.label,
+    required this.source,
+    required this.quote,
+  });
+
+  /// The authority's own name (e.g. `SEC Rule 14a-8`) — a reference string,
+  /// never translated.
+  final String label;
+
+  /// The demo resource the authority was drawn from.
+  final String source;
+
+  /// The quoted passage, rendered verbatim.
+  final String quote;
+
+  @override
+  List<Object?> get props => <Object?>[label, source, quote];
+}
+
+class DiscussionThreadDetail extends Equatable {
+  const DiscussionThreadDetail({required this.thread, required this.posts});
+
+  final DiscussionThread thread;
+  final List<DiscussionPost> posts;
+
+  @override
+  List<Object?> get props => <Object?>[thread, posts];
+}

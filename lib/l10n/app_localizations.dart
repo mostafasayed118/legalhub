@@ -9353,6 +9353,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The notification settings could not be loaded.'**
   String get conflictNotifyLoadError;
+
+  /// No description provided for @discussionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discussions'**
+  String get discussionsTitle;
+
+  /// No description provided for @discussionsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New discussion'**
+  String get discussionsNew;
+
+  /// No description provided for @discussionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No discussions yet.'**
+  String get discussionsEmpty;
+
+  /// No description provided for @discussionsError.
+  ///
+  /// In en, this message translates to:
+  /// **'The discussions could not be loaded.'**
+  String get discussionsError;
+
+  /// No description provided for @discussionsLocalOnlyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode — synthetic discussion threads only. Nothing is sent or stored.'**
+  String get discussionsLocalOnlyNote;
+
+  /// No description provided for @discussionsMatterRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Matter {reference}'**
+  String discussionsMatterRef(String reference);
+
+  /// No description provided for @discussionsParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 participant} other{{count} participants}}'**
+  String discussionsParticipants(int count);
+
+  /// No description provided for @discussionsDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only — this action lands with the server slice.'**
+  String get discussionsDemo;
+
+  /// No description provided for @discussionsThreadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discussion'**
+  String get discussionsThreadTitle;
+
+  /// No description provided for @discussionsThreadLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'This discussion could not be loaded.'**
+  String get discussionsThreadLoadError;
+
+  /// No description provided for @discussionsViewFullText.
+  ///
+  /// In en, this message translates to:
+  /// **'View full text'**
+  String get discussionsViewFullText;
+
+  /// No description provided for @discussionsFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged for review'**
+  String get discussionsFlagged;
+
+  /// No description provided for @discussionsComposerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message…'**
+  String get discussionsComposerHint;
+
+  /// No description provided for @discussionsSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get discussionsSend;
+
+  /// No description provided for @discussionsAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a file'**
+  String get discussionsAttach;
+
+  /// No description provided for @discussionsTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag a matter'**
+  String get discussionsTag;
+
+  /// No description provided for @discussionsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get discussionsYou;
+
+  /// No description provided for @discussionsComposerLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode — messages stay in this session.'**
+  String get discussionsComposerLocalNote;
 }
 
 class _AppLocalizationsDelegate

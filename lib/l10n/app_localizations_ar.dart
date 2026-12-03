@@ -5152,4 +5152,74 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conflictNotifyLoadError => 'تعذّر تحميل إعدادات التنبيهات.';
+
+  @override
+  String get discussionsTitle => 'المناقشات';
+
+  @override
+  String get discussionsNew => 'مناقشة جديدة';
+
+  @override
+  String get discussionsEmpty => 'لا توجد مناقشات بعد.';
+
+  @override
+  String get discussionsError => 'تعذّر تحميل المناقشات.';
+
+  @override
+  String get discussionsLocalOnlyNote =>
+      'وضع تجريبي — مناقشات اصطناعية فقط. لا يُرسل أو يُخزَّن أي شيء.';
+
+  @override
+  String discussionsMatterRef(String reference) {
+    return 'الملف $reference';
+  }
+
+  @override
+  String discussionsParticipants(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مشارك',
+      many: '$count مشاركًا',
+      few: '$count مشاركين',
+      two: 'مشاركان',
+      one: 'مشارك واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get discussionsDemo =>
+      'نسخة تجريبية فقط — هذا الإجراء يأتي مع شريحة الخادم.';
+
+  @override
+  String get discussionsThreadTitle => 'مناقشة';
+
+  @override
+  String get discussionsThreadLoadError => 'تعذّر تحميل هذه المناقشة.';
+
+  @override
+  String get discussionsViewFullText => 'عرض النص الكامل';
+
+  @override
+  String get discussionsFlagged => 'محدّد للمراجعة';
+
+  @override
+  String get discussionsComposerHint => 'اكتب رسالة…';
+
+  @override
+  String get discussionsSend => 'إرسال الرسالة';
+
+  @override
+  String get discussionsAttach => 'إرفاق ملف';
+
+  @override
+  String get discussionsTag => 'وسم ملف';
+
+  @override
+  String get discussionsYou => 'أنت';
+
+  @override
+  String get discussionsComposerLocalNote =>
+      'وضع تجريبي — الرسائل تبقى في هذه الجلسة فقط.';
 }

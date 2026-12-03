@@ -5201,4 +5201,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conflictNotifyLoadError =>
       'The notification settings could not be loaded.';
+
+  @override
+  String get discussionsTitle => 'Discussions';
+
+  @override
+  String get discussionsNew => 'New discussion';
+
+  @override
+  String get discussionsEmpty => 'No discussions yet.';
+
+  @override
+  String get discussionsError => 'The discussions could not be loaded.';
+
+  @override
+  String get discussionsLocalOnlyNote =>
+      'Demo mode — synthetic discussion threads only. Nothing is sent or stored.';
+
+  @override
+  String discussionsMatterRef(String reference) {
+    return 'Matter $reference';
+  }
+
+  @override
+  String discussionsParticipants(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count participants',
+      one: '1 participant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get discussionsDemo =>
+      'Demo only — this action lands with the server slice.';
+
+  @override
+  String get discussionsThreadTitle => 'Discussion';
+
+  @override
+  String get discussionsThreadLoadError =>
+      'This discussion could not be loaded.';
+
+  @override
+  String get discussionsViewFullText => 'View full text';
+
+  @override
+  String get discussionsFlagged => 'Flagged for review';
+
+  @override
+  String get discussionsComposerHint => 'Write a message…';
+
+  @override
+  String get discussionsSend => 'Send message';
+
+  @override
+  String get discussionsAttach => 'Attach a file';
+
+  @override
+  String get discussionsTag => 'Tag a matter';
+
+  @override
+  String get discussionsYou => 'You';
+
+  @override
+  String get discussionsComposerLocalNote =>
+      'Demo mode — messages stay in this session.';
 }
