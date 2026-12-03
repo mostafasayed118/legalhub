@@ -1863,5 +1863,37 @@
   "conflictNotifySave": "Save preferences",
   "conflictNotifyReset": "Reset to firm defaults",
   "conflictNotifyDemo": "Demo only — this action lands with the server slice.",
-  "conflictNotifyLoadError": "The notification settings could not be loaded."
+  "conflictNotifyLoadError": "The notification settings could not be loaded.",
+  "discussionsTitle": "Discussions",
+  "discussionsNew": "New discussion",
+  "discussionsEmpty": "No discussions yet.",
+  "discussionsError": "The discussions could not be loaded.",
+  "discussionsLocalOnlyNote": "Demo mode — synthetic discussion threads only. Nothing is sent or stored.",
+  "discussionsMatterRef": "Matter {reference}",
+  "@discussionsMatterRef": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "discussionsParticipants": "{count, plural, =1{1 participant} other{{count} participants}}",
+  "@discussionsParticipants": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discussionsDemo": "Demo only — this action lands with the server slice.",
+  "discussionsThreadTitle": "Discussion",
+  "discussionsThreadLoadError": "This discussion could not be loaded.",
+  "discussionsViewFullText": "View full text",
+  "discussionsFlagged": "Flagged for review",
+  "discussionsComposerHint": "Write a message…",
+  "discussionsSend": "Send message",
+  "discussionsAttach": "Attach a file",
+  "discussionsTag": "Tag a matter",
+  "discussionsYou": "You",
+  "discussionsComposerLocalNote": "Demo mode — messages stay in this session."
 }

@@ -148,6 +148,8 @@ import 'package:legalhub/features/discovery/data/fake_attorney_gateway.dart';
 import 'package:legalhub/features/discovery/data/supabase_attorney_gateway.dart';
 import 'package:legalhub/features/discovery/domain/attorney_admin_gateway.dart';
 import 'package:legalhub/features/discovery/domain/attorney_gateway.dart';
+import 'package:legalhub/features/discussions/data/fake_discussion_gateway.dart';
+import 'package:legalhub/features/discussions/domain/discussion_gateway.dart';
 import 'package:legalhub/features/documents/data/fake_document_gateway.dart';
 import 'package:legalhub/features/documents/domain/document_gateway.dart';
 import 'package:legalhub/features/library/data/fake_library_gateway.dart';

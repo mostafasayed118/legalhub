@@ -46,6 +46,8 @@ import 'package:legalhub/features/conflicts/presentation/shared_case_screen.dart
 import 'package:legalhub/features/conflicts/presentation/statutory_research_screen.dart';
 import 'package:legalhub/features/discovery/presentation/attorney_profile_screen.dart';
 import 'package:legalhub/features/discovery/presentation/attorney_search_screen.dart';
+import 'package:legalhub/features/discussions/presentation/discussion_list_screen.dart';
+import 'package:legalhub/features/discussions/presentation/discussion_thread_screen.dart';
 import 'package:legalhub/features/documents/presentation/document_details_screen.dart';
 import 'package:legalhub/features/documents/presentation/document_list_screen.dart';
 import 'package:legalhub/features/home/presentation/home_screen.dart';
@@ -119,6 +121,10 @@ class AppRoutes {
   static const String documentDetails = '/vault/:documentId';
   static const String messages = '/messages';
   static const String messageThreadDetail = '/messages/:threadId';
+
+  /// The demo Matter Discussion surface (Phase 10 §2.2 promotion).
+  static const String discussions = '/discussions';
+  static const String discussionThread = '/discussions/:threadId';
   static const String invoices = '/invoices';
   static String invoiceDetail(String invoiceId) => '/invoices/$invoiceId';
   static const String invoiceDetails = '/invoices/:invoiceId';
@@ -186,6 +192,12 @@ class AppRoutes {
   /// D-RT5/Q3, the title is already client-side so no embed is needed).
   static String messageThreadDetailFor(String threadId) =>
       '/messages/$threadId';
+
+  /// The demo discussion transcript route for one synthetic thread
+  /// (path-param substitution; the tapped row's title travels as the route
+  /// `extra`, same contract as the messaging detail).
+  static String discussionThreadFor(String threadId) =>
+      '/discussions/$threadId';
 
   /// The search route with its `q` query param (URL-encoded; `?q=` never
   /// carries real data — local-only demo queries, D-S5).
@@ -398,6 +410,33 @@ GoRouter createAppRouter(
       path: AppRoutes.conflictsPartnerNotifications,
       builder: (BuildContext context, GoRouterState state) =>
           const PartnerNotificationSettingsScreen(),
+    ),
+    // The demo Matter Discussion surface (Phase 10 §2.2 promotion). Route-only
+    // like the W1–W5 demo surfaces; the list opens a transcript and a deep
+    // link resolves the same way (the tapped title rides the `extra`).
+    GoRoute(
+      path: AppRoutes.discussions,
+      builder: (BuildContext context, GoRouterState state) =>
+          const DiscussionListScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.discussionThread,
+      builder: (BuildContext context, GoRouterState state) {
+        final Object? extra = state.extra;
+        final String threadId = state.pathParameters['threadId'] ?? '';
+        // Expanded windows render the discussion list + this transcript side
+        // by side; a deep link keeps the URL and gains the master list.
+        if (MediaQuery.sizeOf(context).width >= AppBreakpoints.expanded) {
+          return DiscussionListScreen(
+            initialSelectedThreadId: threadId,
+            initialSelectedThreadTitle: extra is String ? extra : null,
+          );
+        }
+        return DiscussionThreadScreen(
+          threadId: threadId,
+          threadTitle: extra is String ? extra : null,
+        );
+      },
     ),
     ShellRoute(
       builder: (BuildContext context, GoRouterState state, Widget child) =>

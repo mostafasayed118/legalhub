@@ -120,4 +120,11 @@ void _registerDemoGateways() {
       FakePartnerNotificationSettingsGateway.new,
     );
   }
+  // The demo Matter Discussion surface (Phase 10 §2.2 promotion): read-only
+  // fakes only, no server surface and no env flip.
+  if (!serviceLocator.isRegistered<DiscussionGateway>()) {
+    serviceLocator.registerLazySingleton<DiscussionGateway>(
+      FakeDiscussionGateway.new,
+    );
+  }
 }

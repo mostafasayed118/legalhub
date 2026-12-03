@@ -5189,4 +5189,71 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conflictNotifyLoadError => 'Bildirim ayarları yüklenemedi.';
+
+  @override
+  String get discussionsTitle => 'Tartışmalar';
+
+  @override
+  String get discussionsNew => 'Yeni tartışma';
+
+  @override
+  String get discussionsEmpty => 'Henüz tartışma yok.';
+
+  @override
+  String get discussionsError => 'Tartışmalar yüklenemedi.';
+
+  @override
+  String get discussionsLocalOnlyNote =>
+      'Demo modu — yalnızca sentetik tartışma verileri. Hiçbir şey gönderilmez veya saklanmaz.';
+
+  @override
+  String discussionsMatterRef(String reference) {
+    return 'Dosya $reference';
+  }
+
+  @override
+  String discussionsParticipants(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count katılımcı',
+      one: '1 katılımcı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get discussionsDemo =>
+      'Yalnızca demo — bu işlem sunucu dilimiyle gelir.';
+
+  @override
+  String get discussionsThreadTitle => 'Tartışma';
+
+  @override
+  String get discussionsThreadLoadError => 'Bu tartışma yüklenemedi.';
+
+  @override
+  String get discussionsViewFullText => 'Tam metni görüntüle';
+
+  @override
+  String get discussionsFlagged => 'İnceleme için işaretlendi';
+
+  @override
+  String get discussionsComposerHint => 'Bir mesaj yazın…';
+
+  @override
+  String get discussionsSend => 'Mesaj gönder';
+
+  @override
+  String get discussionsAttach => 'Dosya ekle';
+
+  @override
+  String get discussionsTag => 'Dosyaya etiket ekle';
+
+  @override
+  String get discussionsYou => 'Siz';
+
+  @override
+  String get discussionsComposerLocalNote =>
+      'Demo modu — mesajlar yalnızca bu oturumda kalır.';
 }
