@@ -88,46 +88,50 @@ class _DashboardSurface extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: LegalHubTheme.spaceMd),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictDashboardActiveConflicts,
-                        value: dashboard.kpis.activeConflicts.toString(),
-                        caption: '+${dashboard.kpis.activeDelta}',
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictDashboardActiveConflicts,
+                          value: dashboard.kpis.activeConflicts.toString(),
+                          caption: '+${dashboard.kpis.activeDelta}',
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: LegalHubTheme.spaceSm),
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictDashboardPendingWaivers,
-                        value: dashboard.kpis.pendingWaivers.toString(),
-                        caption: l10n.conflictDashboardPendingWaiversBody,
+                      const SizedBox(width: LegalHubTheme.spaceSm),
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictDashboardPendingWaivers,
+                          value: dashboard.kpis.pendingWaivers.toString(),
+                          caption: l10n.conflictDashboardPendingWaiversBody,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 const SizedBox(height: LegalHubTheme.spaceSm),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictDashboardEscalated,
-                        value: dashboard.kpis.escalatedMatters.toString(),
-                        caption: l10n.conflictDashboardEscalatedBody,
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictDashboardEscalated,
+                          value: dashboard.kpis.escalatedMatters.toString(),
+                          caption: l10n.conflictDashboardEscalatedBody,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: LegalHubTheme.spaceSm),
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictDashboardClearedToday,
-                        value: dashboard.kpis.clearedToday.toString(),
-                        caption: '+${dashboard.kpis.clearedDeltaPercent}%',
+                      const SizedBox(width: LegalHubTheme.spaceSm),
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictDashboardClearedToday,
+                          value: dashboard.kpis.clearedToday.toString(),
+                          caption: '+${dashboard.kpis.clearedDeltaPercent}%',
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 const SizedBox(height: LegalHubTheme.spaceLg),
                 Row(
@@ -262,7 +266,7 @@ class _DashboardSurface extends StatelessWidget {
                   style: text.bodySmall,
                 ),
                 Text(
-                  '${item.daysPending} ${l10n.conflictDashboardDaysPending}',
+                  l10n.conflictDashboardDaysPending(item.daysPending),
                   style: text.bodySmall,
                 ),
                 const SizedBox(height: LegalHubTheme.spaceMd),
@@ -372,7 +376,7 @@ class _QueueCard extends StatelessWidget {
           const SizedBox(height: LegalHubTheme.spaceXs),
           Text(
             '${l10n.conflictDashboardMatter} ${item.matterRef} • '
-            '${item.daysPending} ${l10n.conflictDashboardDaysPending}',
+            '${l10n.conflictDashboardDaysPending(item.daysPending)}',
             style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           ),
           const SizedBox(height: LegalHubTheme.spaceXs),

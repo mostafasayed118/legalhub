@@ -61,37 +61,39 @@ class _RiskSurface extends StatelessWidget {
                 LegalHubTheme.marginMobile,
               ),
               children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictRiskKpiWaivers,
-                        value: dashboard.kpis.activeWaivers.toString(),
-                        tone: scheme.secondary,
-                      ),
-                    ),
-                    const SizedBox(width: LegalHubTheme.spaceSm),
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictRiskKpiPending,
-                        value: dashboard.kpis.pendingReviews.toString().padLeft(
-                          2,
-                          '0',
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictRiskKpiWaivers,
+                          value: dashboard.kpis.activeWaivers.toString(),
+                          tone: scheme.secondary,
                         ),
-                        tone: scheme.tertiary,
                       ),
-                    ),
-                    const SizedBox(width: LegalHubTheme.spaceSm),
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictRiskKpiConflicts,
-                        value: dashboard.kpis.directConflicts
-                            .toString()
-                            .padLeft(2, '0'),
-                        tone: scheme.error,
+                      const SizedBox(width: LegalHubTheme.spaceSm),
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictRiskKpiPending,
+                          value: dashboard.kpis.pendingReviews
+                              .toString()
+                              .padLeft(2, '0'),
+                          tone: scheme.tertiary,
+                        ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: LegalHubTheme.spaceSm),
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictRiskKpiConflicts,
+                          value: dashboard.kpis.directConflicts
+                              .toString()
+                              .padLeft(2, '0'),
+                          tone: scheme.error,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: LegalHubTheme.space2xs),
                 Text(
@@ -125,12 +127,32 @@ class _RiskSurface extends StatelessWidget {
                 const SizedBox(height: LegalHubTheme.spaceMd),
                 Text(l10n.conflictRiskPipeline, style: text.titleMedium),
                 const SizedBox(height: LegalHubTheme.spaceSm),
-                Row(
-                  children: <Widget>[
-                    for (final PipelineEntry entry in dashboard.pipeline)
-                      Expanded(child: _PipelineCard(entry: entry)),
-                  ],
-                ),
+                // Two per row: four across a 327dp phone leaves ~56dp of text
+                // box per stage, which broke "Signature" mid-word on device.
+                for (int i = 0; i < dashboard.pipeline.length; i += 2)
+                  Padding(
+                    padding: EdgeInsetsDirectional.only(
+                      top: i == 0 ? 0 : LegalHubTheme.spaceXs,
+                    ),
+                    child: IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          Expanded(
+                            child: _PipelineCard(entry: dashboard.pipeline[i]),
+                          ),
+                          if (i + 1 < dashboard.pipeline.length)
+                            Expanded(
+                              child: _PipelineCard(
+                                entry: dashboard.pipeline[i + 1],
+                              ),
+                            )
+                          else
+                            const Spacer(),
+                        ],
+                      ),
+                    ),
+                  ),
                 const SizedBox(height: LegalHubTheme.spaceMd),
                 _QuoteCard(),
                 const SizedBox(height: LegalHubTheme.spaceLg),

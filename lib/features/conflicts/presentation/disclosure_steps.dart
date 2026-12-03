@@ -161,8 +161,10 @@ class _ProgressChip extends StatelessWidget {
               ),
             ),
           ),
-          if (!done && !active)
+          if (!done && !active) ...<Widget>[
+            const SizedBox(width: LegalHubTheme.space2xs),
             Text('$number', style: Theme.of(context).textTheme.labelSmall),
+          ],
         ],
       ),
     );

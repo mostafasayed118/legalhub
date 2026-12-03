@@ -96,6 +96,27 @@ void main() {
     expect(find.text('Identify Matter'), findsOneWidget);
   });
 
+  testWidgets('step chips separate the label from the step number', (
+    WidgetTester tester,
+  ) async {
+    await open(tester, '/conflicts/disclose');
+
+    final Finder label = find.text('Parties');
+    final Finder number = find.descendant(
+      of: find.ancestor(of: label, matching: find.byType(Row)).first,
+      matching: find.text('2'),
+    );
+    expect(number, findsOneWidget);
+
+    final double gap =
+        tester.getRect(number).left - tester.getRect(label).right;
+    expect(
+      gap,
+      greaterThanOrEqualTo(2.0),
+      reason: 'the chip used to render "Parties2" with no gap',
+    );
+  });
+
   testWidgets('conflict check route opens the search screen', (
     WidgetTester tester,
   ) async {

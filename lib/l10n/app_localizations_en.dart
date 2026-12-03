@@ -3973,7 +3973,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get conflictDashboardMatter => 'Matter';
 
   @override
-  String get conflictDashboardDaysPending => 'days pending';
+  String conflictDashboardDaysPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days pending',
+      one: '1 day pending',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get conflictDashboardReview => 'Review';

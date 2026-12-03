@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/features/conflicts/presentation/risk_dashboard_screen.dart';
@@ -36,6 +37,33 @@ void main() {
       expect(find.text('Monthly Audit Trail Exported'), findsOneWidget);
       expect(find.text('Conflict_Waiver_Merger_Final.pdf'), findsOneWidget);
     });
+
+    testWidgets(
+      'waiver-pipeline stage labels stay on one line at phone width',
+      (tester) async {
+        await pumpApp(
+          tester,
+          home: const RiskDashboardScreen(),
+          size: const Size(400, 2600),
+        );
+
+        for (final String label in <String>[
+          'Drafting',
+          'Legal review',
+          'Signature',
+          'Filed',
+        ]) {
+          final RenderParagraph text = tester.renderObject<RenderParagraph>(
+            find.text(label),
+          );
+          expect(
+            text.size.height,
+            lessThan(text.preferredLineHeight * 1.5),
+            reason: '"$label" must not wrap (the four-across row broke it)',
+          );
+        }
+      },
+    );
 
     testWidgets('Generate report renders the demo note', (tester) async {
       await pumpApp(

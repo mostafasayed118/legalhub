@@ -78,32 +78,35 @@ class _FilingsSurface extends StatelessWidget {
                   label: Text(l10n.conflictFilingsNew),
                 ),
                 const SizedBox(height: LegalHubTheme.spaceMd),
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictFilingsPending,
-                        value: _formatted(filings.pending),
-                        icon: Icons.pending_actions_outlined,
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictFilingsPending,
+                          value: _formatted(filings.pending),
+                          icon: Icons.pending_actions_outlined,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: LegalHubTheme.spaceSm),
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictFilingsActionRequired,
-                        value: _formatted(filings.actionRequired),
-                        icon: Icons.flag_outlined,
+                      const SizedBox(width: LegalHubTheme.spaceSm),
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictFilingsActionRequired,
+                          value: _formatted(filings.actionRequired),
+                          icon: Icons.flag_outlined,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: LegalHubTheme.spaceSm),
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictFilingsCompleted,
-                        value: _formatted(filings.completedMonthly),
-                        icon: Icons.check_circle_outline,
+                      const SizedBox(width: LegalHubTheme.spaceSm),
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictFilingsCompleted,
+                          value: _formatted(filings.completedMonthly),
+                          icon: Icons.check_circle_outline,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 const SizedBox(height: LegalHubTheme.spaceMd),
                 Wrap(

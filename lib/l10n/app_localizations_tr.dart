@@ -3973,7 +3973,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get conflictDashboardMatter => 'Dosya';
 
   @override
-  String get conflictDashboardDaysPending => 'gün bekliyor';
+  String conflictDashboardDaysPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün bekliyor',
+      one: '1 gün bekliyor',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get conflictDashboardReview => 'İncele';

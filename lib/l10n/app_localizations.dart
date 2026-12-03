@@ -7119,8 +7119,8 @@ abstract class AppLocalizations {
   /// No description provided for @conflictDashboardDaysPending.
   ///
   /// In en, this message translates to:
-  /// **'days pending'**
-  String get conflictDashboardDaysPending;
+  /// **'{count, plural, =1{1 day pending} other{{count} days pending}}'**
+  String conflictDashboardDaysPending(int count);
 
   /// No description provided for @conflictDashboardReview.
   ///

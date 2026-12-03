@@ -37,6 +37,49 @@ void main() {
       expect(find.text('2.4 days'), findsOneWidget);
     });
 
+    testWidgets('each pair of KPI cards shares one height', (tester) async {
+      await pumpApp(
+        tester,
+        home: const ConflictResolutionDashboardScreen(),
+        size: const Size(360, 2400),
+      );
+
+      final Finder rows = find.byType(IntrinsicHeight);
+      expect(rows, findsNWidgets(2));
+      for (int i = 0; i < 2; i++) {
+        final Finder cards = find.descendant(
+          of: rows.at(i),
+          matching: find.byType(Expanded),
+        );
+        expect(cards, findsNWidgets(2));
+        final Set<double> heights = <double>{
+          tester.getSize(cards.at(0)).height,
+          tester.getSize(cards.at(1)).height,
+        };
+        expect(
+          heights,
+          hasLength(1),
+          reason: 'pair $i must share one height, got $heights',
+        );
+      }
+    });
+
+    testWidgets('queue rows pluralise the days-pending label', (tester) async {
+      await pumpApp(
+        tester,
+        home: const ConflictResolutionDashboardScreen(),
+        size: const Size(800, 2400),
+      );
+
+      expect(find.textContaining('3 days pending'), findsWidgets);
+      expect(find.textContaining('1 day pending'), findsWidgets);
+      expect(
+        find.textContaining('1 days pending'),
+        findsNothing,
+        reason: 'the singular queue row must not say "1 days pending"',
+      );
+    });
+
     testWidgets('a server-side action renders the demo note', (tester) async {
       await pumpApp(
         tester,
