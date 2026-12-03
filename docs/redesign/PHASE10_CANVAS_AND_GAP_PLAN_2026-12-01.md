@@ -221,7 +221,11 @@ after the device sweep and the phone-width polish wave landed.
 | W5 | 3 parity completions | PRs #48–#50 |
 | Follow-up | device-review fixes, entry-navigation fix, docs truth, phone polish | PRs #51–#55 |
 
-22 new surfaces, matching the 22 W1–W5 entries in §2.3. Every screen is
+22 new routes: one per §2.3 family (19 — light/dark are two designs of the
+same surface, not two routes) plus the three §2.2 partials promoted in W5
+(Case Management Dashboard, platform-wide Compliance Audit Trail, Partner
+Notification Settings). The W1–W5 list is in §3; the device sweep captured
+exactly these 22 plus the two pre-existing conflict routes. Every screen is
 demo-only: fake gateways in the demo composition root, no Supabase table,
 adapter or RPC — §3's data posture held.
 
