@@ -263,7 +263,7 @@ bullet; both stay as written because they recorded the state before this wave.
 | Merge | `1e7ca37` on `main` (merge commit, branch deleted) |
 | Design | light `8793f58258f244aba7ee41c57610307b` ("Matter Discussion"), dark `098547673f094ecbb37c59cc7e41ee66`; Stitch project `17670909757013221834` |
 | Routes | `/discussions`, `/discussions/:threadId` (route-only; no Home entry, no `/messages` AppBar action) |
-| Gates | PR CI run `47150830314` and main CI run `47153955623` on `1e7ca37`: **2,659 tests passed, 12 skipped**; ledger (2,631 declarations), ARB (en = ar = tr = 1,559) and policy (126 checks) gates PASS at the same pins |
+| Gates | PR CI run `47150830314` on `e4487eb` (the PR head): **2,659 tests passed, 12 skipped**; main CI run `47153955623` on `1e7ca37` (the merge commit): success, same count. Ledger (2,631 declarations), ARB (en = ar = tr = 1,559) and policy (126 checks) gates PASS at the same pins |
 | Pins | 2,631 tracked declarations / 2,659 cases; screens 69 → 71 |
 
 **Surface.** `DiscussionListScreen` renders the design's three synthetic
