@@ -247,3 +247,62 @@ adapter or RPC — §3's data posture held.
   `9ee26dc2`, hidden as a duplicate), so it can be scheduled as its own
   wave if the owner wants it.
 
+---
+
+## 7. Matter Discussion promoted (2026-12-03)
+
+**Status: LANDED.** The owner scheduled the last unscheduled design as its own
+wave, and it shipped demo-only — same posture as W1–W5. This section
+supersedes the §2.2 "Matter Discussion" partial row and the §6 "Not built"
+bullet; both stay as written because they recorded the state before this wave.
+
+| Item | Record |
+|---|---|
+| PR | #57 — `feat(discussions): add the Matter Discussion surface` |
+| Commit | `e4487eb` (branch `feat/matter-discussion`) |
+| Merge | `1e7ca37` on `main` (merge commit, branch deleted) |
+| Design | light `8793f58258f244aba7ee41c57610307b` ("Matter Discussion"), dark `098547673f094ecbb37c59cc7e41ee66`; Stitch project `17670909757013221834` |
+| Routes | `/discussions`, `/discussions/:threadId` (route-only; no Home entry, no `/messages` AppBar action) |
+| Gates | PR CI run `47150830314` on `e4487eb` (the PR head): **2,659 tests passed, 12 skipped**; main CI run `47153955623` on `1e7ca37` (the merge commit): success, same count. Ledger (2,631 declarations), ARB (en = ar = tr = 1,559) and policy (126 checks) gates PASS at the same pins |
+| Pins | 2,631 tracked declarations / 2,659 cases; screens 69 → 71 |
+
+**Surface.** `DiscussionListScreen` renders the design's three synthetic
+threads — `MATTER #2024-082` Regulatory Compliance Audit,
+`MATTER #2023-115` M&A Intellectual Property, `MATTER #2024-004` Labor Law
+Litigation — with their previews and activity dates. Expanded windows
+(≥840dp) render a `TwoPane` master/detail that auto-selects the first loaded
+thread once; compact/medium windows push the transcript, and a wide deep link
+opens the two-pane with that thread selected (the `/messages/:threadId`
+pattern). `DiscussionThreadScreen` renders the header (title, matter
+reference, participant count, avatar stack with `+N`), the day divider, the
+three seeded posts (Marcus Vance 10:42 with `Exhibit_A_v2.pdf`; the reader
+10:45 carrying the `SEC Rule 14a-8` citation card; Elena Rodriguez 11:02
+flagged for review), and a composer with attach/tag demo affordances.
+
+**Data posture.** `FakeDiscussionGateway` is registered in
+`_registerDemoGateways` behind the usual `isRegistered` guard — no env flip,
+no Supabase table, adapter or RPC. `DiscussionThread`/`DiscussionPost` are a
+separate demo domain, so the design's fields (preview, attachments, citation,
+flag) exist without widening the frozen `Message`/`MessageThread` contracts.
+The composer appends **locally in `DiscussionThreadCubit`** and never calls a
+gateway: there is no send/edit/upload/citation write path, and reopening a
+thread returns the fake seed. The footer states "Demo mode — messages stay in
+this session" rather than the design's end-to-end-encryption claim, which a
+surface that stores and sends nothing must not make.
+
+**l10n.** 18 new `discussions*` keys in en/ar/tr with English `@` metadata for
+the two parameterised keys and ICU plurals for the participant count (Arabic
+`=1/=2/few/many/other`, Turkish `=1/other`). No existing key changed — unlike
+the W-polish wave, this surface added keys and re-touched none.
+
+**Verification honesty.** There is **no device pass** for this surface. `adb
+devices` reported no attached device and the saved wireless endpoint was
+unreachable during the wave, so the evidence is the 14 new widget/unit tests
+(list, two-pane auto-selection and in-place selection, transcript, local
+composer append, load-error arm) plus the analyze/format/ledger/ARB/policy
+gates — not a capture from a phone. A device sweep can be run when one is
+attached; nothing in the surface blocks it.
+
+**Not built.** Realtime delivery, attachment upload, mention parsing
+(`@`/`#` are rendered as plain text), and end-to-end encryption. Each would
+need a server slice and a write contract; none exists for demo surfaces.
