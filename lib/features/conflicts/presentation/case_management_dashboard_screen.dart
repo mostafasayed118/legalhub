@@ -72,38 +72,41 @@ class _PortfolioSurface extends StatelessWidget {
                 const SizedBox(height: LegalHubTheme.space2xs),
                 Text(portfolio.date, style: text.bodySmall),
                 const SizedBox(height: LegalHubTheme.spaceSm),
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: _CounterCard(
-                        icon: Icons.folder_shared_outlined,
-                        value: '${portfolio.activeCases}',
-                        label: l10n.conflictPortfolioActive,
-                      ),
-                    ),
-                    const SizedBox(width: LegalHubTheme.spaceSm),
-                    Expanded(
-                      child: _CounterCard(
-                        icon: Icons.pending_actions_outlined,
-                        value: portfolio.pendingActions.toString().padLeft(
-                          2,
-                          '0',
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Expanded(
+                        child: _CounterCard(
+                          icon: Icons.folder_shared_outlined,
+                          value: '${portfolio.activeCases}',
+                          label: l10n.conflictPortfolioActive,
                         ),
-                        label: l10n.conflictPortfolioPending,
                       ),
-                    ),
-                    const SizedBox(width: LegalHubTheme.spaceSm),
-                    Expanded(
-                      child: _CounterCard(
-                        icon: Icons.calendar_today_outlined,
-                        value: portfolio.upcomingHearings.toString().padLeft(
-                          2,
-                          '0',
+                      const SizedBox(width: LegalHubTheme.spaceSm),
+                      Expanded(
+                        child: _CounterCard(
+                          icon: Icons.pending_actions_outlined,
+                          value: portfolio.pendingActions.toString().padLeft(
+                            2,
+                            '0',
+                          ),
+                          label: l10n.conflictPortfolioPending,
                         ),
-                        label: l10n.conflictPortfolioHearings,
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: LegalHubTheme.spaceSm),
+                      Expanded(
+                        child: _CounterCard(
+                          icon: Icons.calendar_today_outlined,
+                          value: portfolio.upcomingHearings.toString().padLeft(
+                            2,
+                            '0',
+                          ),
+                          label: l10n.conflictPortfolioHearings,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: LegalHubTheme.spaceLg),
                 Row(

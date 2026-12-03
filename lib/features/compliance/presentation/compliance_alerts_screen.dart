@@ -84,7 +84,14 @@ class _ComplianceAlertsScreenState extends State<ComplianceAlertsScreen> {
 
   AppBar _buildAppBar(BuildContext context, AppLocalizations l10n) {
     return AppBar(
-      title: Text(l10n.alertsTitle),
+      // Two app-bar actions leave the title ~165dp on a 393dp phone, which
+      // ellipsised "Compliance alerts" on device. Scale it down instead of
+      // truncating so every locale (ar/tr are longer) keeps the full title.
+      title: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(l10n.alertsTitle),
+      ),
       actions: <Widget>[
         IconButton(
           icon: const Icon(Icons.search),

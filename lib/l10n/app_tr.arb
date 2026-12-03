@@ -1947,7 +1947,7 @@
   "conflictDashboardQueue": "Öncelikli çözüm kuyruğu",
   "conflictDashboardViewAll": "Tümünü gör",
   "conflictDashboardMatter": "Dosya",
-  "conflictDashboardDaysPending": "gün bekliyor",
+  "conflictDashboardDaysPending": "{count, plural, =1{1 gün bekliyor} other{{count} gün bekliyor}}",
   "conflictDashboardReview": "İncele",
   "conflictDashboardRiskHigh": "Yüksek risk",
   "conflictDashboardRiskMedium": "Orta risk",

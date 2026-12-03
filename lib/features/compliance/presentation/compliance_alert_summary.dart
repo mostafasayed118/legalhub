@@ -31,29 +31,34 @@ class _AlertsSummary extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: _AlertStatCard(
-                label: l10n.conflictsSummaryHighOpen,
-                value: highOpen,
+        // IntrinsicHeight + stretch keeps the three cards the same height
+        // when one label wraps to two lines and another does not.
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Expanded(
+                child: _AlertStatCard(
+                  label: l10n.conflictsSummaryHighOpen,
+                  value: highOpen,
+                ),
               ),
-            ),
-            const SizedBox(width: LegalHubTheme.spaceSm),
-            Expanded(
-              child: _AlertStatCard(
-                label: l10n.conflictsSummaryInvestigations,
-                value: acknowledged,
+              const SizedBox(width: LegalHubTheme.spaceSm),
+              Expanded(
+                child: _AlertStatCard(
+                  label: l10n.conflictsSummaryInvestigations,
+                  value: acknowledged,
+                ),
               ),
-            ),
-            const SizedBox(width: LegalHubTheme.spaceSm),
-            Expanded(
-              child: _AlertStatCard(
-                label: l10n.conflictsSummaryCleared,
-                value: cleared,
+              const SizedBox(width: LegalHubTheme.spaceSm),
+              Expanded(
+                child: _AlertStatCard(
+                  label: l10n.conflictsSummaryCleared,
+                  value: cleared,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: LegalHubTheme.spaceMd),
       ],

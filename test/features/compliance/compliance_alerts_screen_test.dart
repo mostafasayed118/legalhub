@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/app/active_org_store.dart';
 import 'package:legalhub/app/service_locator.dart';
@@ -30,6 +31,45 @@ void main() {
       expect(find.text('High · Acknowledged'), findsOneWidget);
       expect(find.text('Critical · Open'), findsOneWidget);
       expect(find.text('Low · Resolved'), findsOneWidget);
+    });
+
+    testWidgets('the app-bar title is not ellipsised on a phone-width screen', (
+      tester,
+    ) async {
+      await pumpAlerts(tester, size: const Size(360, 800), pushed: true);
+      await tester.tap(find.text('open alerts'));
+      await tester.pumpAndSettle();
+
+      final RenderParagraph title = tester.renderObject<RenderParagraph>(
+        find.text('Compliance alerts'),
+      );
+      expect(
+        title.didExceedMaxLines,
+        isFalse,
+        reason:
+            'a back arrow plus two actions leave the title ~165dp on a '
+            'phone; it must scale down, not become "Compliance ale…"',
+      );
+    });
+
+    testWidgets('the summary cards share one height on a phone', (
+      tester,
+    ) async {
+      await pumpAlerts(tester, size: const Size(360, 2400));
+
+      final Finder cards = find.descendant(
+        of: find.byType(IntrinsicHeight).first,
+        matching: find.byType(Expanded),
+      );
+      expect(cards, findsNWidgets(3));
+      final Set<double> heights = <double>{
+        for (int i = 0; i < 3; i++) tester.getSize(cards.at(i)).height,
+      };
+      expect(
+        heights,
+        hasLength(1),
+        reason: 'a wrapped label must not leave one card shorter: $heights',
+      );
     });
 
     testWidgets('renders severity as icon + text (never color alone)', (
@@ -404,10 +444,15 @@ Future<void> pumpAlerts(
   bool canManage = false,
   bool configured = false,
   Locale locale = const Locale('en'),
+  Size size = const Size(800, 1600),
+  bool pushed = false,
 }) => pumpApp(
   tester,
   locale: locale,
-  home: ComplianceAlertsScreen(canManage: canManage),
+  size: size,
+  home: pushed
+      ? const _AlertsLauncher()
+      : ComplianceAlertsScreen(canManage: canManage),
   setUp: () async {
     await resetServiceLocator();
     if (gateway != null) {
@@ -540,6 +585,26 @@ class _StubComplianceGateway implements ComplianceAlertsGateway {
       acknowledgedAt: acknowledgedAt ?? row.acknowledgedAt,
       resolvedAt: resolvedAt ?? row.resolvedAt,
       createdAt: row.createdAt,
+    );
+  }
+}
+
+class _AlertsLauncher extends StatelessWidget {
+  const _AlertsLauncher();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: TextButton(
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (BuildContext context) => const ComplianceAlertsScreen(),
+            ),
+          ),
+          child: const Text('open alerts'),
+        ),
+      ),
     );
   }
 }

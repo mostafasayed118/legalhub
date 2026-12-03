@@ -3938,7 +3938,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get conflictDashboardMatter => 'الملف';
 
   @override
-  String get conflictDashboardDaysPending => 'أيام معلّقة';
+  String conflictDashboardDaysPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يومًا معلّقًا',
+      few: '$count أيام معلّقة',
+      two: 'يومان معلّقان',
+      one: 'يوم معلّق',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get conflictDashboardReview => 'مراجعة';

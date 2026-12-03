@@ -88,38 +88,41 @@ class _AnalyticsSurface extends StatelessWidget {
                       cubit.setPeriod(selection.single),
                 ),
                 const SizedBox(height: LegalHubTheme.spaceMd),
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictAdvResolution,
-                        value: l10n.conflictAdvDays(overview.resolutionDays),
-                        delta: overview.resolutionDelta,
-                        icon: Icons.timer_outlined,
-                        good: true,
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictAdvResolution,
+                          value: l10n.conflictAdvDays(overview.resolutionDays),
+                          delta: overview.resolutionDelta,
+                          icon: Icons.timer_outlined,
+                          good: true,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: LegalHubTheme.spaceSm),
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictAdvRealization,
-                        value: overview.realization,
-                        delta: overview.realizationDelta,
-                        icon: Icons.payments_outlined,
-                        good: true,
+                      const SizedBox(width: LegalHubTheme.spaceSm),
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictAdvRealization,
+                          value: overview.realization,
+                          delta: overview.realizationDelta,
+                          icon: Icons.payments_outlined,
+                          good: true,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: LegalHubTheme.spaceSm),
-                    Expanded(
-                      child: _KpiCard(
-                        label: l10n.conflictAdvMatters,
-                        value: _grouped(overview.activeMatters),
-                        delta: l10n.conflictAdvStable,
-                        icon: Icons.work_outline,
-                        good: true,
+                      const SizedBox(width: LegalHubTheme.spaceSm),
+                      Expanded(
+                        child: _KpiCard(
+                          label: l10n.conflictAdvMatters,
+                          value: _grouped(overview.activeMatters),
+                          delta: l10n.conflictAdvStable,
+                          icon: Icons.work_outline,
+                          good: true,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 const SizedBox(height: LegalHubTheme.spaceMd),
                 Container(

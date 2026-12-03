@@ -1470,7 +1470,14 @@
   "conflictDashboardQueue": "Priority resolution queue",
   "conflictDashboardViewAll": "View all",
   "conflictDashboardMatter": "Matter",
-  "conflictDashboardDaysPending": "days pending",
+  "conflictDashboardDaysPending": "{count, plural, =1{1 day pending} other{{count} days pending}}",
+  "@conflictDashboardDaysPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "conflictDashboardReview": "Review",
   "conflictDashboardRiskHigh": "High risk",
   "conflictDashboardRiskMedium": "Medium risk",

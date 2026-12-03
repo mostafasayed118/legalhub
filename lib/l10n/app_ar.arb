@@ -1947,7 +1947,7 @@
   "conflictDashboardQueue": "طابور الحل ذو الأولوية",
   "conflictDashboardViewAll": "عرض الكل",
   "conflictDashboardMatter": "الملف",
-  "conflictDashboardDaysPending": "أيام معلّقة",
+  "conflictDashboardDaysPending": "{count, plural, =1{يوم معلّق} =2{يومان معلّقان} few{{count} أيام معلّقة} other{{count} يومًا معلّقًا}}",
   "conflictDashboardReview": "مراجعة",
   "conflictDashboardRiskHigh": "خطورة عالية",
   "conflictDashboardRiskMedium": "خطورة متوسطة",
