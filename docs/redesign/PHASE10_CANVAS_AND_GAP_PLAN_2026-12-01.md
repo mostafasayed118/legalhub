@@ -204,3 +204,46 @@ Compliance Audit Trail, Partner Notification Settings (org-level).
 - Label every instance with its screen title.
 - Reference/exploration screens live in the References row, not among product
   screens.
+
+---
+
+## 6. Close-out (2026-12-03)
+
+**Status: CLOSED.** The owner closed the Phase 10 campaign on 2026-12-03,
+after the device sweep and the phone-width polish wave landed.
+
+| Wave | Surfaces in this plan | Landed |
+|---|---|---|
+| W1 | 11 conflict-governance screens | PRs #29–#39 |
+| W2 | 4 research/drafting screens | PRs #40–#43 |
+| W3 | 3 compliance/filing screens | PRs #44–#46 |
+| W4 | 1 analytics screen | PR #47 |
+| W5 | 3 parity completions | PRs #48–#50 |
+| Follow-up | device-review fixes, entry-navigation fix, docs truth, phone polish | PRs #51–#55 |
+
+22 new routes: one per §2.3 family (19 — light/dark are two designs of the
+same surface, not two routes) plus the three §2.2 partials promoted in W5
+(Case Management Dashboard, platform-wide Compliance Audit Trail, Partner
+Notification Settings). The W1–W5 list is in §3; the device sweep captured
+exactly these 22 plus the two pre-existing conflict routes. Every screen is
+demo-only: fake gateways in the demo composition root, no Supabase table,
+adapter or RPC — §3's data posture held.
+
+- **Device evidence:** `docs/device_e2e_2026-12-02_83664b4.md` — 24 screens
+  mounted on an Infinix X6882 (Android 14), binary-safe captures attributed
+  by OCR, agent visual review, five defects fixed and re-confirmed on the
+  device.
+- **Gates at close** (`main` @ `c6963d7`): CI green — 2,645 tests passed,
+  12 skipped; `verify_ledger.sh` PASS (115 checks, 2,617 declarations);
+  `verify_arb_parity.sh` PASS (en = ar = tr = 1,541);
+  `verify_policy_tests.sh --check` PASS (126 checks).
+- **l10n disclosure:** `conflictDashboardDaysPending` is an existing key
+  whose value changed in all three locales (bare noun → ICU plural carrying
+  `{count}`; the English `@` metadata block was added). No key was added to
+  ar/tr, none removed, and no other value changed.
+- **Not built:** "Matter Discussion" (§2.2) stays a partial. The app ships
+  thread detail plus the workspace section, not the design's discussion
+  surface; it was never in W1–W5. The design exists (light `098547`, dark
+  `9ee26dc2`, hidden as a duplicate), so it can be scheduled as its own
+  wave if the owner wants it.
+
