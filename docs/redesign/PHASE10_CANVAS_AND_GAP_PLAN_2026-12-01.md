@@ -315,3 +315,75 @@ the messaging thread) are recorded in
 `docs/device_e2e_2026-12-04_7d64b2b.md`. The "Verification honesty" paragraph
 above is the point-in-time 2026-12-03 record and is unchanged; the device gap
 it describes is now closed.
+
+---
+
+## 8. Matter Discussion on the messaging seam — W1 (2026-12-04)
+
+**Status: LANDED.** The owner approved promoting the surface off the demo fake
+as W1 of a three-wave plan (W1 promotion + composer IME fix, W2 attachments,
+W3 mentions), with end-to-end encryption parked. This section supersedes the
+§7 "Data posture" and "Not built" paragraphs as statements of the **current**
+state; both stay as written because they recorded the 2026-12-03 demo posture.
+
+| Item | Record |
+|---|---|
+| PR | #60 — `feat(discussions): promote Matter Discussion onto the messaging seam (W1)` |
+| Commit | `c530fec` (branch `feat/w1-discussions-messaging`; 21 files, +1,483/−208) |
+| Merge | `4b5728c` on `main` (merge commit, branch deleted) |
+| PR CI | run `47308999757` on `c530fec`: `format + analyze + test` pass (6m36s), `release bundle + debug APK ABI` pass (6m11s; the release AAB step is owner-gated on missing `SUPABASE_URL`/`SUPABASE_ANON_KEY` secrets and skipped, the debug APK ABI guard ran) |
+| Main CI | run `47320012994` on `4b5728c`: success, both jobs (`format + analyze + test` 6m22s, `release bundle + debug APK ABI` 5m41s) |
+| Gates | Local: analyze 0, format 0 changed, ledger PASS (115), ARB PASS (en = ar = tr = 1,559), policy PASS (126 checks) |
+| Suite | **2,678 passed / 12 skipped**; 2,650 tracked declarations; pins updated at `README.md:36` and `docs/DEEP_DIVE.md` (~125, ~478–481) |
+
+**Wiring.** `SupabaseDiscussionGateway` (`lib/data/discussions/`) implements
+the unchanged `DiscussionGateway` seam by delegating to the existing
+`MessageGateway` (`fetchThreads`, `fetchMessages`, `sendMessage`,
+`watchMessages`) and mapping `MessageThread`/`Message` →
+`DiscussionThread`/`DiscussionPost`. The seam registration moved out of
+`_registerDemoGateways` into the usual env flip in
+`service_locator_features.dart`: the fake when the backend is local-only,
+`SupabaseDiscussionGateway(serviceLocator<MessageGateway>())` otherwise.
+There is no new table, adapter or RPC — the surface rides the messaging
+contract that already exists.
+
+**Write and live path.** `DiscussionThreadCubit` now sends through the
+gateway (trim, 2,000-character guard mirroring the `send_message` RPC, inline
+`sendError` state, draft kept on failure and cleared on success) and
+subscribes to `watchPosts` while the thread is open: events dedupe by post id,
+the transcript retains 200 rows, and a reconnect backfills through `load`.
+`FakeDiscussionGateway` gained the same in-instance send and a never-emitting
+watch, so both modes exercise one cubit write path.
+
+**Mapping honesty (real rows vs the demo seed).** The messaging schema has no
+author user-id and no preview/citation/flag/attachment columns, so real rows
+map `isOwnPost: false` — the display name from the messaging projection
+renders instead of the localized "You" the fake uses. `preview`, `citation`,
+`flag` and `attachments` are hidden when absent rather than fabricated; the
+composer's demo note appears only when `backendIsLocalOnly`, like the header
+and list notes. The real thread therefore looks slightly leaner than the
+`098547` design, by design.
+
+**IME fix (closes the device finding).** Both compact composers moved out of
+`Scaffold.bottomNavigationBar` and into the body `Column`:
+`discussion_thread_screen.dart` and
+`messaging/presentation/message_thread_detail_surface.dart`. Widget tests pin
+the behaviour by pumping each screen with a non-zero
+`MediaQuery.viewInsets.bottom` and asserting the composer stays above the
+inset; the messaging test was proven red against the old
+`bottomNavigationBar` layout before the fix and green after. The two-pane
+(discussion) and embedded (messaging) branches already used the body column.
+
+**Tests added.** 10 cubit tests (send, guard, live append, dedupe, retention,
+reconnect backfill, close-cancels-subscription), 7 gateway mapping/delegation
+tests, screen tests for send success/failure, the conditional posture note and
+the compact IME layout, plus two service-locator tests (default fake,
+configured flip). No frozen test was edited.
+
+**Still not built.** W2 attachment upload, W3 mention parsing (`@`/`#` still
+render as plain text) and end-to-end encryption — encryption is blocked on
+owner decisions for key management and threat model and is parked as an
+ADR-only item. The surface also remains route-only: no Home entry and no
+`/messages` AppBar action, unchanged from §7. The keyboard fix is proven by
+widget tests, not by a second device capture; a device re-check can ride the
+next attached-device pass.
