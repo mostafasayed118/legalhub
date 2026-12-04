@@ -3,6 +3,7 @@ import 'package:legalhub/core/errors/result.dart';
 
 import '../domain/discussion.dart';
 import '../domain/discussion_gateway.dart';
+import '../domain/discussion_realtime_event.dart';
 
 /// Development-only implementation of the Matter Discussion surface.
 ///
@@ -12,6 +13,11 @@ import '../domain/discussion_gateway.dart';
 /// text are demo copy (R1: nothing here may read as a real case
 /// communication). The demo reader is "You" on the design's second post; the
 /// localized label is applied at render time from [DiscussionPost.isOwnPost].
+///
+/// [sendPost] appends to this instance's local map (never shared static
+/// state) and [watchPosts] is a never-emitting stream, so the promoted
+/// surface's write/live lifecycle works in env-less runs without claiming a
+/// provider. A sent row survives for this fake instance's lifetime only.
 class FakeDiscussionGateway implements DiscussionGateway {
   static final List<DiscussionThread> _threads =
       List<DiscussionThread>.unmodifiable(<DiscussionThread>[
@@ -64,6 +70,37 @@ class FakeDiscussionGateway implements DiscussionGateway {
   Future<Result<List<DiscussionThread>>> fetchThreads() async =>
       Success<List<DiscussionThread>>(_threads);
 
+  /// Instance-local posts sent through [sendPost] (keyed by thread). Kept
+  /// off the static seed so tests and dev runs never share sent state (the
+  /// fake determinism pin).
+  final Map<String, List<DiscussionPost>> _sentByThread =
+      <String, List<DiscussionPost>>{};
+  int _sentSequence = 0;
+
+  @override
+  Future<Result<DiscussionPost>> sendPost(
+    String threadId,
+    String body, {
+    String? authorDisplayName,
+  }) async {
+    // The demo reader is always "You" (the design's own row): the fake has
+    // no backend identity, and the label is what the seeded transcript uses.
+    _sentSequence += 1;
+    final DiscussionPost post = DiscussionPost(
+      id: '$threadId-local-sent-$_sentSequence',
+      authorName: 'You',
+      isOwnPost: true,
+      sentAt: DateTime(2024, 10, 24, 12),
+      body: body,
+    );
+    _sentByThread.putIfAbsent(threadId, () => <DiscussionPost>[]).add(post);
+    return Success<DiscussionPost>(post);
+  }
+
+  @override
+  Stream<DiscussionRealtimeEvent> watchPosts(String threadId) =>
+      const Stream<DiscussionRealtimeEvent>.empty();
+
   @override
   Future<Result<DiscussionThreadDetail>> fetchThread(String threadId) async {
     DiscussionThread? thread;
@@ -82,7 +119,13 @@ class FakeDiscussionGateway implements DiscussionGateway {
       );
     }
     return Success<DiscussionThreadDetail>(
-      DiscussionThreadDetail(thread: thread, posts: _postsFor(thread)),
+      DiscussionThreadDetail(
+        thread: thread,
+        posts: <DiscussionPost>[
+          ..._postsFor(thread),
+          ...?_sentByThread[threadId],
+        ],
+      ),
     );
   }
 

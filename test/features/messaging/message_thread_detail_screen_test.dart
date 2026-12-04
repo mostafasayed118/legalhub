@@ -215,6 +215,25 @@ void main() {
         findsOneWidget,
       );
     });
+
+    testWidgets('the composer stays above the keyboard on a compact surface', (
+      tester,
+    ) async {
+      await pumpDetail(tester);
+      // Simulate the software keyboard (device pass 2026-12-04 finding: a
+      // `bottomNavigationBar` composer stays under the IME).
+      tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpAndSettle();
+
+      final double keyboardTop = tester.view.physicalSize.height - 300;
+      final Finder sendButton = find.ancestor(
+        of: find.byIcon(Icons.send),
+        matching: find.byType(IconButton),
+      );
+      expect(sendButton, findsOneWidget);
+      expect(tester.getBottomRight(sendButton).dy, lessThan(keyboardTop));
+    });
   });
 }
 

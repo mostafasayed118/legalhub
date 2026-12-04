@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
@@ -5,6 +7,7 @@ import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/discussions/data/fake_discussion_gateway.dart';
 import 'package:legalhub/features/discussions/domain/discussion.dart';
 import 'package:legalhub/features/discussions/domain/discussion_gateway.dart';
+import 'package:legalhub/features/discussions/domain/discussion_realtime_event.dart';
 import 'package:legalhub/features/discussions/presentation/discussion_cubit.dart';
 
 void main() {
@@ -54,4 +57,20 @@ class _FailingGateway implements DiscussionGateway {
           userMessage: 'This discussion is not available.',
         ),
       );
+
+  @override
+  Future<Result<DiscussionPost>> sendPost(
+    String threadId,
+    String body, {
+    String? authorDisplayName,
+  }) async => const Failure<DiscussionPost>(
+    AppError(
+      code: 'discussions_unavailable',
+      userMessage: 'The discussion is unavailable.',
+    ),
+  );
+
+  @override
+  Stream<DiscussionRealtimeEvent> watchPosts(String threadId) =>
+      const Stream<DiscussionRealtimeEvent>.empty();
 }

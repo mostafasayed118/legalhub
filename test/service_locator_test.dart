@@ -30,6 +30,7 @@ import 'package:legalhub/data/billing/supabase_payment_gateway.dart';
 import 'package:legalhub/data/billing/url_launcher_checkout_launcher.dart';
 import 'package:legalhub/data/booking/supabase_booking_api.dart';
 import 'package:legalhub/data/discovery/supabase_attorney_api_impl.dart';
+import 'package:legalhub/data/discussions/supabase_discussion_gateway.dart';
 import 'package:legalhub/data/documents/supabase_document_api.dart';
 import 'package:legalhub/data/documents/supabase_document_gateway.dart';
 import 'package:legalhub/data/files/file_selector_file_picker.dart';
@@ -73,6 +74,8 @@ import 'package:legalhub/features/discovery/data/fake_attorney_gateway.dart';
 import 'package:legalhub/features/discovery/data/supabase_attorney_gateway.dart';
 import 'package:legalhub/features/discovery/domain/attorney_admin_gateway.dart';
 import 'package:legalhub/features/discovery/domain/attorney_gateway.dart';
+import 'package:legalhub/features/discussions/data/fake_discussion_gateway.dart';
+import 'package:legalhub/features/discussions/domain/discussion_gateway.dart';
 import 'package:legalhub/features/documents/data/fake_document_gateway.dart';
 import 'package:legalhub/features/documents/domain/document_gateway.dart';
 import 'package:legalhub/features/matters/data/fake_matter_gateway.dart';
@@ -755,6 +758,33 @@ void main() {
       );
 
       expect(serviceLocator<MessageGateway>(), isA<SupabaseMessageGateway>());
+    });
+
+    test('wires the discussion gateway to the fake by default', () {
+      configureDependencies();
+
+      // W1 (2026-12-04): the discussion projection is env-gated like the
+      // messaging seam it delegates to; env-less runs and tests keep the
+      // design's synthetic corpus.
+      expect(serviceLocator<DiscussionGateway>(), isA<FakeDiscussionGateway>());
+    });
+
+    test('flips DiscussionGateway when env carries an anon key (W1)', () {
+      configureDependencies(
+        supabaseEnv: SupabaseEnv(
+          url: 'https://example.supabase.co',
+          anonKey: _anonJwt(),
+        ),
+        factories: DependencyFactories(
+          message: _FakeSupabaseMessageApi.new,
+          messageRealtime: _FakeSupabaseMessageRealtimeApi.new,
+        ),
+      );
+
+      expect(
+        serviceLocator<DiscussionGateway>(),
+        isA<SupabaseDiscussionGateway>(),
+      );
     });
 
     test('wires the storage gateway to the fake dev implementation', () {
