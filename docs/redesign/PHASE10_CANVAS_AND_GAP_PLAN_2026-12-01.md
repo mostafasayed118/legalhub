@@ -306,3 +306,12 @@ attached; nothing in the surface blocks it.
 **Not built.** Realtime delivery, attachment upload, mention parsing
 (`@`/`#` are rendered as plain text), and end-to-end encryption. Each would
 need a server slice and a write contract; none exists for demo surfaces.
+
+**UPDATE (2026-12-04): the device pass exists.** Run on the attached Infinix
+X6882 (Android 14, HEAD `7d64b2b`) with a temporary harness that was deleted
+after the run and is in no commit. Captures, observations and the one finding
+(the compact-width IME covers the `bottomNavigationBar` composer, also true of
+the messaging thread) are recorded in
+`docs/device_e2e_2026-12-04_7d64b2b.md`. The "Verification honesty" paragraph
+above is the point-in-time 2026-12-03 record and is unchanged; the device gap
+it describes is now closed.
