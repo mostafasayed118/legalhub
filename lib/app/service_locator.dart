@@ -33,6 +33,7 @@ import 'package:legalhub/data/compliance/supabase_compliance_api.dart';
 import 'package:legalhub/data/compliance/supabase_compliance_api_impl.dart';
 import 'package:legalhub/data/discovery/supabase_attorney_api.dart';
 import 'package:legalhub/data/discovery/supabase_attorney_api_impl.dart';
+import 'package:legalhub/data/discussions/supabase_discussion_gateway.dart';
 import 'package:legalhub/data/documents/supabase_document_api.dart';
 import 'package:legalhub/data/documents/supabase_document_api_impl.dart';
 import 'package:legalhub/data/documents/supabase_document_gateway.dart';

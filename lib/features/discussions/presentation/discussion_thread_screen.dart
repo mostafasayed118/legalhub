@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:legalhub/app/legalhub_theme.dart';
 import 'package:legalhub/app/service_locator.dart';
+import 'package:legalhub/core/errors/app_error.dart';
+import 'package:legalhub/features/auth/presentation/auth_cubit.dart';
 import 'package:legalhub/features/discussions/domain/discussion.dart';
 import 'package:legalhub/features/discussions/domain/discussion_gateway.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
@@ -12,15 +16,18 @@ import 'package:material_ui/material_ui.dart';
 import 'discussion_thread_cubit.dart';
 import 'discussion_thread_state.dart';
 
-/// The Stitch "Matter Discussion" transcript (Phase 10 §2.2 promotion,
-/// demo-only).
+/// The Stitch "Matter Discussion" transcript (Phase 10 §2.2 promotion; W1
+/// promoted it onto the shipped messaging seam, 2026-12-04).
 ///
 /// Renders the design's header (matter reference, participant count and
 /// avatar stack), day divider, post cards with attachments, a cited
-/// authority and a review flag, and a composer. The composer appends
-/// **locally only** — no gateway call and no persistence; the footer states
-/// that truth instead of the design's "End-to-end encrypt" claim, which a
-/// surface that stores nothing must not make.
+/// authority and a review flag, and the insert-only composer. The composer
+/// sends through [DiscussionGateway.sendPost] — the Supabase gateway maps the
+/// applied `messages` write, the env-less fake keeps the row in memory — and
+/// the transcript listens on [DiscussionGateway.watchPosts] for live inserts.
+/// The footer keeps the honest local-only note (never the design's
+/// "End-to-end encrypt" claim) whenever the app runs on the credential-free
+/// fakes.
 class DiscussionThreadScreen extends StatelessWidget {
   const DiscussionThreadScreen({
     required this.threadId,
@@ -78,7 +85,11 @@ class _ThreadSurfaceState extends State<_ThreadSurface> {
       if (!mounted) {
         return;
       }
-      context.read<DiscussionThreadCubit>().load(widget.threadId);
+      final DiscussionThreadCubit cubit = context.read<DiscussionThreadCubit>();
+      cubit.load(widget.threadId);
+      // The subscription is a screen-lifetime concern — the cubit's close
+      // cancels it.
+      unawaited(cubit.subscribe(widget.threadId));
     });
   }
 
@@ -88,19 +99,26 @@ class _ThreadSurfaceState extends State<_ThreadSurface> {
     super.dispose();
   }
 
-  /// Appends the draft locally and keeps it in view. Returns false when the
-  /// transcript is not loaded (the composer keeps the draft then).
-  bool _appendPost(String body) {
-    final bool appended = context.read<DiscussionThreadCubit>().addPost(body);
-    if (!appended) {
-      return false;
+  /// Sends the draft through the cubit and keeps it in view on success. On
+  /// failure the cubit surfaces `sendError` inline and the composer keeps
+  /// the draft for a retry.
+  Future<void> _send(String body) async {
+    final String? authorName = serviceLocator.isRegistered<AuthCubit>()
+        ? serviceLocator<AuthCubit>().state.session?.displayName
+        : null;
+    await context.read<DiscussionThreadCubit>().send(
+      widget.threadId,
+      body,
+      authorDisplayName: authorName,
+    );
+    if (!mounted) {
+      return;
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _scrollController.hasClients) {
         _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
       }
     });
-    return true;
   }
 
   @override
@@ -111,7 +129,7 @@ class _ThreadSurfaceState extends State<_ThreadSurface> {
         builder: _bodyFor,
       ),
     );
-    final Widget composer = _Composer(onSend: _appendPost);
+    final Widget composer = _Composer(threadId: widget.threadId, onSend: _send);
     if (widget.embedded) {
       return Column(
         children: <Widget>[
@@ -120,12 +138,19 @@ class _ThreadSurfaceState extends State<_ThreadSurface> {
         ],
       );
     }
+    // The composer sits inside the body column (not `bottomNavigationBar`):
+    // the Scaffold's keyboard inset shrinks the body, so the software
+    // keyboard can never cover it (device pass 2026-12-04 finding).
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.threadTitle ?? l10n.discussionsThreadTitle),
       ),
-      body: body,
-      bottomNavigationBar: composer,
+      body: Column(
+        children: <Widget>[
+          Expanded(child: body),
+          composer,
+        ],
+      ),
     );
   }
 
@@ -518,10 +543,13 @@ class _FlagChip extends StatelessWidget {
 }
 
 class _Composer extends StatefulWidget {
-  const _Composer({required this.onSend});
+  const _Composer({required this.threadId, required this.onSend});
 
-  /// Appends the draft; false keeps the draft in the field.
-  final bool Function(String body) onSend;
+  final String threadId;
+
+  /// Dispatches the trimmed draft; the parent keeps the transcript scrolled
+  /// to the appended row.
+  final Future<void> Function(String body) onSend;
 
   @override
   State<_Composer> createState() => _ComposerState();
@@ -529,33 +557,30 @@ class _Composer extends StatefulWidget {
 
 class _ComposerState extends State<_Composer> {
   final TextEditingController _controller = TextEditingController();
-  bool _hasText = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller.addListener(_onChanged);
-  }
+  final FocusNode _focusNode = FocusNode();
 
   @override
   void dispose() {
-    _controller.removeListener(_onChanged);
     _controller.dispose();
+    _focusNode.dispose();
     super.dispose();
   }
 
-  void _onChanged() {
-    final bool hasText = _controller.text.trim().isNotEmpty;
-    if (hasText != _hasText) {
-      setState(() => _hasText = hasText);
-    }
-  }
-
-  void _submit() {
-    if (_controller.text.trim().isEmpty) {
+  Future<void> _submit() async {
+    final DiscussionThreadCubit cubit = context.read<DiscussionThreadCubit>();
+    final String body = _controller.text.trim();
+    if (body.isEmpty) {
       return;
     }
-    if (widget.onSend(_controller.text)) {
+    await widget.onSend(body);
+    if (!mounted) {
+      return;
+    }
+    // Clear only on an accepted send: the cubit clears `sendError` at the
+    // start of an attempt and sets it back on failure, so a non-null error
+    // (or an in-flight send) means the draft must stay for a retry.
+    final DiscussionThreadState current = cubit.state;
+    if (!current.sending && current.sendError == null) {
       _controller.clear();
     }
   }
@@ -571,85 +596,151 @@ class _ComposerState extends State<_Composer> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final ColorScheme scheme = Theme.of(context).colorScheme;
     final TextTheme text = Theme.of(context).textTheme;
-    return Container(
-      decoration: BoxDecoration(
-        color: scheme.surface,
-        border: Border(top: BorderSide(color: scheme.outlineVariant)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            LegalHubTheme.spaceSm,
-            LegalHubTheme.spaceXs,
-            LegalHubTheme.spaceSm,
-            LegalHubTheme.spaceXs,
+    final bool localOnly = backendIsLocalOnly;
+    return BlocBuilder<DiscussionThreadCubit, DiscussionThreadState>(
+      // Only the send lifecycle rebuilds the composer chrome; typing is
+      // scoped to the send button via ValueListenableBuilder.
+      buildWhen:
+          (DiscussionThreadState previous, DiscussionThreadState current) {
+            return previous.sending != current.sending ||
+                previous.sendError != current.sendError;
+          },
+      builder: (BuildContext context, DiscussionThreadState state) {
+        return Container(
+          decoration: BoxDecoration(
+            color: scheme.surface,
+            border: Border(top: BorderSide(color: scheme.outlineVariant)),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                LegalHubTheme.spaceSm,
+                LegalHubTheme.spaceXs,
+                LegalHubTheme.spaceSm,
+                LegalHubTheme.spaceXs,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  IconButton(
-                    icon: const Icon(Icons.attach_file),
-                    tooltip: l10n.discussionsAttach,
-                    onPressed: _showDemo,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: <Widget>[
+                      IconButton(
+                        icon: const Icon(Icons.attach_file),
+                        tooltip: l10n.discussionsAttach,
+                        onPressed: _showDemo,
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.sell_outlined),
+                        tooltip: l10n.discussionsTag,
+                        onPressed: _showDemo,
+                      ),
+                      Expanded(
+                        child: TextField(
+                          controller: _controller,
+                          focusNode: _focusNode,
+                          minLines: 1,
+                          maxLines: 4,
+                          textInputAction: TextInputAction.send,
+                          onSubmitted: (_) => _submit(),
+                          decoration: InputDecoration(
+                            hintText: l10n.discussionsComposerHint,
+                            isDense: true,
+                            border: const OutlineInputBorder(),
+                          ),
+                        ),
+                      ),
+                      ValueListenableBuilder<TextEditingValue>(
+                        valueListenable: _controller,
+                        builder:
+                            (
+                              BuildContext context,
+                              TextEditingValue value,
+                              Widget? child,
+                            ) {
+                              final bool canSend =
+                                  value.text.trim().isNotEmpty &&
+                                  !state.sending;
+                              return IconButton(
+                                icon: state.sending
+                                    ? const SizedBox(
+                                        width: 18,
+                                        height: 18,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
+                                      )
+                                    : const Icon(Icons.send),
+                                tooltip: l10n.discussionsSend,
+                                onPressed: canSend ? () => _submit() : null,
+                              );
+                            },
+                      ),
+                    ],
                   ),
-                  IconButton(
-                    icon: const Icon(Icons.sell_outlined),
-                    tooltip: l10n.discussionsTag,
-                    onPressed: _showDemo,
-                  ),
-                  Expanded(
-                    child: TextField(
-                      controller: _controller,
-                      minLines: 1,
-                      maxLines: 4,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (_) => _submit(),
-                      decoration: InputDecoration(
-                        hintText: l10n.discussionsComposerHint,
-                        isDense: true,
-                        border: const OutlineInputBorder(),
+                  if (state.sendError != null) ...<Widget>[
+                    const SizedBox(height: LegalHubTheme.spaceXs),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        _sendErrorMessage(l10n, state.sendError!),
+                        style: text.bodySmall?.copyWith(color: scheme.error),
                       ),
                     ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.send),
-                    tooltip: l10n.discussionsSend,
-                    onPressed: _hasText ? _submit : null,
-                  ),
-                ],
-              ),
-              Row(
-                children: <Widget>[
-                  Icon(
-                    Icons.lock_outline,
-                    size: 14,
-                    color: scheme.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: LegalHubTheme.space2xs),
-                  Expanded(
-                    child: Text(
-                      l10n.discussionsComposerLocalNote,
-                      style: text.bodySmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
+                  ],
+                  if (localOnly) ...<Widget>[
+                    Row(
+                      children: <Widget>[
+                        Icon(
+                          Icons.lock_outline,
+                          size: 14,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: LegalHubTheme.space2xs),
+                        Expanded(
+                          child: Text(
+                            l10n.discussionsComposerLocalNote,
+                            style: text.bodySmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
+                  ],
                 ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
 
-/// The demo-action snackbar shared by the attachment, citation and composer
-/// affordances (the same copy the W1–W5 surfaces use).
+/// Localized copy for a discussion-send failure.
+///
+/// The gateway's [AppError.userMessage] is English by design (the data layer
+/// has no l10n); the composer renders this presentation-level mapping instead.
+/// The typed [AppError.kind] carries denial/outage, while the client-side
+/// length guard uses the `message_too_long` code — the same RPC cap the
+/// messaging composer surfaces.
+String _sendErrorMessage(AppLocalizations l10n, AppError error) {
+  if (error.code == 'message_too_long') {
+    return l10n.messageErrorTooLong(DiscussionThreadCubit.maxPostLength);
+  }
+  if (error.kind == AppErrorKind.denied) {
+    return l10n.messageErrorDenied;
+  }
+  if (error.kind == AppErrorKind.unavailable) {
+    return l10n.messageErrorUnavailable;
+  }
+  return l10n.messageErrorFailed;
+}
+
+/// The demo-action snackbar shared by the attachment and tag affordances
+/// (the same copy the W1–W5 surfaces use).
 void _demo(BuildContext context, AppLocalizations l10n) {
   ScaffoldMessenger.of(
     context,

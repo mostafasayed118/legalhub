@@ -84,6 +84,10 @@ class _DetailSurfaceState extends State<_DetailSurface> {
         ],
       );
     }
+    // The composer sits inside the body column (not `bottomNavigationBar`):
+    // the Scaffold's keyboard inset shrinks the body, so the software
+    // keyboard can never cover it (device pass 2026-12-04 finding — the same
+    // pre-existing pattern this surface shared with discussions).
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -92,8 +96,12 @@ class _DetailSurfaceState extends State<_DetailSurface> {
               : labels.threadTitle(widget.threadTitle!),
         ),
       ),
-      body: body,
-      bottomNavigationBar: composer,
+      body: Column(
+        children: <Widget>[
+          Expanded(child: body),
+          composer,
+        ],
+      ),
     );
   }
 

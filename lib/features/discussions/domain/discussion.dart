@@ -1,15 +1,17 @@
 import 'package:equatable/equatable.dart';
 
-/// Demo domain for the Stitch "Matter Discussion" surface (Phase 10 §2.2
-/// promotion, 2026-12-03).
+/// Domain for the Stitch "Matter Discussion" surface (Phase 10 §2.2
+/// promotion, 2026-12-03; promoted onto the messaging seam in W1,
+/// 2026-12-04).
 ///
-/// Demo-only: the fake gateway serves the fixed synthetic threads and posts
-/// below and nothing here reaches a backend. The shape carries the design's
-/// discussion fields — a matter reference, a last-message preview,
-/// attachments, a cited authority and a review flag — that the live
-/// messaging contracts (`MessageThread`/`Message`) deliberately exclude
-/// (D-MSG1/D-LT1). Keeping them on a separate type is what lets this surface
-/// exist without widening those frozen contracts.
+/// The shape carries the design's discussion fields — a matter reference, a
+/// last-message preview, attachments, a cited authority and a review flag.
+/// On the real path it is a projection over the frozen
+/// `MessageThread`/`Message` contracts (D-MSG1/D-LT1), which deliberately
+/// exclude those fields: `SupabaseDiscussionGateway` maps preview to empty
+/// and attachments/citation/flag to their empty defaults, and the
+/// presentation hides them. The fake gateway serves the design's synthetic
+/// corpus for env-less runs and tests.
 class DiscussionThread extends Equatable {
   const DiscussionThread({
     required this.id,
@@ -32,8 +34,9 @@ class DiscussionThread extends Equatable {
   /// avatar stack from this list only.
   final List<String> participants;
 
-  /// Last-message excerpt for the list card. Independent of the detail's
-  /// post list (the design's preview is not the transcript's last post).
+  /// Last-message excerpt for the list card. Empty when the wire carries
+  /// none (the real messaging path has no preview); the list hides it then.
+  /// Independent of the detail's post list.
   final String preview;
 
   final DateTime lastActivityAt;

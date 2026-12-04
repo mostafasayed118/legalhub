@@ -337,6 +337,17 @@ void _registerContentSeams(
     ),
     fake: FakeMessageGateway.new,
   );
+  // The Matter Discussion surface is a presentation projection over the
+  // messaging seam (W1, 2026-12-04): the adapter delegates reads, the
+  // insert-only write and the live channel to the registered
+  // MessageGateway, so there is no second provider client and no second RLS
+  // gate. Env-less runs and ALL tests keep the design's synthetic corpus in
+  // FakeDiscussionGateway.
+  _registerSeam<DiscussionGateway>(
+    env,
+    supabase: () => SupabaseDiscussionGateway(serviceLocator<MessageGateway>()),
+    fake: FakeDiscussionGateway.new,
+  );
   // Stateless service: lazy singleton. The storage Cubit is feature-scoped
   // and created per section via BlocProvider, so it is NOT registered here.
   // Like MessageGateway, the flip swaps the dev fake for the

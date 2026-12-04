@@ -18,13 +18,13 @@ import 'discussion_cubit.dart';
 import 'discussion_state.dart';
 import 'discussion_thread_screen.dart';
 
-/// The Stitch "Matter Discussion" list surface (Phase 10 §2.2 promotion,
-/// demo-only).
+/// The Stitch "Matter Discussion" list surface (Phase 10 §2.2 promotion; W1
+/// promoted it onto the shipped messaging seam, 2026-12-04).
 ///
-/// Renders the design's three synthetic discussions — matter reference,
-/// title, last-message preview and activity date — and opens one transcript
-/// on tap. No composer, no send and no backend live here; the transcript
-/// owns the local-only composer.
+/// Renders the assignment-scoped discussions — matter reference, title,
+/// last-message preview (only when the wire carries one) and activity date —
+/// and opens one transcript on tap. The transcript owns the insert-only
+/// composer and the live subscription; this screen is read-only.
 ///
 /// On expanded windows (≥840dp) the screen is a two-pane master/detail: the
 /// discussion list stays on the left and the selected transcript renders on
@@ -299,13 +299,19 @@ class _ThreadCard extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: LegalHubTheme.space2xs),
-              Text(
-                thread.preview,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-              ),
+              // The messaging wire carries no preview (D-MSG1): real rows
+              // render title + date only instead of a fabricated excerpt.
+              if (thread.preview.isNotEmpty) ...<Widget>[
+                const SizedBox(height: LegalHubTheme.space2xs),
+                Text(
+                  thread.preview,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
             ],
           ),
         ),
