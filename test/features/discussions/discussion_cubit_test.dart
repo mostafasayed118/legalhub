@@ -59,10 +59,32 @@ class _FailingGateway implements DiscussionGateway {
       );
 
   @override
+  Future<Result<List<DiscussionAttachment>>> fetchAttachments(
+    String threadId,
+  ) async => const Failure<List<DiscussionAttachment>>(
+    AppError(
+      code: 'discussions_unavailable',
+      userMessage: 'The discussion is unavailable.',
+    ),
+  );
+
+  @override
+  Future<Result<Uri>> attachmentDownloadUrl({
+    required String threadId,
+    required String fileId,
+  }) async => const Failure<Uri>(
+    AppError(
+      code: 'discussions_unavailable',
+      userMessage: 'The discussion is unavailable.',
+    ),
+  );
+
+  @override
   Future<Result<DiscussionPost>> sendPost(
     String threadId,
     String body, {
     String? authorDisplayName,
+    String? attachmentFileId,
   }) async => const Failure<DiscussionPost>(
     AppError(
       code: 'discussions_unavailable',

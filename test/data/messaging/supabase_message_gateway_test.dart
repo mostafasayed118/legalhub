@@ -22,6 +22,7 @@ class _StubSupabaseMessageApi implements SupabaseMessageApi {
   SupabaseMessageException? sendError;
   String? sentThreadId;
   String? sentBody;
+  String? sentAttachmentFileId;
   int sendCalls = 0;
 
   @override
@@ -53,10 +54,15 @@ class _StubSupabaseMessageApi implements SupabaseMessageApi {
   }
 
   @override
-  Future<Map<String, dynamic>> sendMessage(String threadId, String body) async {
+  Future<Map<String, dynamic>> sendMessage(
+    String threadId,
+    String body, {
+    String? attachmentFileId,
+  }) async {
     sendCalls++;
     sentThreadId = threadId;
     sentBody = body;
+    sentAttachmentFileId = attachmentFileId;
     if (sendError != null) {
       throw sendError!;
     }
@@ -357,6 +363,50 @@ void main() {
 
       expect(result.isSuccess, isTrue);
       expect(result.valueOrNull, isEmpty);
+    });
+
+    test('maps the W2 files embed to Message.attachment', () async {
+      api.messageRows = <Map<String, dynamic>>[
+        _messageRow(id: 'msg-att')
+          ..['attachment'] = <String, dynamic>{
+            'id': 'file-1',
+            'name': 'Demo retainer scan',
+            'mime_type': 'application/pdf',
+            'size_bytes': 245760,
+          },
+      ];
+
+      final Result<List<Message>> result = await gateway.fetchMessages(
+        'thread-1',
+      );
+
+      expect(result.isSuccess, isTrue);
+      final Message message = result.valueOrNull!.single;
+      expect(
+        message.attachment,
+        const MessageAttachment(
+          fileId: 'file-1',
+          fileName: 'Demo retainer scan',
+          mimeType: 'application/pdf',
+          sizeBytes: 245760,
+        ),
+      );
+    });
+
+    test('a malformed attachment embed surfaces a read failure', () async {
+      api.messageRows = <Map<String, dynamic>>[
+        _messageRow(id: 'msg-att')
+          ..['attachment'] = <String, dynamic>{'id': 'file-1'},
+      ];
+
+      final Result<List<Message>> result = await gateway.fetchMessages(
+        'thread-1',
+      );
+
+      expect(result.isSuccess, isFalse);
+      // The shipped body-read drift arm: an embed that resolves but lacks a
+      // required field is provider drift, never a silently half-mapped chip.
+      expect(result.errorOrNull?.code, 'message_body_read_failed');
     });
 
     test(

@@ -97,12 +97,29 @@ class DiscussionPost extends Equatable {
 }
 
 class DiscussionAttachment extends Equatable {
-  const DiscussionAttachment({required this.fileName});
+  const DiscussionAttachment({
+    this.fileId,
+    required this.fileName,
+    this.mimeType,
+    this.sizeBytes,
+  });
+
+  /// The `public.files` row id when this chip links a real matter file (W2,
+  /// 2026-12-05). Null only for the 2026-12-03 synthetic seed, whose chip
+  /// has no object behind it — tapping it keeps the honest demo snackbar
+  /// instead of minting a URL that cannot exist.
+  final String? fileId;
 
   final String fileName;
 
+  /// The file's declared mime type, when known (W2); null on the seed.
+  final String? mimeType;
+
+  /// The file's size in bytes, when known (W2); null on the seed.
+  final int? sizeBytes;
+
   @override
-  List<Object?> get props => <Object?>[fileName];
+  List<Object?> get props => <Object?>[fileId, fileName, mimeType, sizeBytes];
 }
 
 /// A cited authority rendered as the design's inline quotation card.

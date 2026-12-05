@@ -1,0 +1,6 @@
+# Shell scripts are executed by bash on every platform; a CRLF working copy
+# breaks them under `bash script.sh` (the Windows core.autocrlf=true default
+# rewrote scripts/verify_policy_tests.sh on 2026-12-05 and the gate failed
+# with `$'\r': command not found`). The blobs are already LF — this only
+# pins checkout to match CI.
+*.sh text eol=lf

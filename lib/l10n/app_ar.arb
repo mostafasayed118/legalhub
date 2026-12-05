@@ -2337,5 +2337,10 @@
   "discussionsAttach": "إرفاق ملف",
   "discussionsTag": "وسم ملف",
   "discussionsYou": "أنت",
-  "discussionsComposerLocalNote": "وضع تجريبي — الرسائل تبقى في هذه الجلسة فقط."
+  "discussionsComposerLocalNote": "وضع تجريبي — الرسائل تبقى في هذه الجلسة فقط.",
+  "discussionsAttachSheetTitle": "إرفاق من ملفات القضية",
+  "discussionsAttachEmpty": "لا توجد ملفات على هذه القضية بعد.",
+  "discussionsAttachError": "تعذّر تحميل ملفات القضية.",
+  "discussionsAttachmentRemove": "إزالة المرفق",
+  "discussionsAttachmentOpenError": "تعذّر فتح هذا الملف."
 }

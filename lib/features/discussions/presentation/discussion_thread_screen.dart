@@ -5,9 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/errors/app_error.dart';
+import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/features/auth/presentation/auth_cubit.dart';
 import 'package:legalhub/features/discussions/domain/discussion.dart';
 import 'package:legalhub/features/discussions/domain/discussion_gateway.dart';
+import 'package:legalhub/features/storage/domain/uri_opener.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:legalhub/shared/formatting/date_formatting.dart';
 import 'package:legalhub/shared/widgets/widgets.dart';
@@ -208,7 +210,7 @@ class _ThreadSurfaceState extends State<_ThreadSurface> {
       }
       children
         ..add(const SizedBox(height: LegalHubTheme.spaceSm))
-        ..add(_PostCard(post: post));
+        ..add(_PostCard(post: post, threadId: widget.threadId));
     }
     return ListView(
       controller: _scrollController,
@@ -338,9 +340,13 @@ class _InitialsAvatar extends StatelessWidget {
 }
 
 class _PostCard extends StatelessWidget {
-  const _PostCard({required this.post});
+  const _PostCard({required this.post, required this.threadId});
 
   final DiscussionPost post;
+
+  /// The open thread — a linked chip mints its signed URL through this id's
+  /// matter (W2).
+  final String threadId;
 
   @override
   Widget build(BuildContext context) {
@@ -411,7 +417,8 @@ class _PostCard extends StatelessWidget {
                         color: scheme.primary,
                       ),
                       label: Text(attachment.fileName),
-                      onPressed: () => _demo(context, l10n),
+                      onPressed: () =>
+                          _openAttachment(context, threadId, attachment),
                     ),
                 ],
               ),
@@ -578,11 +585,31 @@ class _ComposerState extends State<_Composer> {
     }
     // Clear only on an accepted send: the cubit clears `sendError` at the
     // start of an attempt and sets it back on failure, so a non-null error
-    // (or an in-flight send) means the draft must stay for a retry.
+    // (or an in-flight send) means the draft must stay for a retry. W2's
+    // pending chip follows the same rule — the cubit clears it on success and
+    // keeps it on failure.
     final DiscussionThreadState current = cubit.state;
     if (!current.sending && current.sendError == null) {
       _controller.clear();
     }
+  }
+
+  /// Opens the W2 attachment picker over the thread matter's existing files.
+  /// The load starts before the sheet so its first frame is the spinner; the
+  /// sheet renders the cubit state (loading / error + retry / empty / list)
+  /// and pops on a selection.
+  Future<void> _openPicker() async {
+    final DiscussionThreadCubit cubit = context.read<DiscussionThreadCubit>();
+    unawaited(cubit.loadAttachments(widget.threadId));
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (BuildContext sheetContext) =>
+          BlocProvider<DiscussionThreadCubit>.value(
+            value: cubit,
+            child: _AttachmentPickerSheet(threadId: widget.threadId),
+          ),
+    );
   }
 
   void _showDemo() {
@@ -598,12 +625,14 @@ class _ComposerState extends State<_Composer> {
     final TextTheme text = Theme.of(context).textTheme;
     final bool localOnly = backendIsLocalOnly;
     return BlocBuilder<DiscussionThreadCubit, DiscussionThreadState>(
-      // Only the send lifecycle rebuilds the composer chrome; typing is
-      // scoped to the send button via ValueListenableBuilder.
+      // Only the send lifecycle and the pending attachment rebuild the
+      // composer chrome; typing is scoped to the send button via
+      // ValueListenableBuilder.
       buildWhen:
           (DiscussionThreadState previous, DiscussionThreadState current) {
             return previous.sending != current.sending ||
-                previous.sendError != current.sendError;
+                previous.sendError != current.sendError ||
+                previous.pendingAttachment != current.pendingAttachment;
           },
       builder: (BuildContext context, DiscussionThreadState state) {
         return Container(
@@ -623,13 +652,22 @@ class _ComposerState extends State<_Composer> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
+                  if (state.pendingAttachment != null) ...<Widget>[
+                    _PendingAttachmentChip(
+                      attachment: state.pendingAttachment!,
+                      onRemove: () => context
+                          .read<DiscussionThreadCubit>()
+                          .clearAttachment(),
+                    ),
+                    const SizedBox(height: LegalHubTheme.spaceXs),
+                  ],
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: <Widget>[
                       IconButton(
                         icon: const Icon(Icons.attach_file),
                         tooltip: l10n.discussionsAttach,
-                        onPressed: _showDemo,
+                        onPressed: _openPicker,
                       ),
                       IconButton(
                         icon: const Icon(Icons.sell_outlined),
@@ -717,6 +755,233 @@ class _ComposerState extends State<_Composer> {
       },
     );
   }
+}
+
+/// The selected-but-not-yet-sent attachment chip above the composer (W2).
+/// The remove button clears it without sending.
+class _PendingAttachmentChip extends StatelessWidget {
+  const _PendingAttachmentChip({
+    required this.attachment,
+    required this.onRemove,
+  });
+
+  final DiscussionAttachment attachment;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final TextTheme text = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsetsDirectional.only(
+        start: LegalHubTheme.spaceSm,
+        end: LegalHubTheme.space2xs,
+      ),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHigh,
+        borderRadius: const BorderRadius.all(
+          Radius.circular(LegalHubTheme.radiusSm),
+        ),
+        border: Border.all(color: scheme.outlineVariant),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Icon(Icons.attach_file, size: 16, color: scheme.primary),
+          const SizedBox(width: LegalHubTheme.space2xs),
+          Flexible(
+            child: Text(
+              attachment.fileName,
+              overflow: TextOverflow.ellipsis,
+              style: text.bodySmall,
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.close, size: 18),
+            tooltip: l10n.discussionsAttachmentRemove,
+            visualDensity: VisualDensity.compact,
+            onPressed: onRemove,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The W2 attachment picker: the thread matter's existing files, listed from
+/// the cubit state (loading / error + retry / empty / list). Tapping a file
+/// stages it on the composer and closes the sheet.
+class _AttachmentPickerSheet extends StatelessWidget {
+  const _AttachmentPickerSheet({required this.threadId});
+
+  final String threadId;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final TextTheme text = Theme.of(context).textTheme;
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    return SafeArea(
+      top: false,
+      child: BlocBuilder<DiscussionThreadCubit, DiscussionThreadState>(
+        buildWhen:
+            (DiscussionThreadState previous, DiscussionThreadState current) {
+              return previous.attachmentsLoading !=
+                      current.attachmentsLoading ||
+                  previous.attachmentsError != current.attachmentsError ||
+                  previous.attachments != current.attachments;
+            },
+        builder: (BuildContext context, DiscussionThreadState state) {
+          final Widget content;
+          if (state.attachmentsLoading) {
+            content = const Padding(
+              padding: EdgeInsetsDirectional.all(LegalHubTheme.spaceLg),
+              child: Center(child: CircularProgressIndicator()),
+            );
+          } else if (state.attachmentsError != null) {
+            content = Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                LegalHubTheme.spaceMd,
+                0,
+                LegalHubTheme.spaceMd,
+                LegalHubTheme.spaceMd,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    l10n.discussionsAttachError,
+                    style: text.bodyMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: LegalHubTheme.spaceSm),
+                  TextButton(
+                    onPressed: () => context
+                        .read<DiscussionThreadCubit>()
+                        .loadAttachments(threadId),
+                    child: Text(l10n.retry),
+                  ),
+                ],
+              ),
+            );
+          } else if (state.attachments.isEmpty) {
+            content = Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                LegalHubTheme.spaceMd,
+                0,
+                LegalHubTheme.spaceMd,
+                LegalHubTheme.spaceLg,
+              ),
+              child: Text(
+                l10n.discussionsAttachEmpty,
+                style: text.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            );
+          } else {
+            content = Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: <Widget>[
+                  for (final DiscussionAttachment file in state.attachments)
+                    ListTile(
+                      leading: Icon(Icons.attach_file, color: scheme.primary),
+                      title: Text(file.fileName),
+                      subtitle: file.sizeBytes == null
+                          ? null
+                          : Text(_fileSizeLabel(l10n, file.sizeBytes!)),
+                      onTap: () {
+                        context.read<DiscussionThreadCubit>().selectAttachment(
+                          file,
+                        );
+                        Navigator.of(context).pop();
+                      },
+                    ),
+                ],
+              ),
+            );
+          }
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  LegalHubTheme.spaceMd,
+                  LegalHubTheme.spaceMd,
+                  LegalHubTheme.spaceMd,
+                  LegalHubTheme.spaceSm,
+                ),
+                child: Text(
+                  l10n.discussionsAttachSheetTitle,
+                  style: text.titleMedium,
+                ),
+              ),
+              content,
+              const SizedBox(height: LegalHubTheme.spaceSm),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Opens one linked matter file through the registered [UriOpener] (W2).
+///
+/// The 2026-12-03 synthetic chip has no file id — it keeps the honest demo
+/// snackbar because there is no object behind it. A denied or expired file
+/// surfaces the localized open error instead of a dead tap.
+Future<void> _openAttachment(
+  BuildContext context,
+  String threadId,
+  DiscussionAttachment attachment,
+) async {
+  final AppLocalizations l10n = AppLocalizations.of(context);
+  final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+  final String? fileId = attachment.fileId;
+  if (fileId == null) {
+    messenger.showSnackBar(SnackBar(content: Text(l10n.discussionsDemo)));
+    return;
+  }
+  final DiscussionThreadCubit cubit = context.read<DiscussionThreadCubit>();
+  final UriOpener opener = serviceLocator<UriOpener>();
+  final Result<Uri> result = await cubit.attachmentUrl(threadId, fileId);
+  switch (result) {
+    case Success<Uri>(value: final uri):
+      final bool opened = await opener.open(uri);
+      if (!opened) {
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.discussionsAttachmentOpenError)),
+        );
+      }
+    case Failure<Uri>():
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.discussionsAttachmentOpenError)),
+      );
+  }
+}
+
+/// The size line the picker shows (the same three l10n units the Files
+/// section renders). Kept local so the discussion surface does not depend on
+/// another feature's presentation file.
+String _fileSizeLabel(AppLocalizations l10n, int bytes) {
+  if (bytes >= 1048576) {
+    return l10n.fileSizeMb(_trimOne(bytes / 1048576));
+  }
+  if (bytes >= 1024) {
+    return l10n.fileSizeKb(_trimOne(bytes / 1024));
+  }
+  return l10n.fileSizeBytes('$bytes');
+}
+
+/// Renders [value] with one decimal, dropping a trailing `.0`.
+String _trimOne(double value) {
+  final String fixed = value.toStringAsFixed(1);
+  return fixed.endsWith('.0') ? fixed.substring(0, fixed.length - 2) : fixed;
 }
 
 /// Localized copy for a discussion-send failure.

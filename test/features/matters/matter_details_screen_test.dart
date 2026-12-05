@@ -444,6 +444,7 @@ class _EmptyMessageGateway implements MessageGateway {
     String threadId,
     String body, {
     String? authorDisplayName,
+    String? attachmentFileId,
   }) async {
     // Not exercised by these tests; an honest failure keeps the seam
     // implementable.

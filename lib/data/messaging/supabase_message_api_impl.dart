@@ -176,10 +176,15 @@ class SupabaseMessageApiImpl implements SupabaseMessageApi {
       // rows whose thread's matter the caller is assigned to; the SELECT is
       // filtered `.eq('thread_id', …)` so only the tapped thread's rows
       // cross the seam. The body column is the D-MSG1 consummation — read
-      // path only (D-RT5).
+      // path only (D-RT5). The W2 to-one embed rides the same assignment
+      // gate through files_select_assigned, so it cannot widen visibility;
+      // `attachment_file_id` stays in the projection so the mapper can tell
+      // a linked-but-unreadable file (column set, embed null) from a plain
+      // message.
       return await _table(
         SupabaseTables.messages,
-        'id, thread_id, author_display_name, body, sent_at',
+        'id, thread_id, author_display_name, body, sent_at, '
+        'attachment_file_id, attachment:files(id, name, mime_type, size_bytes)',
         threadId,
       );
     } on PostgrestException catch (e) {
@@ -196,20 +201,36 @@ class SupabaseMessageApiImpl implements SupabaseMessageApi {
   }
 
   @override
-  Future<Map<String, dynamic>> sendMessage(String threadId, String body) async {
+  Future<Map<String, dynamic>> sendMessage(
+    String threadId,
+    String body, {
+    String? attachmentFileId,
+  }) async {
     try {
       // D-SM2: the audited `send_message` RPC is the ONLY message write
       // path (D-SM3 — the direct INSERT grant is revoked and
       // `messages_insert_assigned` dropped). The thread's org resolution
       // moved INTO the function (gate review Q4) and the author is derived
       // in-function from profiles (D-RT4 stored-name convention), so the
-      // client sends only the thread id + body — no org pre-read, no
-      // author. The function returns the persisted row as jsonb (audit
-      // follow-up 2026-09-27): the gateway maps the VO from this response
-      // directly — no follow-up fetchMessages re-read per send.
+      // client sends only the thread id + body (+ the optional W2 file id)
+      // — no org pre-read, no author. The function returns the persisted
+      // row as jsonb (audit follow-up 2026-09-27): the gateway maps the VO
+      // from this response directly — no follow-up fetchMessages re-read
+      // per send.
+      //
+      // W2: the attachment parameter is sent ONLY when non-null so every
+      // existing two-argument call keeps the exact original params (the
+      // fake/API test doubles pin this).
+      final Map<String, dynamic> params = <String, dynamic>{
+        'p_thread_id': threadId,
+        'p_body': body,
+      };
+      if (attachmentFileId != null) {
+        params['p_attachment_file_id'] = attachmentFileId;
+      }
       final PostgrestResponse<dynamic> response = await _rpcCaller(
         SupabaseRpcs.sendMessage,
-        <String, dynamic>{'p_thread_id': threadId, 'p_body': body},
+        params,
       );
       final Object? data = response.data;
       if (data is! Map<String, dynamic>) {

@@ -341,11 +341,16 @@ void _registerContentSeams(
   // messaging seam (W1, 2026-12-04): the adapter delegates reads, the
   // insert-only write and the live channel to the registered
   // MessageGateway, so there is no second provider client and no second RLS
-  // gate. Env-less runs and ALL tests keep the design's synthetic corpus in
-  // FakeDiscussionGateway.
+  // gate. W2 (2026-12-05) adds the storage seam: the attachment picker lists
+  // the thread matter's files and mints chip URLs through StorageGateway
+  // (the same audited read/sign path the Files tab uses). Env-less runs and
+  // ALL tests keep the design's synthetic corpus in FakeDiscussionGateway.
   _registerSeam<DiscussionGateway>(
     env,
-    supabase: () => SupabaseDiscussionGateway(serviceLocator<MessageGateway>()),
+    supabase: () => SupabaseDiscussionGateway(
+      serviceLocator<MessageGateway>(),
+      serviceLocator<StorageGateway>(),
+    ),
     fake: FakeDiscussionGateway.new,
   );
   // Stateless service: lazy singleton. The storage Cubit is feature-scoped

@@ -117,10 +117,13 @@ abstract interface class SupabaseMessageApi {
   /// The caller's assignment-scoped `messages` rows for one thread.
   ///
   /// Columns requested: `id`, `thread_id`, `author_display_name`, `body`,
-  /// `sent_at` — the read-path surface the [Message] VO needs (D-RT3/D-RT5:
-  /// no attachment/read-receipt/user-id column is ever read). The SELECT is
-  /// filtered `.eq('thread_id', threadId)` so only the tapped thread's rows
-  /// cross the seam.
+  /// `sent_at`, `attachment_file_id`, plus the to-one embed
+  /// `attachment:files(id, name, mime_type, size_bytes)` (W2) — the
+  /// read-path surface the [Message] VO needs. There is still no
+  /// read-receipt/user-id column. The SELECT is filtered
+  /// `.eq('thread_id', threadId)` so only the tapped thread's rows cross the
+  /// seam. The embed rides `files_select_assigned`, the same matter
+  /// assignment gate as the message policy, so it cannot widen visibility.
   Future<List<Map<String, dynamic>>> fetchMessages(String threadId);
 
   /// Sends one message on the thread through the audited `send_message`
@@ -132,10 +135,17 @@ abstract interface class SupabaseMessageApi {
   /// resolution moved INTO the function (gate review Q4), so the client
   /// sends only the thread id + body — no org pre-read — and the author
   /// is derived in-function from profiles (the D-RT4 stored-name
-  /// convention), so no author is sent either. The RPC returns the
-  /// persisted row as jsonb (`id`, `thread_id`, `author_display_name`,
-  /// `body`, `sent_at` — audit follow-up 2026-09-27), so the gateway maps
-  /// the VO from the response directly with NO follow-up fetchMessages
-  /// re-read; the row carries the server's own stored author and sent_at.
-  Future<Map<String, dynamic>> sendMessage(String threadId, String body);
+  /// convention), so no author is sent either. W2 adds the optional
+  /// [attachmentFileId]; when non-null the function gates it on the
+  /// thread's own org AND matter and returns the nested `attachment`
+  /// object (id, name, mime_type, size_bytes). The response row is the
+  /// persisted message as jsonb (`id`, `thread_id`, `author_display_name`,
+  /// `body`, `sent_at`, `attachment_file_id`, `attachment` — audit
+  /// follow-up 2026-09-27 + W2), so the gateway maps the VO from the
+  /// response directly with NO follow-up fetchMessages re-read.
+  Future<Map<String, dynamic>> sendMessage(
+    String threadId,
+    String body, {
+    String? attachmentFileId,
+  });
 }

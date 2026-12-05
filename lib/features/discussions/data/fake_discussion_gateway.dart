@@ -77,12 +77,83 @@ class FakeDiscussionGateway implements DiscussionGateway {
       <String, List<DiscussionPost>>{};
   int _sentSequence = 0;
 
+  /// The design's matter-file corpus the W2 picker lists (deterministic,
+  /// generic demo copy — no real file behind any row). Both rows are offered
+  /// for every synthetic thread, so the demo picker always has something to
+  /// attach; the empty state is a real-wire state the fake never claims.
+  static const List<DiscussionAttachment> syntheticMatterFiles =
+      <DiscussionAttachment>[
+        DiscussionAttachment(
+          fileId: 'discussion-file-1',
+          fileName: 'SEC_Guidelines_Excerpt.pdf',
+          mimeType: 'application/pdf',
+          sizeBytes: 245760,
+        ),
+        DiscussionAttachment(
+          fileId: 'discussion-file-2',
+          fileName: 'Compliance_Framework_2023.docx',
+          mimeType:
+              'application/vnd.openxmlformats-officedocument'
+              '.wordprocessingml.document',
+          sizeBytes: 184320,
+        ),
+      ];
+
+  DiscussionThread? _threadById(String threadId) {
+    for (final DiscussionThread candidate in _threads) {
+      if (candidate.id == threadId) {
+        return candidate;
+      }
+    }
+    return null;
+  }
+
+  @override
+  Future<Result<List<DiscussionAttachment>>> fetchAttachments(
+    String threadId,
+  ) async {
+    if (_threadById(threadId) == null) {
+      return const Failure<List<DiscussionAttachment>>(
+        AppError(
+          code: 'discussion_not_found',
+          userMessage: 'This discussion is not available.',
+        ),
+      );
+    }
+    return const Success<List<DiscussionAttachment>>(syntheticMatterFiles);
+  }
+
   @override
   Future<Result<DiscussionPost>> sendPost(
     String threadId,
     String body, {
     String? authorDisplayName,
+    String? attachmentFileId,
   }) async {
+    // W2: a selected picker row becomes the post's single chip. An id the
+    // corpus does not know is an honest failure (the real RPC would deny it),
+    // never a fabricated attachment.
+    final List<DiscussionAttachment> attachments;
+    if (attachmentFileId == null) {
+      attachments = const <DiscussionAttachment>[];
+    } else {
+      DiscussionAttachment? selected;
+      for (final DiscussionAttachment file in syntheticMatterFiles) {
+        if (file.fileId == attachmentFileId) {
+          selected = file;
+          break;
+        }
+      }
+      if (selected == null) {
+        return const Failure<DiscussionPost>(
+          AppError(
+            code: 'attachment_not_found',
+            userMessage: 'This file is not available.',
+          ),
+        );
+      }
+      attachments = <DiscussionAttachment>[selected];
+    }
     // The demo reader is always "You" (the design's own row): the fake has
     // no backend identity, and the label is what the seeded transcript uses.
     _sentSequence += 1;
@@ -92,9 +163,38 @@ class FakeDiscussionGateway implements DiscussionGateway {
       isOwnPost: true,
       sentAt: DateTime(2024, 10, 24, 12),
       body: body,
+      attachments: attachments,
     );
     _sentByThread.putIfAbsent(threadId, () => <DiscussionPost>[]).add(post);
     return Success<DiscussionPost>(post);
+  }
+
+  @override
+  Future<Result<Uri>> attachmentDownloadUrl({
+    required String threadId,
+    required String fileId,
+  }) async {
+    if (_threadById(threadId) == null) {
+      return const Failure<Uri>(
+        AppError(
+          code: 'discussion_not_found',
+          userMessage: 'This discussion is not available.',
+        ),
+      );
+    }
+    for (final DiscussionAttachment file in syntheticMatterFiles) {
+      if (file.fileId == fileId) {
+        return Success<Uri>(
+          Uri.parse('https://example.com/matter-files/$fileId?token=demo'),
+        );
+      }
+    }
+    return const Failure<Uri>(
+      AppError(
+        code: 'attachment_not_found',
+        userMessage: 'This file is not available.',
+      ),
+    );
   }
 
   @override
@@ -103,13 +203,7 @@ class FakeDiscussionGateway implements DiscussionGateway {
 
   @override
   Future<Result<DiscussionThreadDetail>> fetchThread(String threadId) async {
-    DiscussionThread? thread;
-    for (final DiscussionThread candidate in _threads) {
-      if (candidate.id == threadId) {
-        thread = candidate;
-        break;
-      }
-    }
+    final DiscussionThread? thread = _threadById(threadId);
     if (thread == null) {
       return const Failure<DiscussionThreadDetail>(
         AppError(

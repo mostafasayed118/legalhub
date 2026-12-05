@@ -314,8 +314,9 @@ class _FakeSupabaseMessageApi implements SupabaseMessageApi {
   @override
   Future<Map<String, dynamic>> sendMessage(
     String threadId,
-    String body,
-  ) async => <String, dynamic>{
+    String body, {
+    String? attachmentFileId,
+  }) async => <String, dynamic>{
     'id': 'msg-1',
     'thread_id': threadId,
     'author_display_name': 'Demo author',

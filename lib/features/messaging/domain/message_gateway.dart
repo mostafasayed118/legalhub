@@ -60,17 +60,19 @@ abstract interface class MessageGateway {
   Future<Result<List<Message>>> fetchMessages(String threadId);
 
   /// Sends one message on the thread (D-LV1 — the minimal insert-only write
-  /// source the live-delivery slice needs). The server gate is
-  /// `messages_insert_assigned`: an active member of the row's org AND
-  /// assigned (client or attorney) on the thread's matter — the read gate
-  /// applied as WITH CHECK; the `body` non-empty CHECK is schema-level. The
-  /// returned [Message] is the persisted row (the live channel may deliver
-  /// it again — consumers dedupe by id). **Insert-only: no edit/delete/
-  /// attachments/read-receipts in this slice.**
+  /// source the live-delivery slice needs; W2 adds the optional
+  /// [attachmentFileId] link). The server gate is the audited `send_message`
+  /// RPC: an active member of the row's org AND assigned (client or
+  /// attorney) on the thread's matter, with the W2 attachment gate
+  /// re-asserting that the file belongs to the SAME org and matter. The
+  /// `body` non-empty CHECK is schema-level. The returned [Message] is the
+  /// persisted row (the live channel may deliver it again — consumers dedupe
+  /// by id). It carries the linked file when [attachmentFileId] was sent.
   Future<Result<Message>> sendMessage(
     String threadId,
     String body, {
     String? authorDisplayName,
+    String? attachmentFileId,
   });
 
   /// Live INSERT delivery for one thread (D-LV4). The stream emits

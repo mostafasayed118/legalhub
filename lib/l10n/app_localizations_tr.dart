@@ -5256,4 +5256,19 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get discussionsComposerLocalNote =>
       'Demo modu — mesajlar yalnızca bu oturumda kalır.';
+
+  @override
+  String get discussionsAttachSheetTitle => 'Dosyadaki dosyalardan ekle';
+
+  @override
+  String get discussionsAttachEmpty => 'Bu dosyaya ait dosya yok.';
+
+  @override
+  String get discussionsAttachError => 'Dosyadaki dosyalar yüklenemedi.';
+
+  @override
+  String get discussionsAttachmentRemove => 'Eki kaldır';
+
+  @override
+  String get discussionsAttachmentOpenError => 'Bu dosya açılamadı.';
 }

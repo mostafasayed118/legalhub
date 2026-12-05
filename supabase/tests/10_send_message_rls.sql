@@ -22,6 +22,11 @@
 --      through the RPC (the write-side mapping contract twin of 08.10).
 --   5. §8 NEGATIVE — a denied send writes NO audit row: after all the deny
 --      rows, exactly the two positive sends' audit rows exist.
+--   6. W2 ATTACHMENT ARM — the optional p_attachment_file_id parameter: the
+--      legacy two-argument call still works (default null, JSON-null
+--      attachment), a same-matter file links and returns the nested object,
+--      and a cross-matter/unknown file is a typed check_violation that
+--      writes neither a message nor an audit row.
 --
 -- Run AFTER 00_fixtures.sql .. 09_realtime_push.sql, under psql
 -- -v ON_ERROR_STOP=1, by scripts/verify_policy_tests.sh (which applies
@@ -307,5 +312,161 @@ begin
    where action = 'message:create';
   if v_cnt <> 2 then
     raise exception 'POLICY-BATTERY FAIL 10.13: message:create audit rows = % after the Batch B deny rows, want exactly 2 (only successful sends are audited)', v_cnt;
+  end if;
+end $$;
+
+-- ############################################################################
+-- W2 ATTACHMENTS — the optional p_attachment_file_id arm (migration 37).
+-- The two-argument call shape must keep working (default null) and a linked
+-- file must be gated on the thread's own org AND matter.
+-- ############################################################################
+
+-- CHECK 10.14 — POS (legacy call unchanged): the original two-argument send
+-- still resolves through the default and returns the row with a JSON-null
+-- `attachment` key and a null stored attachment_file_id. This row is
+-- deliberately NOT rolled back: its audit row is asserted by 10.18.
+set role authenticated;
+do $$
+declare
+  v_row jsonb;
+begin
+  perform set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000002', false);
+  perform set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000002"}', false);
+  select public.send_message('60000000-0000-4000-8000-000000000001', 'Demo legacy-shape send') into v_row;
+  if v_row is null or v_row ->> 'id' is null then
+    raise exception 'POLICY-BATTERY FAIL 10.14: legacy two-argument send returned no row';
+  end if;
+  if v_row ->> 'attachment_file_id' is not null then
+    raise exception 'POLICY-BATTERY FAIL 10.14: legacy send stored attachment_file_id = %', v_row ->> 'attachment_file_id';
+  end if;
+  if jsonb_typeof(v_row -> 'attachment') <> 'null' then
+    raise exception 'POLICY-BATTERY FAIL 10.14: legacy send attachment = %, want JSON null', v_row -> 'attachment';
+  end if;
+end $$;
+reset role;
+
+-- CHECK 10.15 — POS (attachment arm): partner-a sends on thread 1 (matter 1)
+-- with file-1 (seeded on matter 1). The RPC returns the nested attachment
+-- object built from public.files, the stored row carries the column, and the
+-- file is the EXACT matter file the gate allowed.
+set role authenticated;
+do $$
+declare
+  v_row  jsonb;
+  v_file uuid;
+begin
+  perform set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000002', false);
+  perform set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000002"}', false);
+  select public.send_message(
+           '60000000-0000-4000-8000-000000000001',
+           'Demo attachment send',
+           '70000000-0000-4000-8000-000000000001'
+         ) into v_row;
+  if v_row is null or v_row ->> 'id' is null then
+    raise exception 'POLICY-BATTERY FAIL 10.15: attachment send returned no row';
+  end if;
+  if v_row ->> 'attachment_file_id' <> '70000000-0000-4000-8000-000000000001' then
+    raise exception 'POLICY-BATTERY FAIL 10.15: returned attachment_file_id = %', v_row ->> 'attachment_file_id';
+  end if;
+  if v_row #>> '{attachment,id}' <> '70000000-0000-4000-8000-000000000001' then
+    raise exception 'POLICY-BATTERY FAIL 10.15: attachment.id = %', v_row #>> '{attachment,id}';
+  end if;
+  if v_row #>> '{attachment,name}' <> 'file-1.pdf' then
+    raise exception 'POLICY-BATTERY FAIL 10.15: attachment.name = %', v_row #>> '{attachment,name}';
+  end if;
+  if v_row #>> '{attachment,mime_type}' <> 'application/pdf' then
+    raise exception 'POLICY-BATTERY FAIL 10.15: attachment.mime_type = %', v_row #>> '{attachment,mime_type}';
+  end if;
+  if v_row #>> '{attachment,size_bytes}' <> '1024' then
+    raise exception 'POLICY-BATTERY FAIL 10.15: attachment.size_bytes = %', v_row #>> '{attachment,size_bytes}';
+  end if;
+  select attachment_file_id into v_file
+    from public.messages
+   where id = (v_row ->> 'id')::uuid;
+  if v_file <> '70000000-0000-4000-8000-000000000001' then
+    raise exception 'POLICY-BATTERY FAIL 10.15: stored attachment_file_id = %', v_file;
+  end if;
+end $$;
+reset role;
+
+-- CHECK 10.16 — NEG (cross-matter file): thread 1 is matter 1, but file-2
+-- belongs to matter 2 — the attachment gate denies with check_violation and
+-- NOTHING is written (no message row, no audit row; 10.18 pins the count).
+set role authenticated;
+do $$
+declare
+  v_row jsonb;
+begin
+  perform set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000002', false);
+  perform set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000002"}', false);
+  begin
+    select public.send_message(
+             '60000000-0000-4000-8000-000000000001',
+             'Cross-matter attachment attempt',
+             '70000000-0000-4000-8000-000000000002'
+           ) into v_row;
+    raise exception 'POLICY-BATTERY FAIL 10.16: cross-matter attachment send succeeded';
+  exception when check_violation then
+    null; -- expected: the W2 attachment gate
+  end;
+  if exists (
+    select 1 from public.messages
+     where body = 'Cross-matter attachment attempt'
+  ) then
+    raise exception 'POLICY-BATTERY FAIL 10.16: denied send wrote a message row';
+  end if;
+end $$;
+reset role;
+
+-- CHECK 10.17 — NEG (unknown file): a reserved-but-never-seeded file id is
+-- denied with check_violation and writes nothing.
+set role authenticated;
+do $$
+declare
+  v_row jsonb;
+begin
+  perform set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000002', false);
+  perform set_config('request.jwt.claims', '{"sub":"10000000-0000-4000-8000-000000000002"}', false);
+  begin
+    select public.send_message(
+             '60000000-0000-4000-8000-000000000001',
+             'Unknown attachment attempt',
+             '70000000-0000-4000-8000-00000000ffff'
+           ) into v_row;
+    raise exception 'POLICY-BATTERY FAIL 10.17: unknown-file attachment send succeeded';
+  exception when check_violation then
+    null; -- expected: the W2 attachment gate
+  end;
+  if exists (
+    select 1 from public.messages
+     where body = 'Unknown attachment attempt'
+  ) then
+    raise exception 'POLICY-BATTERY FAIL 10.17: denied send wrote a message row';
+  end if;
+end $$;
+reset role;
+
+-- CHECK 10.18 — §8 negative (W2): after the attachment deny rows, exactly
+-- FOUR message:create audit rows exist — the two original positives (10.01,
+-- 10.02), the legacy-shape positive (10.14) and the attachment positive
+-- (10.15). A denied attachment send writes NO audit row (the gate raises
+-- before the insert and write_audit), and a linked file never appears in the
+-- redacted summary.
+do $$
+declare
+  v_cnt bigint;
+begin
+  select count(*) into v_cnt
+    from public.audit_events
+   where action = 'message:create';
+  if v_cnt <> 4 then
+    raise exception 'POLICY-BATTERY FAIL 10.18: message:create audit rows = % after the W2 rows, want exactly 4', v_cnt;
+  end if;
+  if exists (
+    select 1 from public.audit_events
+     where action = 'message:create'
+       and redacted_summary <> 'message sent'
+  ) then
+    raise exception 'POLICY-BATTERY FAIL 10.18: an audit summary leaked beyond the redacted generic';
   end if;
 end $$;

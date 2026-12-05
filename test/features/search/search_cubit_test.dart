@@ -625,6 +625,7 @@ class _StubMessageGateway implements MessageGateway {
     String threadId,
     String body, {
     String? authorDisplayName,
+    String? attachmentFileId,
   }) async {
     // Not exercised by the search cubit tests.
     return Result<Message>.failure(
