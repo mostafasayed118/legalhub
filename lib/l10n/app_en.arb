@@ -1893,12 +1893,14 @@
   "discussionsComposerHint": "Write a message…",
   "discussionsSend": "Send message",
   "discussionsAttach": "Attach a file",
-  "discussionsTag": "Tag a matter",
+  "discussionsTag": "Tag a participant",
   "discussionsYou": "You",
   "discussionsComposerLocalNote": "Demo mode — messages stay in this session.",
   "discussionsAttachSheetTitle": "Attach from matter files",
   "discussionsAttachEmpty": "No files on this matter yet.",
   "discussionsAttachError": "Couldn't load the matter files.",
   "discussionsAttachmentRemove": "Remove attachment",
-  "discussionsAttachmentOpenError": "Couldn't open this file."
+  "discussionsAttachmentOpenError": "Couldn't open this file.",
+  "discussionsMentionSheetTitle": "Mention a participant",
+  "discussionsMentionEmpty": "No participants on this thread yet."
 }

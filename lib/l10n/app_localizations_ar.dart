@@ -5214,7 +5214,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get discussionsAttach => 'إرفاق ملف';
 
   @override
-  String get discussionsTag => 'وسم ملف';
+  String get discussionsTag => 'أشِر إلى مشارك';
 
   @override
   String get discussionsYou => 'أنت';
@@ -5237,4 +5237,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get discussionsAttachmentOpenError => 'تعذّر فتح هذا الملف.';
+
+  @override
+  String get discussionsMentionSheetTitle => 'أشِر إلى أحد المشاركين';
+
+  @override
+  String get discussionsMentionEmpty => 'لا يوجد مشاركون في هذه المناقشة بعد.';
 }
