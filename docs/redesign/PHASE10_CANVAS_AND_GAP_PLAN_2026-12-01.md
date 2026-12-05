@@ -387,3 +387,91 @@ ADR-only item. The surface also remains route-only: no Home entry and no
 `/messages` AppBar action, unchanged from §7. The keyboard fix is proven by
 widget tests, not by a second device capture; a device re-check can ride the
 next attached-device pass.
+
+---
+
+## 9. Matter Discussion — W2 attachments + W3 mentions (2026-12-05)
+
+**Status: LANDED.** W2 (one matter file per post) and W3 (`@Name` mentions)
+landed on top of §8, with end-to-end encryption still parked. This section
+supersedes the §8 "Still not built" sentence about W2/W3; the §8 paragraphs
+stay as written because they recorded the 2026-12-04 state.
+
+| Item | Record |
+|---|---|
+| W2 PR | #63 — `feat(discussions): link one matter file per post (W2)` |
+| W2 commit | `e57a7ad` (branch `feat/w2-attachments`; 48 files, +2,561/−147) |
+| W2 merge | `dfd47ef` on `main` (merge commit, branch deleted) |
+| W3 PR | #64 — `feat(discussions): highlight and insert @mentions (W3)` |
+| W3 commit | `9a5e9cc` (branch `feat/w3-mentions`; 14 files, +548/−21) |
+| W3 merge | `7acd07a` on `main` (merge commit, branch deleted) |
+| Docs PR | #65 — `docs(discussions): record the W2/W3 device pass`; merge `6e0b420` |
+| PR CI | W2 run `47537463900`: `format + analyze + test` pass (6m29s), `release bundle + debug APK ABI` pass (4m44s). W3 run `47539620265`: 6m10s / 5m10s. Docs run `47541651086`: 6m1s / 5m23s |
+| Gates | Local at each tip: analyze 0, format 0 changed, ledger PASS (115), ARB PASS (en = ar = tr = 1,566), policy PASS (126 checks) |
+| Suite | **2,722 passed / 12 skipped**; **2,694 tracked declarations**; pins updated at `README.md:36` and `docs/DEEP_DIVE.md` (~125, ~478–481) |
+| Device pass | `docs/device_e2e_2026-12-05_7acd07a.md` on the Infinix X6882 (W1 IME re-check, W2 flow, W3 flow) |
+
+**W2 — schema and contract.** `supabase/migrations/37_message_attachments.sql`
+(+ `.down.sql`) adds a nullable `messages.attachment_file_id` FK
+(`on delete set null`) and its reverse index. No new table, grant or policy:
+writes stay inside the definer `send_message`, reads ride the existing
+`messages`/`files` assignment policies. `supabase/rpc/send_message.sql` drops
+the 2-arg function first so PostgREST always resolves exactly one signature;
+the 3-arg function gates the file on the thread's own org **and** matter
+before insert/audit, returns the row with a nested `attachment` object whose
+keys match the read-path embed, and leaves the Q1–Q6 gate and §8 audit
+untouched. Battery 10.14–10.18 in `supabase/tests/10_send_message_rls.sql`
+pins the link, the cross-matter/unknown-file denials and the null arm.
+
+**W2 — client.** `MessageAttachment` VO plus `Message.attachment`; one guarded
+mapper serves both wire shapes. `MessageGateway.sendMessage` takes the
+optional id and omits `p_attachment_file_id` when null, so every existing
+caller keeps its exact params. `SupabaseDiscussionGateway` now takes
+`(MessageGateway, StorageGateway)`, resolves the thread matter fail-closed (a
+null `matter_id` never widens the picker), lists the matter's files for the
+picker, and maps the linked file to the one design chip. `DiscussionThreadCubit`
+gains `loadAttachments` / `selectAttachment` / `clearAttachment` /
+`attachmentUrl`; the pending chip clears only on an accepted send. The
+composer's attach button opens a sheet with loading / error + retry / empty /
+list states; tapping a sent chip opens a short-lived signed URL through the
+same `StorageGateway` the Files tab uses. 5 new l10n keys.
+
+**W3 — mentions.** `lib/features/discussions/domain/mention_parser.dart`:
+`findMentionSpans(body, participants)` returns non-overlapping `@Name` ranges,
+longest participant name first, case-insensitive, Unicode word-boundary
+guarded (`\p{L}\p{N}_`), so `mail@Ann.com`, `@Anna` (roster only `Ann`) and
+`@أحمد` inside `@أحمدي` never match. The post body renders through `Text.rich`
+with primary + `w600` mention spans; a body without mentions keeps the same
+single-style `Text` path. The existing tag button opens a participant sheet
+seeded from the loaded thread roster and inserts `@Name ` at the caret (append
+when the field has no valid selection), then re-focuses the field. Tooltip
+copy moved from "Tag a matter" to "Tag a participant" in en/ar/tr; 2 new keys.
+No notification producer, identity claim or mention persistence: highlights
+are derived from the body and roster, so they survive reloads without a schema.
+
+**Migration 37 is repo-only.** The current token cannot upgrade the cloud
+project (`DbConfigLoginRoleStatusError`, 403), so the migration and the 3-arg
+RPC are delivered in the repo for the owner to apply. Until then the live
+backend still serves the 2-arg function and the attachment picker's real-wire
+path is unproven by construction.
+
+**Tests added.** W2: fake-gateway corpus/picker/URL tests, adapter
+list/scope/not-found/fail-closed/URL/link-mapping tests, cubit attachment
+tests, screen tests for the picker (states, pending chip, chip open, seeded
+chip demo note) and 11 doubled test files updated. W3: an 11-row parser table
+and 3 widget tests (rendered highlight style, caret insert, empty-roster
+sheet). No frozen test was edited.
+
+**Device pass (2026-12-05).** Real Infinix X6882: the W1 IME re-check
+(composer field `y=2016 → y=1251` with `mInputShown=true`, fully above the
+keyboard), the W2 flow (picker with two matter files and sizes → pending chip
+→ sent chip → chip-opened Chrome), and the W3 flow (roster sheet → insert at
+caret `Ping please@Elena Rodriguez ` → sent post carries the exact text). No
+`E/flutter`, overflow or `RenderFlex` hits. Evidence:
+`docs/device_e2e_2026-12-05_7acd07a.md`.
+
+**Still not built.** Applying migration 37 live; a real signed-URL open (the
+device pass used the fake's demo URL); mention notifications/identity; the
+route-only entry (no Home/`/messages` action, unchanged from §7); end-to-end
+encryption (parked on owner key-management, threat-model and recovery
+decisions).
