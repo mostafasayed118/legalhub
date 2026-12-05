@@ -604,6 +604,7 @@ class _StubMessageGateway implements MessageGateway {
     String threadId,
     String body, {
     String? authorDisplayName,
+    String? attachmentFileId,
   }) async {
     sendCalls++;
     sentThreadId = threadId;

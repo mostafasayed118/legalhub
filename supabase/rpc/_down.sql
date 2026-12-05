@@ -34,6 +34,7 @@ drop function if exists public.read_platform_audit();
 drop function if exists public.read_platform_audit(int, int);
 drop function if exists public.list_org_members_metadata(uuid);
 drop function if exists public.send_message(uuid, text);
+drop function if exists public.send_message(uuid, text, uuid);
 drop function if exists public.create_matter(uuid, text, text, uuid, uuid);
 drop function if exists public.create_task(uuid, text, uuid);
 drop function if exists public.advance_task_status(uuid, text);

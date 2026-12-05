@@ -17,11 +17,14 @@ import 'discussion_realtime_event.dart';
 /// [FakeDiscussionGateway] with the design's synthetic corpus.
 ///
 /// [fetchThread] stays the read surface for one transcript; [sendPost] is the
-/// insert-only write path (server gate `messages_insert_assigned`; no
-/// edit/delete/attachments in this slice) and [watchPosts] is the live
-/// INSERT channel. Attachments, citations and review flags have no column on
-/// the messaging schema — mapped rows carry empty/null/false for those
-/// design fields rather than fabricated values.
+/// write path and [watchPosts] is the live INSERT channel. W2 (2026-12-05)
+/// adds the attachment arm: [fetchAttachments] lists the thread matter's
+/// existing files (the same audited Files-tab upload path — the discussion
+/// never uploads), [sendPost] links one file id through the extended
+/// `send_message` RPC, and [attachmentDownloadUrl] mints the short-lived
+/// signed URL for a chip. Citations and review flags still have no column on
+/// the messaging schema — mapped rows carry empty/null/false for those design
+/// fields rather than fabricated values.
 ///
 /// Return convention matches the project's [Result] boundary (§D.4) —
 /// failures arrive as `Failure` with `AppError`, never raw exceptions.
@@ -35,14 +38,33 @@ abstract interface class DiscussionGateway {
   /// unknown id (a deep link may carry a stale id).
   Future<Result<DiscussionThreadDetail>> fetchThread(String threadId);
 
-  /// Sends one post on the thread (insert-only). The returned post is the
-  /// persisted row; consumers dedupe by id because the live channel may
-  /// deliver it too. [authorDisplayName] is the session's stored display
-  /// name — never an identity claim (the messaging D-RT4 convention).
+  /// The thread matter's existing files, as the composer's attachment
+  /// picker lists them (W2). Server-side this is `files_select_assigned`
+  /// scoped to the thread's own matter; the fake serves a deterministic
+  /// two-file corpus. Empty means the matter has no files yet — an error
+  /// means the list could not be read (the sheet shows a retry).
+  Future<Result<List<DiscussionAttachment>>> fetchAttachments(String threadId);
+
+  /// Sends one post on the thread. The returned post is the persisted row;
+  /// consumers dedupe by id because the live channel may deliver it too.
+  /// [authorDisplayName] is the session's stored display name — never an
+  /// identity claim (the messaging D-RT4 convention). W2's
+  /// [attachmentFileId] links one existing matter file through the audited
+  /// send RPC; the server gate rejects a file from another matter.
   Future<Result<DiscussionPost>> sendPost(
     String threadId,
     String body, {
     String? authorDisplayName,
+    String? attachmentFileId,
+  });
+
+  /// A short-lived signed URL for one linked matter file (W2). The storage
+  /// gateway owns the 60-second TTL and the bucket policy; a file the caller
+  /// cannot read fails as `attachment_not_found` rather than a raw provider
+  /// error.
+  Future<Result<Uri>> attachmentDownloadUrl({
+    required String threadId,
+    required String fileId,
   });
 
   /// Live INSERT delivery for one discussion. The fake is a deterministic

@@ -397,6 +397,10 @@ apply_slice() {
   psql_apply "$SUPABASE_DIR/migrations/32_legal_library.sql" "apply migrations/32_legal_library.sql"
   psql_apply "$SUPABASE_DIR/migrations/33_library_user_data.sql" "apply migrations/33_library_user_data.sql"
   psql_apply "$SUPABASE_DIR/migrations/34_polish_profile_and_deletion.sql" "apply migrations/34_polish_profile_and_deletion.sql"
+  # 35 (helper revokes) and 36 (pg_cron/pg_net edge wiring) are not part of the
+  # battery's schema surface; 37 IS required: rpc/send_message.sql writes the
+  # attachment_file_id column it adds.
+  psql_apply "$SUPABASE_DIR/migrations/37_message_attachments.sql" "apply migrations/37_message_attachments.sql"
   # 03_platform_config_seed.sql is deliberately NOT applied: its owner token
   # is an apply-time substitution placeholder for the dev project; the
   # battery's fixtures seed the rehearsal project's own owner row (D-P0C3

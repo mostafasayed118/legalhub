@@ -205,7 +205,9 @@ void main() {
 
       expect(rows, hasLength(1));
       expect(calls, <String>[
-        'messages:id, thread_id, author_display_name, body, sent_at|thread-9',
+        'messages:id, thread_id, author_display_name, body, sent_at, '
+            'attachment_file_id, attachment:files(id, name, mime_type, '
+            'size_bytes)|thread-9',
       ]);
     });
 
@@ -338,6 +340,26 @@ void main() {
       // derived from profiles inside the function, never sent by the client.
       expect(rpcCalls, <String>[
         'send_message:p_thread_id,p_body:thread-1,Body',
+      ]);
+    });
+
+    test('sendMessage sends the W2 attachment id only when non-null', () async {
+      rpcData['send_message'] = <String, dynamic>{
+        'id': 'msg-3',
+        'thread_id': 'thread-1',
+        'author_display_name': 'Demo Partner',
+        'body': 'Body',
+        'sent_at': '2026-08-08T12:00:00.000Z',
+      };
+
+      await api.sendMessage('thread-1', 'Body');
+      await api.sendMessage('thread-1', 'Body', attachmentFileId: 'file-1');
+
+      // The legacy call keeps the exact two-param shape; the attachment arm
+      // appends p_attachment_file_id.
+      expect(rpcCalls, <String>[
+        'send_message:p_thread_id,p_body:thread-1,Body',
+        'send_message:p_thread_id,p_body,p_attachment_file_id:thread-1,Body,file-1',
       ]);
     });
 

@@ -1895,5 +1895,10 @@
   "discussionsAttach": "Attach a file",
   "discussionsTag": "Tag a matter",
   "discussionsYou": "You",
-  "discussionsComposerLocalNote": "Demo mode — messages stay in this session."
+  "discussionsComposerLocalNote": "Demo mode — messages stay in this session.",
+  "discussionsAttachSheetTitle": "Attach from matter files",
+  "discussionsAttachEmpty": "No files on this matter yet.",
+  "discussionsAttachError": "Couldn't load the matter files.",
+  "discussionsAttachmentRemove": "Remove attachment",
+  "discussionsAttachmentOpenError": "Couldn't open this file."
 }

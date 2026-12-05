@@ -41,6 +41,8 @@ class _StubDiscussionGateway implements DiscussionGateway {
   _StubDiscussionGateway({
     DiscussionThreadDetail? detail,
     this.sendResult,
+    this.attachmentsResult,
+    this.attachmentUrlResult,
     this.watchStream = const Stream<DiscussionRealtimeEvent>.empty(),
   }) : detail = detail ?? _detail;
 
@@ -54,7 +56,13 @@ class _StubDiscussionGateway implements DiscussionGateway {
   String? sentThreadId;
   String? sentBody;
   String? sentAuthor;
+  String? sentAttachmentFileId;
   String? watchedThreadId;
+  Result<List<DiscussionAttachment>>? attachmentsResult;
+  Result<Uri>? attachmentUrlResult;
+  int attachmentsCalls = 0;
+  String? downloadedThreadId;
+  String? downloadedFileId;
 
   @override
   Future<Result<List<DiscussionThread>>> fetchThreads() async =>
@@ -67,15 +75,39 @@ class _StubDiscussionGateway implements DiscussionGateway {
   }
 
   @override
+  Future<Result<List<DiscussionAttachment>>> fetchAttachments(
+    String threadId,
+  ) async {
+    attachmentsCalls++;
+    return attachmentsResult ??
+        Result<List<DiscussionAttachment>>.success(
+          const <DiscussionAttachment>[],
+        );
+  }
+
+  @override
+  Future<Result<Uri>> attachmentDownloadUrl({
+    required String threadId,
+    required String fileId,
+  }) async {
+    downloadedThreadId = threadId;
+    downloadedFileId = fileId;
+    return attachmentUrlResult ??
+        Result<Uri>.success(Uri.parse('https://example.com/$fileId'));
+  }
+
+  @override
   Future<Result<DiscussionPost>> sendPost(
     String threadId,
     String body, {
     String? authorDisplayName,
+    String? attachmentFileId,
   }) async {
     sendCalls++;
     sentThreadId = threadId;
     sentBody = body;
     sentAuthor = authorDisplayName;
+    sentAttachmentFileId = attachmentFileId;
     return sendResult ??
         Result<DiscussionPost>.failure(
           const AppError(code: 'unused', userMessage: 'unused'),
@@ -267,6 +299,135 @@ void main() {
       await pumpEventQueue();
 
       expect(gateway.fetchCalls, 2);
+    });
+
+    test('loadAttachments fills the picker from the gateway', () async {
+      final DiscussionAttachment file = const DiscussionAttachment(
+        fileId: 'file-1',
+        fileName: 'Demo retainer scan',
+        mimeType: 'application/pdf',
+        sizeBytes: 245760,
+      );
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        attachmentsResult: Result<List<DiscussionAttachment>>.success(
+          <DiscussionAttachment>[file],
+        ),
+      );
+      final DiscussionThreadCubit cubit = DiscussionThreadCubit(gateway);
+      addTearDown(cubit.close);
+
+      await cubit.loadAttachments('discussion-1');
+
+      expect(gateway.attachmentsCalls, 1);
+      expect(cubit.state.attachmentsLoading, isFalse);
+      expect(cubit.state.attachmentsError, isNull);
+      expect(cubit.state.attachments, <DiscussionAttachment>[file]);
+    });
+
+    test('loadAttachments surfaces a failure for the sheet retry', () async {
+      const AppError unavailable = AppError(
+        code: 'attachment_load_failed',
+        userMessage: 'Unable to load the matter files. Please try again.',
+      );
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        attachmentsResult: const Result<List<DiscussionAttachment>>.failure(
+          unavailable,
+        ),
+      );
+      final DiscussionThreadCubit cubit = DiscussionThreadCubit(gateway);
+      addTearDown(cubit.close);
+
+      await cubit.loadAttachments('discussion-1');
+
+      expect(cubit.state.attachmentsLoading, isFalse);
+      expect(cubit.state.attachmentsError, unavailable);
+      expect(cubit.state.attachments, isEmpty);
+    });
+
+    test(
+      'selectAttachment and clearAttachment manage the pending chip',
+      () async {
+        final DiscussionThreadCubit cubit = DiscussionThreadCubit(
+          _StubDiscussionGateway(),
+        );
+        addTearDown(cubit.close);
+        const DiscussionAttachment file = DiscussionAttachment(
+          fileId: 'file-1',
+          fileName: 'Demo retainer scan',
+        );
+
+        cubit.selectAttachment(file);
+        expect(cubit.state.pendingAttachment, file);
+
+        cubit.clearAttachment();
+        expect(cubit.state.pendingAttachment, isNull);
+      },
+    );
+
+    test(
+      'send links the pending attachment and clears it on success',
+      () async {
+        final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+          sendResult: Result<DiscussionPost>.success(_post('sent-1', 'Sent')),
+        );
+        final DiscussionThreadCubit cubit = DiscussionThreadCubit(gateway);
+        addTearDown(cubit.close);
+        await cubit.load('discussion-1');
+        cubit.selectAttachment(
+          const DiscussionAttachment(
+            fileId: 'file-1',
+            fileName: 'Demo retainer scan',
+          ),
+        );
+
+        await cubit.send('discussion-1', 'Sent');
+
+        expect(gateway.sentAttachmentFileId, 'file-1');
+        expect(cubit.state.pendingAttachment, isNull);
+      },
+    );
+
+    test('a failed send keeps the pending attachment for retry', () async {
+      const AppError denied = AppError(
+        code: 'message_send_denied',
+        userMessage: 'You do not have permission to send messages here.',
+        kind: AppErrorKind.denied,
+      );
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        sendResult: const Result<DiscussionPost>.failure(denied),
+      );
+      final DiscussionThreadCubit cubit = DiscussionThreadCubit(gateway);
+      addTearDown(cubit.close);
+      await cubit.load('discussion-1');
+      const DiscussionAttachment file = DiscussionAttachment(
+        fileId: 'file-1',
+        fileName: 'Demo retainer scan',
+      );
+      cubit.selectAttachment(file);
+
+      await cubit.send('discussion-1', 'Hello');
+
+      expect(cubit.state.sendError, denied);
+      expect(cubit.state.pendingAttachment, file);
+    });
+
+    test('attachmentUrl delegates to the gateway', () async {
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        attachmentUrlResult: Result<Uri>.success(
+          Uri.parse('https://example.com/file-1'),
+        ),
+      );
+      final DiscussionThreadCubit cubit = DiscussionThreadCubit(gateway);
+      addTearDown(cubit.close);
+
+      final Result<Uri> result = await cubit.attachmentUrl(
+        'discussion-1',
+        'file-1',
+      );
+
+      expect(gateway.downloadedThreadId, 'discussion-1');
+      expect(gateway.downloadedFileId, 'file-1');
+      expect(result, isA<Success<Uri>>());
     });
 
     test('close cancels the live subscription', () async {

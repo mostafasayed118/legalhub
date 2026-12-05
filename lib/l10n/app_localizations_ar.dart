@@ -5222,4 +5222,19 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get discussionsComposerLocalNote =>
       'وضع تجريبي — الرسائل تبقى في هذه الجلسة فقط.';
+
+  @override
+  String get discussionsAttachSheetTitle => 'إرفاق من ملفات القضية';
+
+  @override
+  String get discussionsAttachEmpty => 'لا توجد ملفات على هذه القضية بعد.';
+
+  @override
+  String get discussionsAttachError => 'تعذّر تحميل ملفات القضية.';
+
+  @override
+  String get discussionsAttachmentRemove => 'إزالة المرفق';
+
+  @override
+  String get discussionsAttachmentOpenError => 'تعذّر فتح هذا الملف.';
 }

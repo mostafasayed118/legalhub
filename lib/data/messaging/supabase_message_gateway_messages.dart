@@ -39,8 +39,11 @@ mixin _SupabaseMessageMethods on _SupabaseMessageBase {
   /// Maps one raw message row to the [Message] VO.
   ///
   /// Every cast below is guarded above (id/thread_id/author_display_name/
-  /// body/sent_at), so a malformed row surfaces as a typed FormatException →
-  /// AppError, never a raw TypeError across the boundary.
+  /// body/sent_at/attachment), so a malformed row surfaces as a typed
+  /// FormatException → AppError, never a raw TypeError across the boundary.
+  /// [Message.attachment] is null for a plain message AND when the embed is
+  /// absent (a linked file the RLS gate did not resolve) — the surface then
+  /// renders no chip rather than a fabricated one.
   Message _messageFromRow(Map<String, dynamic> row) {
     final Object? id = row['id'];
     if (id is! String || id.isEmpty) {
@@ -63,6 +66,42 @@ mixin _SupabaseMessageMethods on _SupabaseMessageBase {
       authorDisplayName: author,
       body: body,
       sentAt: DateTime.parse(sentAt).toLocal(),
+      attachment: _attachmentFromRow(row['attachment']),
+    );
+  }
+
+  /// Maps the shared attachment shape (W2): the read-path embed and the send
+  /// RPC's nested object use the same keys (`id`, `name`, `mime_type`,
+  /// `size_bytes`), so one guarded mapper serves both. A non-null value with
+  /// a missing/empty required field is provider drift and surfaces loudly.
+  MessageAttachment? _attachmentFromRow(Object? raw) {
+    if (raw == null) {
+      return null;
+    }
+    if (raw is! Map<String, dynamic>) {
+      throw FormatException('Message attachment is not an object');
+    }
+    final Object? fileId = raw['id'];
+    if (fileId is! String || fileId.isEmpty) {
+      throw FormatException('Message attachment has no id');
+    }
+    final Object? fileName = raw['name'];
+    if (fileName is! String || fileName.isEmpty) {
+      throw FormatException('Message attachment has no name');
+    }
+    final Object? mimeType = raw['mime_type'];
+    if (mimeType is! String || mimeType.isEmpty) {
+      throw FormatException('Message attachment has no mime_type');
+    }
+    final Object? sizeBytes = raw['size_bytes'];
+    if (sizeBytes is! int || sizeBytes < 0) {
+      throw FormatException('Message attachment has no valid size_bytes');
+    }
+    return MessageAttachment(
+      fileId: fileId,
+      fileName: fileName,
+      mimeType: mimeType,
+      sizeBytes: sizeBytes,
     );
   }
 
@@ -88,6 +127,7 @@ mixin _SupabaseMessageMethods on _SupabaseMessageBase {
     String threadId,
     String body, {
     String? authorDisplayName,
+    String? attachmentFileId,
   }) async {
     try {
       // D-SM2: the audited `send_message` RPC returns the persisted row
@@ -98,13 +138,19 @@ mixin _SupabaseMessageMethods on _SupabaseMessageBase {
       // round-trip — never a fabricated VO. `authorDisplayName` stays in
       // the domain contract (the fake's seam) but is intentionally unused
       // on the real path: the RPC derives the stored author in-function.
+      // W2's [attachmentFileId] goes to the same RPC, which gates it on the
+      // thread's matter and returns the nested attachment object.
       //
       // A malformed RPC row surfaces loudly through the shared
       // `_messageFromRow` guard (provider drift, never a silently wrong
       // sent message). The live channel (D-LV4) still delivers the row if
       // it landed, so the consumer's dedupe-by-id recovers the visible
       // append.
-      final Map<String, dynamic> row = await _api.sendMessage(threadId, body);
+      final Map<String, dynamic> row = await _api.sendMessage(
+        threadId,
+        body,
+        attachmentFileId: attachmentFileId,
+      );
       return Result<Message>.success(_messageFromRow(row));
     } on SupabaseMessageException catch (e) {
       return Result<Message>.failure(_mapSendFailure(e));

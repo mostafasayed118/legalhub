@@ -155,13 +155,17 @@ class FakeMessageGateway implements MessageGateway {
     String threadId,
     String body, {
     String? authorDisplayName,
+    String? attachmentFileId,
   }) async {
     // D-LV1 dev fake: a deterministic per-thread append — a stable id, the
     // caller's display name when provided (the stored-name convention,
     // D-RT4) else the neutral generic, the sent body verbatim, and a fixed
     // timestamp (no clock reads — the determinism pin). The returned row is
     // appended so fetchMessages reflects it; an unknown thread id is an
-    // honest success (the dev fake has no server gate).
+    // honest success (the dev fake has no server gate). W2's
+    // [attachmentFileId] is accepted for contract parity; this fake has no
+    // matter-file corpus (the discussion fake owns that path), so the
+    // appended row carries no attachment rather than a fabricated name.
     final List<Message> sent = _sentByThread.putIfAbsent(
       threadId,
       () => <Message>[],

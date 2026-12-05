@@ -9461,6 +9461,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Demo mode — messages stay in this session.'**
   String get discussionsComposerLocalNote;
+
+  /// No description provided for @discussionsAttachSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach from matter files'**
+  String get discussionsAttachSheetTitle;
+
+  /// No description provided for @discussionsAttachEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No files on this matter yet.'**
+  String get discussionsAttachEmpty;
+
+  /// No description provided for @discussionsAttachError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the matter files.'**
+  String get discussionsAttachError;
+
+  /// No description provided for @discussionsAttachmentRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove attachment'**
+  String get discussionsAttachmentRemove;
+
+  /// No description provided for @discussionsAttachmentOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open this file.'**
+  String get discussionsAttachmentOpenError;
 }
 
 class _AppLocalizationsDelegate

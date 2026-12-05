@@ -16,12 +16,15 @@ import 'discussion_thread_state.dart';
 /// [load] fetches the tapped thread's posts on screen open. [subscribe] opens
 /// the live INSERT channel: delivered rows append (deduped by id, newest
 /// [maxRetainedPosts] retained) and a reconnect signal re-backfills via the
-/// shipped [DiscussionGateway.fetchThread] read. [send] is the insert-only
-/// write path — on success the persisted row appends (the live channel may
-/// also deliver it; dedupe handles the double-add), on failure the composer
-/// shows the error inline and keeps the draft. Widgets render
-/// [DiscussionThreadState] and dispatch intents; they never call the
-/// gateway directly.
+/// shipped [DiscussionGateway.fetchThread] read. [send] is the write path —
+/// on success the persisted row appends (the live channel may also deliver
+/// it; dedupe handles the double-add), on failure the composer shows the
+/// error inline and keeps the draft. W2 adds the attachment arm:
+/// [loadAttachments] fills the picker with the thread matter's files,
+/// [selectAttachment]/[clearAttachment] manage the one pending chip, [send]
+/// links it through the audited RPC, and [attachmentUrl] mints a chip's
+/// short-lived signed URL. Widgets render [DiscussionThreadState] and
+/// dispatch intents; they never call the gateway directly.
 class DiscussionThreadCubit extends Cubit<DiscussionThreadState> {
   DiscussionThreadCubit(this._gateway) : super(const DiscussionThreadState());
 
@@ -202,10 +205,80 @@ class DiscussionThreadCubit extends Cubit<DiscussionThreadState> {
     return _retained(merged);
   }
 
-  /// Sends one post on the discussion (insert-only). While in flight the
-  /// composer disables; a failure surfaces
-  /// [DiscussionThreadState.sendError] inline and the composer keeps the
-  /// draft for a retry.
+  /// Loads the thread matter's existing files for the attachment picker
+  /// (W2). The sheet is rebuilt from [DiscussionThreadState] — loading,
+  /// error (with retry), empty, or the list. A duplicate call while a load is
+  /// in flight is ignored, and a thrown gateway lands on the error arm so the
+  /// sheet can never stay stuck on the spinner.
+  Future<void> loadAttachments(String threadId) async {
+    if (isClosed || state.attachmentsLoading) {
+      return;
+    }
+    emit(state.copyWith(attachmentsLoading: true, attachmentsError: null));
+    final Result<List<DiscussionAttachment>> result;
+    try {
+      result = await _gateway.fetchAttachments(threadId);
+    } catch (_) {
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            attachmentsLoading: false,
+            attachmentsError: const AppError(
+              code: 'attachment_load_failed',
+              userMessage: 'Unable to load the matter files. Please try again.',
+            ),
+          ),
+        );
+      }
+      return;
+    }
+    if (isClosed) {
+      return;
+    }
+    switch (result) {
+      case Success<List<DiscussionAttachment>>(value: final files):
+        emit(
+          state.copyWith(
+            attachmentsLoading: false,
+            attachmentsError: null,
+            attachments: files,
+          ),
+        );
+      case Failure<List<DiscussionAttachment>>(error: final AppError error):
+        emit(
+          state.copyWith(attachmentsLoading: false, attachmentsError: error),
+        );
+    }
+  }
+
+  /// Marks [attachment] as the file the next send links. Selecting another
+  /// file replaces it (the composer shows one chip, matching the schema's
+  /// one-link column).
+  void selectAttachment(DiscussionAttachment attachment) {
+    if (isClosed) {
+      return;
+    }
+    emit(state.copyWith(pendingAttachment: attachment));
+  }
+
+  /// Removes the pending chip without sending.
+  void clearAttachment() {
+    if (isClosed) {
+      return;
+    }
+    emit(state.copyWith(pendingAttachment: null));
+  }
+
+  /// A short-lived signed URL for one linked file (W2). The screen opens it
+  /// through the [UriOpener] port; failures surface the open-error snackbar.
+  Future<Result<Uri>> attachmentUrl(String threadId, String fileId) {
+    return _gateway.attachmentDownloadUrl(threadId: threadId, fileId: fileId);
+  }
+
+  /// Sends one post on the discussion. While in flight the composer
+  /// disables; a failure surfaces [DiscussionThreadState.sendError] inline
+  /// and the composer keeps the draft for a retry. W2's pending attachment
+  /// rides the same call and is cleared only with the accepted send.
   Future<void> send(
     String threadId,
     String body, {
@@ -233,12 +306,16 @@ class DiscussionThreadCubit extends Cubit<DiscussionThreadState> {
       return;
     }
     emit(state.copyWith(sending: true, sendError: null));
+    // W2: the pending chip rides this attempt; it is cleared only with the
+    // accepted send (a failure keeps it for retry, like the body).
+    final DiscussionAttachment? attachment = state.pendingAttachment;
     final Result<DiscussionPost> result;
     try {
       result = await _gateway.sendPost(
         threadId,
         trimmed,
         authorDisplayName: authorDisplayName,
+        attachmentFileId: attachment?.fileId,
       );
     } catch (_) {
       // `sending` is itself the composer's in-flight guard; a thrown gateway
@@ -270,9 +347,10 @@ class DiscussionThreadCubit extends Cubit<DiscussionThreadState> {
   }
 
   /// The post-send state: the persisted row appended to a loaded transcript
-  /// (when not already present), with the in-flight flag cleared. When the
-  /// transcript is not loaded the row joins the pending buffer instead of
-  /// vanishing. The append keeps the newest [maxRetainedPosts] rows.
+  /// (when not already present), with the in-flight flag, the pending
+  /// attachment and the send error cleared. When the transcript is not loaded
+  /// the row joins the pending buffer instead of vanishing. The append keeps
+  /// the newest [maxRetainedPosts] rows.
   DiscussionThreadState _appendedSendState(DiscussionPost post) {
     final ViewState<DiscussionThreadDetail> current = state.view;
     if (current is ViewSuccess<DiscussionThreadDetail> &&
@@ -286,12 +364,17 @@ class DiscussionThreadCubit extends Cubit<DiscussionThreadState> {
         ),
         sending: false,
         sendError: null,
+        pendingAttachment: null,
       );
     }
     if (current is! ViewSuccess<DiscussionThreadDetail>) {
       _bufferLive(post);
     }
-    return state.copyWith(sending: false, sendError: null);
+    return state.copyWith(
+      sending: false,
+      sendError: null,
+      pendingAttachment: null,
+    );
   }
 
   @override

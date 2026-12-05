@@ -9,6 +9,7 @@ import 'package:legalhub/features/discussions/domain/discussion.dart';
 import 'package:legalhub/features/discussions/domain/discussion_gateway.dart';
 import 'package:legalhub/features/discussions/domain/discussion_realtime_event.dart';
 import 'package:legalhub/features/discussions/presentation/discussion_thread_screen.dart';
+import 'package:legalhub/features/storage/domain/uri_opener.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/pump_app.dart';
@@ -38,13 +39,24 @@ final DiscussionThreadDetail _detail = DiscussionThreadDetail(
 /// records the composer's write so a widget test can assert what the
 /// gateway actually received.
 class _StubDiscussionGateway implements DiscussionGateway {
-  _StubDiscussionGateway({this.sendResult});
+  _StubDiscussionGateway({
+    this.sendResult,
+    this.attachmentsResult,
+    this.attachmentUrlResult,
+    DiscussionThreadDetail? detail,
+  }) : detail = detail ?? _detail;
 
   Result<DiscussionPost>? sendResult;
+  Result<List<DiscussionAttachment>>? attachmentsResult;
+  Result<Uri>? attachmentUrlResult;
+  final DiscussionThreadDetail detail;
 
   int sendCalls = 0;
   String? sentThreadId;
   String? sentBody;
+  String? sentAttachmentFileId;
+  int attachmentsCalls = 0;
+  String? downloadedFileId;
 
   @override
   Future<Result<List<DiscussionThread>>> fetchThreads() async =>
@@ -52,17 +64,40 @@ class _StubDiscussionGateway implements DiscussionGateway {
 
   @override
   Future<Result<DiscussionThreadDetail>> fetchThread(String threadId) async =>
-      Result<DiscussionThreadDetail>.success(_detail);
+      Result<DiscussionThreadDetail>.success(detail);
+
+  @override
+  Future<Result<List<DiscussionAttachment>>> fetchAttachments(
+    String threadId,
+  ) async {
+    attachmentsCalls++;
+    return attachmentsResult ??
+        Result<List<DiscussionAttachment>>.success(
+          const <DiscussionAttachment>[],
+        );
+  }
+
+  @override
+  Future<Result<Uri>> attachmentDownloadUrl({
+    required String threadId,
+    required String fileId,
+  }) async {
+    downloadedFileId = fileId;
+    return attachmentUrlResult ??
+        Result<Uri>.success(Uri.parse('https://example.com/$fileId'));
+  }
 
   @override
   Future<Result<DiscussionPost>> sendPost(
     String threadId,
     String body, {
     String? authorDisplayName,
+    String? attachmentFileId,
   }) async {
     sendCalls++;
     sentThreadId = threadId;
     sentBody = body;
+    sentAttachmentFileId = attachmentFileId;
     return sendResult ??
         Result<DiscussionPost>.success(
           DiscussionPost(
@@ -243,5 +278,314 @@ void main() {
 
       expect(find.text('This discussion could not be loaded.'), findsOneWidget);
     });
+
+    testWidgets('the attach picker stages a matter file and send links it', (
+      tester,
+    ) async {
+      const DiscussionAttachment file = DiscussionAttachment(
+        fileId: 'file-1',
+        fileName: 'Demo retainer scan',
+        mimeType: 'application/pdf',
+        sizeBytes: 245760,
+      );
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        attachmentsResult: const Result<List<DiscussionAttachment>>.success(
+          <DiscussionAttachment>[file],
+        ),
+        sendResult: Result<DiscussionPost>.success(
+          DiscussionPost(
+            id: 'sent-1',
+            authorName: 'You',
+            isOwnPost: true,
+            sentAt: DateTime(2024, 10, 24, 12),
+            body: 'With a file',
+            attachments: const <DiscussionAttachment>[file],
+          ),
+        ),
+      );
+      await pumpApp(
+        tester,
+        home: const DiscussionThreadScreen(threadId: 'discussion-1'),
+        size: const Size(800, 1600),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<DiscussionGateway>(
+            () => gateway,
+          );
+        },
+      );
+
+      await tester.tap(find.byTooltip('Attach a file'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Attach from matter files'), findsOneWidget);
+      expect(find.text('Demo retainer scan'), findsOneWidget);
+      expect(find.text('240 KB'), findsOneWidget);
+
+      await tester.tap(find.text('Demo retainer scan'));
+      await tester.pumpAndSettle();
+
+      // The picked file is staged above the composer (not sent yet).
+      expect(find.byTooltip('Remove attachment'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'With a file');
+      await tester.pump();
+      await tester.tap(find.byIcon(Icons.send));
+      await tester.pumpAndSettle();
+
+      expect(gateway.sendCalls, 1);
+      expect(gateway.sentAttachmentFileId, 'file-1');
+      // The pending chip clears on the accepted send; the post's own chip
+      // renders the linked file.
+      expect(find.byTooltip('Remove attachment'), findsNothing);
+      expect(find.text('Demo retainer scan'), findsOneWidget);
+    });
+
+    testWidgets('the pending attachment can be removed before sending', (
+      tester,
+    ) async {
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        attachmentsResult: const Result<List<DiscussionAttachment>>.success(
+          <DiscussionAttachment>[
+            DiscussionAttachment(
+              fileId: 'file-1',
+              fileName: 'Demo retainer scan',
+            ),
+          ],
+        ),
+      );
+      await pumpApp(
+        tester,
+        home: const DiscussionThreadScreen(threadId: 'discussion-1'),
+        size: const Size(800, 1600),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<DiscussionGateway>(
+            () => gateway,
+          );
+        },
+      );
+
+      await tester.tap(find.byTooltip('Attach a file'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Demo retainer scan'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Remove attachment'));
+      await tester.pumpAndSettle();
+
+      expect(find.byTooltip('Remove attachment'), findsNothing);
+
+      await tester.enterText(find.byType(TextField), 'No file');
+      await tester.pump();
+      await tester.tap(find.byIcon(Icons.send));
+      await tester.pumpAndSettle();
+
+      expect(gateway.sentAttachmentFileId, isNull);
+    });
+
+    testWidgets('the attach picker shows the empty matter state', (
+      tester,
+    ) async {
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        attachmentsResult: const Result<List<DiscussionAttachment>>.success(
+          <DiscussionAttachment>[],
+        ),
+      );
+      await pumpApp(
+        tester,
+        home: const DiscussionThreadScreen(threadId: 'discussion-1'),
+        size: const Size(800, 1600),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<DiscussionGateway>(
+            () => gateway,
+          );
+        },
+      );
+
+      await tester.tap(find.byTooltip('Attach a file'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('No files on this matter yet.'), findsOneWidget);
+    });
+
+    testWidgets('the attach picker surfaces a load failure and retries', (
+      tester,
+    ) async {
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        attachmentsResult: const Result<List<DiscussionAttachment>>.failure(
+          AppError(
+            code: 'attachment_load_failed',
+            userMessage: 'Unable to load the matter files. Please try again.',
+          ),
+        ),
+      );
+      await pumpApp(
+        tester,
+        home: const DiscussionThreadScreen(threadId: 'discussion-1'),
+        size: const Size(800, 1600),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<DiscussionGateway>(
+            () => gateway,
+          );
+        },
+      );
+
+      await tester.tap(find.byTooltip('Attach a file'));
+      await tester.pumpAndSettle();
+
+      expect(find.text("Couldn't load the matter files."), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
+
+      gateway.attachmentsResult =
+          const Result<List<DiscussionAttachment>>.success(
+            <DiscussionAttachment>[
+              DiscussionAttachment(
+                fileId: 'file-1',
+                fileName: 'Demo retainer scan',
+              ),
+            ],
+          );
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Demo retainer scan'), findsOneWidget);
+    });
+
+    testWidgets('a linked chip opens the signed URL through UriOpener', (
+      tester,
+    ) async {
+      final _FakeOpener opener = _FakeOpener();
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        detail: DiscussionThreadDetail(
+          thread: _thread,
+          posts: <DiscussionPost>[
+            DiscussionPost(
+              id: 'seed-1',
+              authorName: 'Marcus Vance',
+              sentAt: DateTime(2024, 10, 24, 10),
+              body: 'See the attached scan.',
+              attachments: const <DiscussionAttachment>[
+                DiscussionAttachment(
+                  fileId: 'file-1',
+                  fileName: 'Demo retainer scan',
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+      await pumpApp(
+        tester,
+        home: const DiscussionThreadScreen(threadId: 'discussion-1'),
+        size: const Size(800, 1600),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<DiscussionGateway>(
+            () => gateway,
+          );
+          serviceLocator.registerLazySingleton<UriOpener>(() => opener);
+        },
+      );
+
+      await tester.tap(find.text('Demo retainer scan'));
+      await tester.pumpAndSettle();
+
+      expect(gateway.downloadedFileId, 'file-1');
+      expect(opener.opened, hasLength(1));
+      expect(opener.opened.single.toString(), contains('file-1'));
+    });
+
+    testWidgets('a failed chip open shows the localized error', (tester) async {
+      final _FakeOpener opener = _FakeOpener();
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        attachmentUrlResult: const Result<Uri>.failure(
+          AppError(code: 'attachment_not_found', userMessage: 'Gone.'),
+        ),
+        detail: DiscussionThreadDetail(
+          thread: _thread,
+          posts: <DiscussionPost>[
+            DiscussionPost(
+              id: 'seed-1',
+              authorName: 'Marcus Vance',
+              sentAt: DateTime(2024, 10, 24, 10),
+              body: 'See the attached scan.',
+              attachments: const <DiscussionAttachment>[
+                DiscussionAttachment(
+                  fileId: 'file-1',
+                  fileName: 'Demo retainer scan',
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+      await pumpApp(
+        tester,
+        home: const DiscussionThreadScreen(threadId: 'discussion-1'),
+        size: const Size(800, 1600),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<DiscussionGateway>(
+            () => gateway,
+          );
+          serviceLocator.registerLazySingleton<UriOpener>(() => opener);
+        },
+      );
+
+      await tester.tap(find.text('Demo retainer scan'));
+      await tester.pumpAndSettle();
+
+      expect(find.text("Couldn't open this file."), findsOneWidget);
+      expect(opener.opened, isEmpty);
+    });
+
+    testWidgets('a seeded chip without a file id keeps the demo note', (
+      tester,
+    ) async {
+      final _FakeOpener opener = _FakeOpener();
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        detail: DiscussionThreadDetail(
+          thread: _thread,
+          posts: <DiscussionPost>[
+            DiscussionPost(
+              id: 'seed-1',
+              authorName: 'Marcus Vance',
+              sentAt: DateTime(2024, 10, 24, 10),
+              body: 'The old seed chip.',
+              attachments: const <DiscussionAttachment>[
+                DiscussionAttachment(fileName: 'Exhibit_A_v2.pdf'),
+              ],
+            ),
+          ],
+        ),
+      );
+      await pumpApp(
+        tester,
+        home: const DiscussionThreadScreen(threadId: 'discussion-1'),
+        size: const Size(800, 1600),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<DiscussionGateway>(
+            () => gateway,
+          );
+          serviceLocator.registerLazySingleton<UriOpener>(() => opener);
+        },
+      );
+
+      await tester.tap(find.text('Exhibit_A_v2.pdf'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Demo only — this action lands with the server slice.'),
+        findsOneWidget,
+      );
+      expect(opener.opened, isEmpty);
+      expect(gateway.downloadedFileId, isNull);
+    });
   });
+}
+
+class _FakeOpener implements UriOpener {
+  final List<Uri> opened = <Uri>[];
+
+  @override
+  Future<bool> open(Uri uri) async {
+    opened.add(uri);
+    return true;
+  }
 }

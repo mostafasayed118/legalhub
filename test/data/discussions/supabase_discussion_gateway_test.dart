@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/core/errors/app_error.dart';
@@ -11,6 +12,9 @@ import 'package:legalhub/features/messaging/domain/message.dart';
 import 'package:legalhub/features/messaging/domain/message_gateway.dart';
 import 'package:legalhub/features/messaging/domain/message_realtime_event.dart';
 import 'package:legalhub/features/messaging/domain/message_thread.dart';
+import 'package:legalhub/features/storage/data/fake_storage_gateway.dart';
+import 'package:legalhub/features/storage/domain/file_metadata.dart';
+import 'package:legalhub/features/storage/domain/storage_gateway.dart';
 import 'package:legalhub/shared/demo/demo_corpus.dart';
 
 const AppError _failure = AppError(
@@ -44,6 +48,7 @@ class _StubMessageGateway implements MessageGateway {
   String? sentThreadId;
   String? sentBody;
   String? sentAuthor;
+  String? sentAttachmentFileId;
 
   @override
   Future<Result<List<MessageThread>>> fetchThreads({String? matterId}) async {
@@ -67,11 +72,13 @@ class _StubMessageGateway implements MessageGateway {
     String threadId,
     String body, {
     String? authorDisplayName,
+    String? attachmentFileId,
   }) async {
     sendCalls++;
     sentThreadId = threadId;
     sentBody = body;
     sentAuthor = authorDisplayName;
+    sentAttachmentFileId = attachmentFileId;
     return sendResult ??
         Result<Message>.failure(
           const AppError(code: 'unused', userMessage: 'unused'),
@@ -82,11 +89,51 @@ class _StubMessageGateway implements MessageGateway {
   Stream<MessageRealtimeEvent> watchMessages(String threadId) => watchStream;
 }
 
+/// Controllable [StorageGateway] seam for the W2 attachment arm.
+class _StubStorageGateway implements StorageGateway {
+  _StubStorageGateway({this.filesResult});
+
+  final Result<List<FileMetadata>>? filesResult;
+
+  int fetchCalls = 0;
+  String? fetchedMatterId;
+  String? urlFileId;
+
+  @override
+  Future<Result<List<FileMetadata>>> fetchFiles({String? matterId}) async {
+    fetchCalls++;
+    fetchedMatterId = matterId;
+    return filesResult ??
+        Result<List<FileMetadata>>.success(const <FileMetadata>[]);
+  }
+
+  @override
+  Future<Result<FileMetadata>> uploadFile({
+    required String matterId,
+    required String name,
+    required String mimeType,
+    required int sizeBytes,
+    required Uint8List bytes,
+  }) async => Result<FileMetadata>.failure(
+    const AppError(code: 'unused', userMessage: 'unused'),
+  );
+
+  @override
+  Future<Result<Uri>> createDownloadUrl(
+    FileMetadata file, {
+    Duration ttl = kSignedUrlTtl,
+  }) async {
+    urlFileId = file.id;
+    return Result<Uri>.success(Uri.parse('https://example.com/${file.id}'));
+  }
+}
+
 void main() {
   group('SupabaseDiscussionGateway (W1 promotion)', () {
     test('fetchThreads maps the messaging metadata, not a preview', () async {
       final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
         FakeMessageGateway(),
+        FakeStorageGateway(),
       );
 
       final Result<List<DiscussionThread>> result = await gateway
@@ -112,6 +159,7 @@ void main() {
     test('fetchThread maps the metadata and its message rows', () async {
       final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
         FakeMessageGateway(),
+        FakeStorageGateway(),
       );
 
       final Result<DiscussionThreadDetail> result = await gateway.fetchThread(
@@ -137,6 +185,7 @@ void main() {
     test('fetchThread reports an unknown thread as not found', () async {
       final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
         FakeMessageGateway(),
+        FakeStorageGateway(),
       );
 
       final Result<DiscussionThreadDetail> result = await gateway.fetchThread(
@@ -154,7 +203,10 @@ void main() {
       final _StubMessageGateway stub = _StubMessageGateway(
         threadsResult: const Result<List<MessageThread>>.failure(_failure),
       );
-      final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(stub);
+      final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
+        stub,
+        FakeStorageGateway(),
+      );
 
       final Result<DiscussionThreadDetail> result = await gateway.fetchThread(
         'thread-1',
@@ -172,6 +224,7 @@ void main() {
       () async {
         final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
           FakeMessageGateway(),
+          FakeStorageGateway(),
         );
 
         final Result<DiscussionPost> result = await gateway.sendPost(
@@ -201,7 +254,10 @@ void main() {
       final _StubMessageGateway stub = _StubMessageGateway(
         sendResult: const Result<Message>.failure(_failure),
       );
-      final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(stub);
+      final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
+        stub,
+        FakeStorageGateway(),
+      );
 
       final Result<DiscussionPost> result = await gateway.sendPost(
         'thread-1',
@@ -222,6 +278,7 @@ void main() {
         addTearDown(controller.close);
         final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
           _StubMessageGateway(watchStream: controller.stream),
+          FakeStorageGateway(),
         );
         final List<DiscussionRealtimeEvent> events =
             <DiscussionRealtimeEvent>[];
@@ -243,5 +300,178 @@ void main() {
         expect(events[1], isA<DiscussionLiveReconnected>());
       },
     );
+
+    test('fetchAttachments lists the thread matter storage files', () async {
+      final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
+        FakeMessageGateway(),
+        FakeStorageGateway(),
+      );
+
+      final Result<List<DiscussionAttachment>> result = await gateway
+          .fetchAttachments('thread-1');
+
+      expect(result, isA<Success<List<DiscussionAttachment>>>());
+      final List<DiscussionAttachment> files =
+          (result as Success<List<DiscussionAttachment>>).value;
+      // thread-1's matter is matterIds[0]; the fake storage seeds exactly one
+      // file there (and others on other matters — the scope pin).
+      expect(files, hasLength(1));
+      expect(files.single.fileId, 'file-1');
+      expect(files.single.fileName, 'Demo retainer scan');
+      expect(files.single.mimeType, 'application/pdf');
+      expect(files.single.sizeBytes, 245760);
+    });
+
+    test('fetchAttachments scopes the read to the thread matter', () async {
+      final _StubStorageGateway storage = _StubStorageGateway();
+      final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
+        FakeMessageGateway(),
+        storage,
+      );
+
+      await gateway.fetchAttachments('thread-1');
+
+      expect(storage.fetchCalls, 1);
+      expect(storage.fetchedMatterId, DemoCorpus.matterIds[0]);
+    });
+
+    test('fetchAttachments reports an unknown thread as not found', () async {
+      final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
+        FakeMessageGateway(),
+        FakeStorageGateway(),
+      );
+
+      final Result<List<DiscussionAttachment>> result = await gateway
+          .fetchAttachments('thread-missing');
+
+      expect(result, isA<Failure<List<DiscussionAttachment>>>());
+      expect(
+        (result as Failure<List<DiscussionAttachment>>).error.code,
+        'discussion_not_found',
+      );
+    });
+
+    test(
+      'fetchAttachments fails closed for a thread without a matter',
+      () async {
+        final _StubMessageGateway messages = _StubMessageGateway(
+          threadsResult: Result<List<MessageThread>>.success(<MessageThread>[
+            MessageThread(
+              id: 'thread-1',
+              title: 'Demo thread',
+              matterRef: 'Demo matter',
+              participants: const <String>[],
+              lastActivityAt: DateTime.utc(2026, 7, 28),
+              messageCount: 0,
+            ),
+          ]),
+        );
+        final _StubStorageGateway storage = _StubStorageGateway();
+        final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
+          messages,
+          storage,
+        );
+
+        final Result<List<DiscussionAttachment>> result = await gateway
+            .fetchAttachments('thread-1');
+
+        expect(result, isA<Failure<List<DiscussionAttachment>>>());
+        expect(
+          (result as Failure<List<DiscussionAttachment>>).error.code,
+          'discussion_attachment_unavailable',
+        );
+        // A null matter id must never widen the picker to the whole corpus.
+        expect(storage.fetchCalls, 0);
+      },
+    );
+
+    test('fetchAttachments passes a storage read failure through', () async {
+      final _StubStorageGateway storage = _StubStorageGateway(
+        filesResult: const Result<List<FileMetadata>>.failure(_failure),
+      );
+      final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
+        FakeMessageGateway(),
+        storage,
+      );
+
+      final Result<List<DiscussionAttachment>> result = await gateway
+          .fetchAttachments('thread-1');
+
+      expect(result, isA<Failure<List<DiscussionAttachment>>>());
+      expect(
+        (result as Failure<List<DiscussionAttachment>>).error.code,
+        _failure.code,
+      );
+    });
+
+    test(
+      'sendPost passes the attachment id and maps the linked file',
+      () async {
+        final Message sent = Message(
+          id: 'msg-sent-1',
+          authorDisplayName: 'Demo user',
+          body: 'Cross-checked the 10-Q.',
+          sentAt: DateTime.utc(2026, 7, 28),
+          attachment: const MessageAttachment(
+            fileId: 'file-1',
+            fileName: 'Demo retainer scan',
+            mimeType: 'application/pdf',
+            sizeBytes: 245760,
+          ),
+        );
+        final _StubMessageGateway messages = _StubMessageGateway(
+          sendResult: Result<Message>.success(sent),
+        );
+        final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
+          messages,
+          FakeStorageGateway(),
+        );
+
+        final Result<DiscussionPost> result = await gateway.sendPost(
+          'thread-1',
+          'Cross-checked the 10-Q.',
+          attachmentFileId: 'file-1',
+        );
+
+        expect(messages.sentAttachmentFileId, 'file-1');
+        final DiscussionPost post = (result as Success<DiscussionPost>).value;
+        expect(post.attachments, hasLength(1));
+        expect(post.attachments.single.fileId, 'file-1');
+        expect(post.attachments.single.fileName, 'Demo retainer scan');
+      },
+    );
+
+    test('attachmentDownloadUrl mints the URL for a linked file', () async {
+      final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
+        FakeMessageGateway(),
+        FakeStorageGateway(),
+      );
+
+      final Result<Uri> result = await gateway.attachmentDownloadUrl(
+        threadId: 'thread-1',
+        fileId: 'file-1',
+      );
+
+      expect(result, isA<Success<Uri>>());
+      expect(
+        (result as Success<Uri>).value.toString(),
+        contains('matter-files/file-1'),
+      );
+    });
+
+    test('attachmentDownloadUrl reports a file outside the matter', () async {
+      final SupabaseDiscussionGateway gateway = SupabaseDiscussionGateway(
+        FakeMessageGateway(),
+        FakeStorageGateway(),
+      );
+
+      final Result<Uri> result = await gateway.attachmentDownloadUrl(
+        threadId: 'thread-1',
+        fileId: 'file-2',
+      );
+
+      expect(result, isA<Failure<Uri>>());
+      expect((result as Failure<Uri>).error.code, 'attachment_not_found');
+    });
   });
 }

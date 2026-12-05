@@ -1,7 +1,8 @@
 -- rpc/send_message.sql — audited message send (DESIGN REVIEWED 2026-08-08,
--- rehearsal-ready — NOT applied).
+-- W2 attachment arm added 2026-12-05 — rehearsal-ready, NOT applied).
 -- Source of truth: docs/send_message_gate_review_2026-08-08.md (Q1–Q6) +
--- docs/send_message_rpc_plan_2026-08-08.md (D-SM1..D-SM3).
+-- docs/send_message_rpc_plan_2026-08-08.md (D-SM1..D-SM3) +
+-- docs/superpowers/specs/2026-12-05-w2-w3-attachments-mentions-design.md.
 -- Backout: rpc/_down.sql (drop function; the blanket revoke covers the grant).
 --
 -- The realtime-push review-Q6 follow-up: the app's message write path was a
@@ -18,6 +19,15 @@
 --           revoked and messages_insert_assigned is dropped, so this RPC
 --           becomes the ONLY write path.
 --
+-- W2 (attachment arm, 3-arg signature): a post may link ONE existing matter
+-- file through `p_attachment_file_id` (migration 37 adds the column). The
+-- parameter is optional; the two-argument call shape and every existing
+-- caller are unchanged (Postgres resolves the default). The link is gated on
+-- the THREAD's own org AND matter (the same matter the message gate just
+-- resolved), so a sender can never attach a file they cannot read through
+-- files_select_assigned, and can never cross matters. A failed attachment
+-- gate raises check_violation BEFORE any insert or audit row.
+--
 -- Author display name (D-RT4 stored-name convention): read from profiles
 -- (the handle_new_user mirror of raw_user_meta_data ->> 'display_name' —
 -- the same source the client session's displayName comes from), with the
@@ -27,23 +37,35 @@
 -- persisted row as jsonb (id, thread_id, author_display_name, body,
 -- sent_at) so the client maps the VO from the RPC response directly — the
 -- previous id-only return forced a follow-up fetchMessages re-read per
--- send. The gate, the audit, and the grants are untouched.
+-- send. W2 appends an `attachment` object (id, name, mime_type,
+-- size_bytes) built from public.files, or JSON null when no file is
+-- linked. The gate, the audit, and the grants are untouched.
+
+-- The W2 signature supersedes the two-argument function. Dropping the old
+-- overload FIRST keeps exactly one send path (two overloads would also make
+-- the named-parameter PostgREST call ambiguous) and is safe for every
+-- existing two-argument caller via the default. The old grant drops with it.
+drop function if exists public.send_message(uuid, text);
 
 create or replace function public.send_message(
-  p_thread_id uuid,
-  p_body      text
+  p_thread_id          uuid,
+  p_body               text,
+  p_attachment_file_id uuid default null
 ) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
   v_org        uuid;
+  v_matter     uuid;
   v_author     text;
+  v_attachment jsonb;
   v_row        jsonb;
 begin
   -- D-SM1 gate: the exact messages_insert_assigned authorization, asserted
   -- inside the function. The thread must resolve through its matter with
   -- the three-way org equality AND the caller must be an active member of
-  -- the thread's org AND assigned (client or attorney) on the matter.
-  select t.organization_id into v_org
+  -- the thread's org AND assigned (client or attorney) on the matter. The
+  -- matter id is kept for the W2 attachment gate below.
+  select t.organization_id, t.matter_id into v_org, v_matter
     from public.message_threads t
     join public.matters m on m.id = t.matter_id
       and m.organization_id = t.organization_id
@@ -69,20 +91,50 @@ begin
     raise exception 'message body too long' using errcode = 'check_violation';
   end if;
 
+  -- W2 attachment gate: the file must belong to the SAME org and the SAME
+  -- matter as the thread (the gate above already proved the caller is
+  -- assigned on that matter, and files_select_assigned uses the same
+  -- assignment). A cross-matter/unknown file is a typed denial, never a
+  -- silent null: the composer showed that file, so silently dropping it
+  -- would be a lie. Runs BEFORE the insert and the audit.
+  if p_attachment_file_id is not null then
+    select jsonb_build_object(
+             'id',         f.id,
+             'name',       f.name,
+             'mime_type',  f.mime_type,
+             'size_bytes', f.size_bytes
+           )
+      into v_attachment
+      from public.files f
+     where f.id = p_attachment_file_id
+       and f.organization_id = v_org
+       and f.matter_id = v_matter;
+    if v_attachment is null then
+      raise exception 'attachment must be a matter file of this thread'
+        using errcode = 'check_violation';
+    end if;
+  end if;
+
   select display_name into v_author
     from public.profiles
    where user_id = auth.uid();
   v_author := coalesce(nullif(v_author, ''), 'Demo client');
 
   insert into public.messages
-    (organization_id, thread_id, author_display_name, body)
+    (organization_id, thread_id, author_display_name, body, attachment_file_id)
   values
-    (v_org, p_thread_id, v_author, trim(p_body))
+    (v_org, p_thread_id, v_author, trim(p_body), p_attachment_file_id)
   returning to_jsonb(messages.*) into v_row;
 
+  -- The client maps the returned row without a re-read; the nested object
+  -- mirrors the read-path embed (attachment:files(...)). JSON null when no
+  -- file is linked, so the key always exists.
+  v_row := v_row || jsonb_build_object('attachment', v_attachment);
+
   -- Q3 — contract §8 audit: every successful send is audited. The summary
-  -- is generic (redacted-only — never the body). Same implicit transaction
-  -- as the insert: a write_audit failure rolls the send back.
+  -- is generic (redacted-only — never the body or the file name). Same
+  -- implicit transaction as the insert: a write_audit failure rolls the
+  -- send back.
   perform public.write_audit(
     'message:create', 'allowed',
     p_organization_id  => v_org,
@@ -95,8 +147,8 @@ begin
 end;
 $$;
 
-revoke execute on function public.send_message(uuid, text) from public, anon;
-grant execute on function public.send_message(uuid, text) to authenticated;
+revoke execute on function public.send_message(uuid, text, uuid) from public, anon;
+grant execute on function public.send_message(uuid, text, uuid) to authenticated;
 
 -- D-SM3 (gate review Q6): the direct-INSERT surface is revoked so this RPC
 -- becomes the ONLY message write path — every write is §8-audited by

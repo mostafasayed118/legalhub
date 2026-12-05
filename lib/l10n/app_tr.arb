@@ -2337,5 +2337,10 @@
   "discussionsAttach": "Dosya ekle",
   "discussionsTag": "Dosyaya etiket ekle",
   "discussionsYou": "Siz",
-  "discussionsComposerLocalNote": "Demo modu — mesajlar yalnızca bu oturumda kalır."
+  "discussionsComposerLocalNote": "Demo modu — mesajlar yalnızca bu oturumda kalır.",
+  "discussionsAttachSheetTitle": "Dosyadaki dosyalardan ekle",
+  "discussionsAttachEmpty": "Bu dosyaya ait dosya yok.",
+  "discussionsAttachError": "Dosyadaki dosyalar yüklenemedi.",
+  "discussionsAttachmentRemove": "Eki kaldır",
+  "discussionsAttachmentOpenError": "Bu dosya açılamadı."
 }

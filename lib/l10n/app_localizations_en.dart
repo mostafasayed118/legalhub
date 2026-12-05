@@ -5269,4 +5269,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get discussionsComposerLocalNote =>
       'Demo mode — messages stay in this session.';
+
+  @override
+  String get discussionsAttachSheetTitle => 'Attach from matter files';
+
+  @override
+  String get discussionsAttachEmpty => 'No files on this matter yet.';
+
+  @override
+  String get discussionsAttachError => 'Couldn\'t load the matter files.';
+
+  @override
+  String get discussionsAttachmentRemove => 'Remove attachment';
+
+  @override
+  String get discussionsAttachmentOpenError => 'Couldn\'t open this file.';
 }
