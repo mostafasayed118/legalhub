@@ -9,6 +9,7 @@ import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/features/auth/presentation/auth_cubit.dart';
 import 'package:legalhub/features/discussions/domain/discussion.dart';
 import 'package:legalhub/features/discussions/domain/discussion_gateway.dart';
+import 'package:legalhub/features/discussions/domain/mention_parser.dart';
 import 'package:legalhub/features/storage/domain/uri_opener.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:legalhub/shared/formatting/date_formatting.dart';
@@ -210,7 +211,13 @@ class _ThreadSurfaceState extends State<_ThreadSurface> {
       }
       children
         ..add(const SizedBox(height: LegalHubTheme.spaceSm))
-        ..add(_PostCard(post: post, threadId: widget.threadId));
+        ..add(
+          _PostCard(
+            post: post,
+            threadId: widget.threadId,
+            participants: detail.thread.participants,
+          ),
+        );
     }
     return ListView(
       controller: _scrollController,
@@ -340,13 +347,20 @@ class _InitialsAvatar extends StatelessWidget {
 }
 
 class _PostCard extends StatelessWidget {
-  const _PostCard({required this.post, required this.threadId});
+  const _PostCard({
+    required this.post,
+    required this.threadId,
+    required this.participants,
+  });
 
   final DiscussionPost post;
 
   /// The open thread — a linked chip mints its signed URL through this id's
   /// matter (W2).
   final String threadId;
+
+  /// The roster the W3 mention highlight is derived from.
+  final List<String> participants;
 
   @override
   Widget build(BuildContext context) {
@@ -401,7 +415,7 @@ class _PostCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: LegalHubTheme.spaceSm),
-            Text(post.body, style: text.bodyMedium),
+            _postBody(post.body, participants, text.bodyMedium, scheme.primary),
             if (post.attachments.isNotEmpty) ...<Widget>[
               const SizedBox(height: LegalHubTheme.spaceSm),
               Wrap(
@@ -612,10 +626,49 @@ class _ComposerState extends State<_Composer> {
     );
   }
 
-  void _showDemo() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).discussionsDemo)),
+  /// Opens the W3 participant sheet from the loaded thread roster; the picked
+  /// name is inserted as `@Name ` at the cursor. A thread whose roster is
+  /// still loading (or empty) shows the honest empty copy.
+  Future<void> _openMentionPicker() async {
+    final List<String> participants = context
+        .read<DiscussionThreadCubit>()
+        .state
+        .participants;
+    final String? picked = await showModalBottomSheet<String>(
+      context: context,
+      builder: (BuildContext sheetContext) =>
+          _MentionPickerSheet(participants: participants),
     );
+    if (picked == null || !mounted) {
+      return;
+    }
+    _insertMention(picked);
+  }
+
+  /// Inserts `@Name ` at the current selection (or appends when the field has
+  /// no valid selection) and restores focus with the caret after it.
+  void _insertMention(String name) {
+    final String mention = '@$name ';
+    final TextEditingValue value = _controller.value;
+    final String text = value.text;
+    final TextSelection selection = value.selection;
+    final int start =
+        selection.isValid &&
+            selection.start >= 0 &&
+            selection.start <= text.length
+        ? selection.start
+        : text.length;
+    final int end =
+        selection.isValid &&
+            selection.end >= start &&
+            selection.end <= text.length
+        ? selection.end
+        : text.length;
+    _controller.value = TextEditingValue(
+      text: text.replaceRange(start, end, mention),
+      selection: TextSelection.collapsed(offset: start + mention.length),
+    );
+    _focusNode.requestFocus();
   }
 
   @override
@@ -672,7 +725,7 @@ class _ComposerState extends State<_Composer> {
                       IconButton(
                         icon: const Icon(Icons.sell_outlined),
                         tooltip: l10n.discussionsTag,
-                        onPressed: _showDemo,
+                        onPressed: _openMentionPicker,
                       ),
                       Expanded(
                         child: TextField(
@@ -928,6 +981,108 @@ class _AttachmentPickerSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The W3 participant sheet: the loaded thread's roster, or the honest empty
+/// copy when it has none. Pops the picked name so the composer can insert it.
+class _MentionPickerSheet extends StatelessWidget {
+  const _MentionPickerSheet({required this.participants});
+
+  final List<String> participants;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final TextTheme text = Theme.of(context).textTheme;
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    return SafeArea(
+      top: false,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              LegalHubTheme.spaceMd,
+              LegalHubTheme.spaceMd,
+              LegalHubTheme.spaceMd,
+              LegalHubTheme.spaceSm,
+            ),
+            child: Text(
+              l10n.discussionsMentionSheetTitle,
+              style: text.titleMedium,
+            ),
+          ),
+          if (participants.isEmpty)
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                LegalHubTheme.spaceMd,
+                0,
+                LegalHubTheme.spaceMd,
+                LegalHubTheme.spaceLg,
+              ),
+              child: Text(
+                l10n.discussionsMentionEmpty,
+                style: text.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            )
+          else
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: <Widget>[
+                  for (final String name in participants)
+                    ListTile(
+                      leading: _InitialsAvatar(name: name, radius: 16),
+                      title: Text(name),
+                      onTap: () => Navigator.of(context).pop(name),
+                    ),
+                ],
+              ),
+            ),
+          const SizedBox(height: LegalHubTheme.spaceSm),
+        ],
+      ),
+    );
+  }
+}
+
+/// Renders a post body with the roster's `@Name` mentions highlighted (W3).
+///
+/// The pure parser returns the non-overlapping ranges; this only slices the
+/// body at those offsets. A body without mentions renders the exact same
+/// single-style [Text] as before, so plain posts keep their layout.
+Text _postBody(
+  String body,
+  List<String> participants,
+  TextStyle? style,
+  Color mentionColor,
+) {
+  final List<MentionSpan> spans = findMentionSpans(body, participants);
+  if (spans.isEmpty) {
+    return Text(body, style: style);
+  }
+  final List<InlineSpan> children = <InlineSpan>[];
+  int cursor = 0;
+  for (final MentionSpan span in spans) {
+    if (span.start > cursor) {
+      children.add(TextSpan(text: body.substring(cursor, span.start)));
+    }
+    children.add(
+      TextSpan(
+        text: body.substring(span.start, span.end),
+        style: TextStyle(color: mentionColor, fontWeight: FontWeight.w600),
+      ),
+    );
+    cursor = span.end;
+  }
+  if (cursor < body.length) {
+    children.add(TextSpan(text: body.substring(cursor)));
+  }
+  return Text.rich(TextSpan(children: children), style: style);
 }
 
 /// Opens one linked matter file through the registered [UriOpener] (W2).

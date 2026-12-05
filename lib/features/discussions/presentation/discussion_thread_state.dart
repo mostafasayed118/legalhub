@@ -50,6 +50,15 @@ class DiscussionThreadState extends Equatable {
   /// The file the composer will link on the next send, or null.
   final DiscussionAttachment? pendingAttachment;
 
+  /// The loaded thread's participant roster — the mention picker's source
+  /// (W3). Empty while loading, on error, or when the thread has no roster.
+  List<String> get participants {
+    final ViewState<DiscussionThreadDetail> current = view;
+    return current is ViewSuccess<DiscussionThreadDetail>
+        ? current.data.thread.participants
+        : const <String>[];
+  }
+
   static const Object _unset = Object();
 
   DiscussionThreadState copyWith({

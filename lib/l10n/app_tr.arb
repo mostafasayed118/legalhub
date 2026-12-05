@@ -2335,12 +2335,14 @@
   "discussionsComposerHint": "Bir mesaj yazın…",
   "discussionsSend": "Mesaj gönder",
   "discussionsAttach": "Dosya ekle",
-  "discussionsTag": "Dosyaya etiket ekle",
+  "discussionsTag": "Katılımcıyı etiketle",
   "discussionsYou": "Siz",
   "discussionsComposerLocalNote": "Demo modu — mesajlar yalnızca bu oturumda kalır.",
   "discussionsAttachSheetTitle": "Dosyadaki dosyalardan ekle",
   "discussionsAttachEmpty": "Bu dosyaya ait dosya yok.",
   "discussionsAttachError": "Dosyadaki dosyalar yüklenemedi.",
   "discussionsAttachmentRemove": "Eki kaldır",
-  "discussionsAttachmentOpenError": "Bu dosya açılamadı."
+  "discussionsAttachmentOpenError": "Bu dosya açılamadı.",
+  "discussionsMentionSheetTitle": "Bir katılımcıdan bahset",
+  "discussionsMentionEmpty": "Bu tartışmada henüz katılımcı yok."
 }

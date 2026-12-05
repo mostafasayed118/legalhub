@@ -2335,12 +2335,14 @@
   "discussionsComposerHint": "اكتب رسالة…",
   "discussionsSend": "إرسال الرسالة",
   "discussionsAttach": "إرفاق ملف",
-  "discussionsTag": "وسم ملف",
+  "discussionsTag": "أشِر إلى مشارك",
   "discussionsYou": "أنت",
   "discussionsComposerLocalNote": "وضع تجريبي — الرسائل تبقى في هذه الجلسة فقط.",
   "discussionsAttachSheetTitle": "إرفاق من ملفات القضية",
   "discussionsAttachEmpty": "لا توجد ملفات على هذه القضية بعد.",
   "discussionsAttachError": "تعذّر تحميل ملفات القضية.",
   "discussionsAttachmentRemove": "إزالة المرفق",
-  "discussionsAttachmentOpenError": "تعذّر فتح هذا الملف."
+  "discussionsAttachmentOpenError": "تعذّر فتح هذا الملف.",
+  "discussionsMentionSheetTitle": "أشِر إلى أحد المشاركين",
+  "discussionsMentionEmpty": "لا يوجد مشاركون في هذه المناقشة بعد."
 }

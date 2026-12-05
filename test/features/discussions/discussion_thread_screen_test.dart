@@ -577,6 +577,121 @@ void main() {
       expect(opener.opened, isEmpty);
       expect(gateway.downloadedFileId, isNull);
     });
+
+    testWidgets('a roster mention in a post renders highlighted', (
+      tester,
+    ) async {
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        detail: DiscussionThreadDetail(
+          thread: _thread,
+          posts: <DiscussionPost>[
+            DiscussionPost(
+              id: 'seed-1',
+              authorName: 'Marcus Vance',
+              sentAt: DateTime(2024, 10, 24, 10),
+              body: 'Ping @Marcus Vance about the filing.',
+            ),
+          ],
+        ),
+      );
+      await pumpApp(
+        tester,
+        home: const DiscussionThreadScreen(threadId: 'discussion-1'),
+        size: const Size(800, 1600),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<DiscussionGateway>(
+            () => gateway,
+          );
+        },
+      );
+
+      final RichText body = tester
+          .widgetList<RichText>(find.byType(RichText))
+          .firstWhere(
+            (RichText widget) =>
+                widget.text.toPlainText() ==
+                'Ping @Marcus Vance about the filing.',
+          );
+      final TextSpan root = body.text as TextSpan;
+      final TextSpan mention = _flattenSpans(
+        root,
+      ).firstWhere((TextSpan span) => span.text == '@Marcus Vance');
+      final ColorScheme scheme = Theme.of(
+        tester.element(find.byType(DiscussionThreadScreen)),
+      ).colorScheme;
+
+      expect(mention.style?.color, scheme.primary);
+      expect(mention.style?.fontWeight, FontWeight.w600);
+    });
+
+    testWidgets('the tag sheet inserts the picked participant at the cursor', (
+      tester,
+    ) async {
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway();
+      await pumpApp(
+        tester,
+        home: const DiscussionThreadScreen(threadId: 'discussion-1'),
+        size: const Size(800, 1600),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<DiscussionGateway>(
+            () => gateway,
+          );
+        },
+      );
+
+      await tester.enterText(find.byType(TextField), 'Hello world');
+      final TextField field = tester.widget<TextField>(find.byType(TextField));
+      field.controller!.selection = const TextSelection.collapsed(offset: 5);
+      await tester.pump();
+
+      await tester.tap(find.byTooltip('Tag a participant'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Mention a participant'), findsOneWidget);
+      expect(find.text('Elena Rodriguez'), findsOneWidget);
+
+      await tester.tap(find.text('Elena Rodriguez'));
+      await tester.pumpAndSettle();
+
+      // Inserted at the caret (offset 5), not appended: the picked name lands
+      // between "Hello" and " world", with the trailing space the mention
+      // template adds.
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        'Hello@Elena Rodriguez  world',
+      );
+    });
+
+    testWidgets('the tag sheet shows the empty roster copy', (tester) async {
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway(
+        detail: DiscussionThreadDetail(
+          thread: DiscussionThread(
+            id: 'discussion-1',
+            title: 'Regulatory Compliance Audit',
+            matterRef: '#2024-082',
+            participants: const <String>[],
+            preview: '',
+            lastActivityAt: DateTime(2024, 10, 24, 11),
+          ),
+          posts: const <DiscussionPost>[],
+        ),
+      );
+      await pumpApp(
+        tester,
+        home: const DiscussionThreadScreen(threadId: 'discussion-1'),
+        size: const Size(800, 1600),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<DiscussionGateway>(
+            () => gateway,
+          );
+        },
+      );
+
+      await tester.tap(find.byTooltip('Tag a participant'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('No participants on this thread yet.'), findsOneWidget);
+    });
   });
 }
 
@@ -587,5 +702,17 @@ class _FakeOpener implements UriOpener {
   Future<bool> open(Uri uri) async {
     opened.add(uri);
     return true;
+  }
+}
+
+/// Depth-first walk over a span tree — `Text.rich` keeps the caller's root span
+/// as a child of the style-carrying root, so the mention is one level in.
+Iterable<TextSpan> _flattenSpans(InlineSpan span) sync* {
+  if (span is! TextSpan) {
+    return;
+  }
+  yield span;
+  for (final InlineSpan child in span.children ?? const <InlineSpan>[]) {
+    yield* _flattenSpans(child);
   }
 }

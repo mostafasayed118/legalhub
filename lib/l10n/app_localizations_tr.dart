@@ -5248,7 +5248,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get discussionsAttach => 'Dosya ekle';
 
   @override
-  String get discussionsTag => 'Dosyaya etiket ekle';
+  String get discussionsTag => 'Katılımcıyı etiketle';
 
   @override
   String get discussionsYou => 'Siz';
@@ -5271,4 +5271,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get discussionsAttachmentOpenError => 'Bu dosya açılamadı.';
+
+  @override
+  String get discussionsMentionSheetTitle => 'Bir katılımcıdan bahset';
+
+  @override
+  String get discussionsMentionEmpty => 'Bu tartışmada henüz katılımcı yok.';
 }

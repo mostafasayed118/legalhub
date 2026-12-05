@@ -5261,7 +5261,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discussionsAttach => 'Attach a file';
 
   @override
-  String get discussionsTag => 'Tag a matter';
+  String get discussionsTag => 'Tag a participant';
 
   @override
   String get discussionsYou => 'You';
@@ -5284,4 +5284,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discussionsAttachmentOpenError => 'Couldn\'t open this file.';
+
+  @override
+  String get discussionsMentionSheetTitle => 'Mention a participant';
+
+  @override
+  String get discussionsMentionEmpty => 'No participants on this thread yet.';
 }

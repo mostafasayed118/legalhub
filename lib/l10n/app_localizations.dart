@@ -9447,7 +9447,7 @@ abstract class AppLocalizations {
   /// No description provided for @discussionsTag.
   ///
   /// In en, this message translates to:
-  /// **'Tag a matter'**
+  /// **'Tag a participant'**
   String get discussionsTag;
 
   /// No description provided for @discussionsYou.
@@ -9491,6 +9491,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t open this file.'**
   String get discussionsAttachmentOpenError;
+
+  /// No description provided for @discussionsMentionSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mention a participant'**
+  String get discussionsMentionSheetTitle;
+
+  /// No description provided for @discussionsMentionEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No participants on this thread yet.'**
+  String get discussionsMentionEmpty;
 }
 
 class _AppLocalizationsDelegate
