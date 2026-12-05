@@ -38,16 +38,28 @@ class _ComposerState extends State<_Composer> {
     return serviceLocator<AuthCubit>().state.session?.displayName;
   }
 
-  void _send(BuildContext context) {
+  Future<void> _send(BuildContext context) async {
     final String body = _controller.text.trim();
     if (body.isEmpty) {
       return;
     }
-    context.read<MessageThreadDetailCubit>().send(
+    final MessageThreadDetailCubit cubit = context
+        .read<MessageThreadDetailCubit>();
+    await cubit.send(
       widget.threadId,
       body,
       authorDisplayName: _sessionDisplayName(),
     );
+    if (!mounted) {
+      return;
+    }
+    // Clear only on an accepted send (the discussion composer's rule): an
+    // attempt starts with `sendError` null and sets it back on failure, so an
+    // in-flight send or an error keeps the draft for a retry.
+    final MessageThreadDetailState current = cubit.state;
+    if (!current.sending && current.sendError == null) {
+      _controller.clear();
+    }
   }
 
   Widget _buildInputRow(

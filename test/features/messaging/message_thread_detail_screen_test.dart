@@ -133,6 +133,12 @@ void main() {
       expect(gateway.sentBody, 'A demo send');
       // The persisted row renders in the list.
       expect(find.text('A sent message'), findsOneWidget);
+      // An accepted send clears the draft (a failed send keeps it for retry;
+      // the failure test below pins that half).
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller?.text,
+        isEmpty,
+      );
     });
 
     testWidgets('the send affordance is disabled while the field is empty', (
@@ -191,6 +197,11 @@ void main() {
       expect(
         find.text('Unable to send the message. Please try again.'),
         findsOneWidget,
+      );
+      // A failed send keeps the draft so the user can retry.
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller?.text,
+        'A demo send',
       );
     });
 
