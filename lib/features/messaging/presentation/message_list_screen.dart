@@ -106,7 +106,10 @@ class _MessageListScreenState extends State<MessageListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.messagesTitle),
-        actions: <Widget>[SearchAction(label: l10n.searchTitle)],
+        actions: <Widget>[
+          const _DiscussionsEntry(),
+          SearchAction(label: l10n.searchTitle),
+        ],
       ),
       body: SafeArea(
         child: TwoPane(
@@ -192,7 +195,10 @@ class _ListSurfaceState extends State<_ListSurface> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.messagesTitle),
-        actions: <Widget>[SearchAction(label: l10n.searchTitle)],
+        actions: <Widget>[
+          const _DiscussionsEntry(),
+          SearchAction(label: l10n.searchTitle),
+        ],
       ),
       body: body,
     );
@@ -278,5 +284,22 @@ class _ListSurfaceState extends State<_ListSurface> {
     }
     // E2E BUG-1 fix: reverse cross-link is a forward navigation.
     return () => context.push(AppRoutes.matterDetail(matterId));
+  }
+}
+
+/// The in-app entry to the discussions surface. The route shipped in the
+/// Phase 10 promotion with no entry point (found by the 2026-12-06
+/// completeness audit); the messaging AppBar is the natural home for it on
+/// both the compact and two-pane layouts.
+class _DiscussionsEntry extends StatelessWidget {
+  const _DiscussionsEntry();
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: AppLocalizations.of(context).discussionsTitle,
+      icon: const Icon(Icons.forum_outlined),
+      onPressed: () => context.push(AppRoutes.discussions),
+    );
   }
 }
