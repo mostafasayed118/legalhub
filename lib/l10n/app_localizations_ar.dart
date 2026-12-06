@@ -4615,6 +4615,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get conflictDraftSave => 'حفظ المسودة';
 
   @override
+  String get conflictDraftPlaintiffLabel => 'المدعي،';
+
+  @override
+  String get conflictDraftVersus => 'ضد';
+
+  @override
+  String get conflictDraftDefendantLabel => 'المدعى عليه.';
+
+  @override
+  String conflictDraftCaseNumber(String caseNo) {
+    return 'رقم القضية $caseNo';
+  }
+
+  @override
   String get conflictDraftPlaceholder => 'تابع صياغة الحجة القانونية هنا...';
 
   @override

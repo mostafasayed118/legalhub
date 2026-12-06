@@ -66,5 +66,25 @@ void main() {
         findsOneWidget,
       );
     });
+
+    testWidgets('the filing labels are localized, not hardcoded English', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        home: const LegalDraftScreen(),
+        locale: const Locale('ar'),
+        size: const Size(800, 2600),
+      );
+
+      // The plaintiff/defendant captions, the versus marker and the case
+      // number template all come from l10n (the completeness-audit finding).
+      expect(find.text('المدعي،'), findsOneWidget);
+      expect(find.text('ضد'), findsOneWidget);
+      expect(find.text('المدعى عليه.'), findsOneWidget);
+      expect(find.text('رقم القضية 4:23-CV-0892-LHK'), findsOneWidget);
+      expect(find.text('Plaintiff,'), findsNothing);
+      expect(find.text('Defendant.'), findsNothing);
+    });
   });
 }

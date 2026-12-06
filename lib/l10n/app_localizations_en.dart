@@ -4654,6 +4654,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get conflictDraftSave => 'Save draft';
 
   @override
+  String get conflictDraftPlaintiffLabel => 'Plaintiff,';
+
+  @override
+  String get conflictDraftVersus => 'v.';
+
+  @override
+  String get conflictDraftDefendantLabel => 'Defendant.';
+
+  @override
+  String conflictDraftCaseNumber(String caseNo) {
+    return 'Case No. $caseNo';
+  }
+
+  @override
   String get conflictDraftPlaceholder =>
       'Continue drafting legal argument here...';
 

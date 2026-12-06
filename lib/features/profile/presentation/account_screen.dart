@@ -134,7 +134,8 @@ class _ProfileEdit extends StatelessWidget {
     );
     return BlocConsumer<ProfileEditCubit, ProfileEditState>(
       listenWhen: (ProfileEditState a, ProfileEditState b) =>
-          b.lastError != null && a.lastError != b.lastError,
+          (b.lastError != null && a.lastError != b.lastError) ||
+          (b.saved && !a.saved),
       listener: (BuildContext context, ProfileEditState state) {
         if (state.lastError != null) {
           onError(context, state.lastError!.userMessage);

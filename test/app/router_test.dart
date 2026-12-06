@@ -21,6 +21,32 @@ import 'package:legalhub/data/local/in_memory_theme_mode_store.dart';
 import 'package:legalhub/data/orgs/fake_membership_repository.dart';
 import 'package:legalhub/data/orgs/fake_organization_gateway.dart';
 import 'package:legalhub/features/auth/presentation/auth_cubit.dart';
+import 'package:legalhub/features/billing/presentation/invoice_details_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/advanced_analytics_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/case_management_dashboard_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/citation_manager_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/compliance_audit_trail_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/conflict_analytics_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/conflict_ethical_wall_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/conflict_executive_summary_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/conflict_resolution_dashboard_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/conflict_resolution_overview_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/conflict_take_action_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/conflict_waiver_request_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/conflict_waiver_status_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/ethical_wall_audit_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/filing_workspace_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/global_compliance_map_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/legal_draft_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/regulatory_filings_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/risk_dashboard_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/shared_case_screen.dart';
+import 'package:legalhub/features/conflicts/presentation/statutory_research_screen.dart';
+import 'package:legalhub/features/discussions/presentation/discussion_list_screen.dart';
+import 'package:legalhub/features/discussions/presentation/discussion_thread_screen.dart';
+import 'package:legalhub/features/documents/presentation/document_details_screen.dart';
+import 'package:legalhub/features/library/presentation/library_article_screen.dart';
+import 'package:legalhub/features/library/presentation/library_document_screen.dart';
 import 'package:legalhub/features/matters/data/fake_matter_write_gateway.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:legalhub/shared/widgets/matter_link_chip.dart';
@@ -1899,6 +1925,81 @@ void main() {
 
       expect(find.text('Welcome Back'), findsOneWidget);
       expect(authCubit.state.isAuthenticated, isFalse);
+    });
+  });
+
+  // The completeness audit (2026-12-06) found route constants that no test
+  // navigated: the detail/reader routes below and the whole conflict-
+  // governance family were only covered at the screen level. These sweeps pin
+  // that each shipped route actually resolves to its intended surface
+  // through the real router (auth gate, shell and path params included).
+  group('route resolution sweep (completeness audit 2026-12-06)', () {
+    Future<void> pumpSignedIn(WidgetTester tester) async {
+      await resetServiceLocator();
+      configureDependencies();
+      addTearDown(() => resetServiceLocator());
+      tester.view.physicalSize = const Size(800, 2600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await authCubit.startDemoSession();
+      await tester.pumpWidget(harness(child: const SizedBox.shrink()));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> expectRoutes(
+      WidgetTester tester,
+      List<(String, Type)> routes,
+    ) async {
+      for (final (String path, Type screen) in routes) {
+        router.go(path);
+        await tester.pumpAndSettle();
+        expect(find.byType(screen), findsOneWidget, reason: path);
+      }
+    }
+
+    testWidgets('the detail, reader and discussion routes build their '
+        'screens', (tester) async {
+      await pumpSignedIn(tester);
+
+      await expectRoutes(tester, <(String, Type)>[
+        ('/vault/doc-1', DocumentDetailsScreen),
+        ('/invoices/invoice-1', InvoiceDetailsScreen),
+        (AppRoutes.libraryDocumentFor('legal-doc-1'), LibraryDocumentScreen),
+        (AppRoutes.libraryArticleFor('legal-art-1-1'), LibraryArticleScreen),
+        (AppRoutes.discussions, DiscussionListScreen),
+        (AppRoutes.discussionThreadFor('discussion-1'), DiscussionThreadScreen),
+      ]);
+    });
+
+    testWidgets('every conflict-governance route builds its screen', (
+      tester,
+    ) async {
+      await pumpSignedIn(tester);
+
+      await expectRoutes(tester, <(String, Type)>[
+        (AppRoutes.conflictsWaivers, ConflictWaiverStatusScreen),
+        (AppRoutes.conflictsWaiverRequest, ConflictWaiverRequestScreen),
+        (AppRoutes.conflictsResolution, ConflictResolutionOverviewScreen),
+        (AppRoutes.conflictsDashboard, ConflictResolutionDashboardScreen),
+        (AppRoutes.conflictsTakeAction, ConflictTakeActionScreen),
+        (AppRoutes.conflictsEthicalWall, ConflictEthicalWallScreen),
+        (AppRoutes.conflictsAnalytics, ConflictAnalyticsScreen),
+        (AppRoutes.conflictsSummary, ConflictExecutiveSummaryScreen),
+        (AppRoutes.conflictsWallAudit, EthicalWallAuditScreen),
+        (AppRoutes.conflictsRisk, RiskDashboardScreen),
+        (AppRoutes.conflictsResearchBrowser, StatutoryResearchScreen),
+        (AppRoutes.conflictsCitations, CitationManagerScreen),
+        (AppRoutes.conflictsDraft, LegalDraftScreen),
+        (AppRoutes.conflictsSharedCase, SharedCaseScreen),
+        (AppRoutes.conflictsComplianceMap, GlobalComplianceMapScreen),
+        (AppRoutes.conflictsFiling, FilingWorkspaceScreen),
+        (AppRoutes.conflictsFilings, RegulatoryFilingsScreen),
+        (AppRoutes.conflictsAdvancedAnalytics, AdvancedAnalyticsScreen),
+        (AppRoutes.conflictsCaseDashboard, CaseManagementDashboardScreen),
+        (AppRoutes.conflictsAuditTrail, ComplianceAuditTrailScreen),
+      ]);
     });
   });
 }

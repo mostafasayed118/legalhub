@@ -4649,6 +4649,20 @@ class AppLocalizationsTr extends AppLocalizations {
   String get conflictDraftSave => 'Taslağı kaydet';
 
   @override
+  String get conflictDraftPlaintiffLabel => 'Davacı,';
+
+  @override
+  String get conflictDraftVersus => 'v.';
+
+  @override
+  String get conflictDraftDefendantLabel => 'Davalı.';
+
+  @override
+  String conflictDraftCaseNumber(String caseNo) {
+    return 'Dava No. $caseNo';
+  }
+
+  @override
   String get conflictDraftPlaceholder =>
       'Hukuki argümanı burada yazmaya devam edin...';
 
