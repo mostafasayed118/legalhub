@@ -8352,6 +8352,30 @@ abstract class AppLocalizations {
   /// **'Save draft'**
   String get conflictDraftSave;
 
+  /// No description provided for @conflictDraftPlaintiffLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Plaintiff,'**
+  String get conflictDraftPlaintiffLabel;
+
+  /// No description provided for @conflictDraftVersus.
+  ///
+  /// In en, this message translates to:
+  /// **'v.'**
+  String get conflictDraftVersus;
+
+  /// No description provided for @conflictDraftDefendantLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Defendant.'**
+  String get conflictDraftDefendantLabel;
+
+  /// No description provided for @conflictDraftCaseNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Case No. {caseNo}'**
+  String conflictDraftCaseNumber(String caseNo);
+
   /// No description provided for @conflictDraftPlaceholder.
   ///
   /// In en, this message translates to:

@@ -1691,6 +1691,17 @@
   "conflictDraftTitle": "Draft workspace",
   "conflictDraftCheck": "Check for citations",
   "conflictDraftSave": "Save draft",
+  "conflictDraftPlaintiffLabel": "Plaintiff,",
+  "conflictDraftVersus": "v.",
+  "conflictDraftDefendantLabel": "Defendant.",
+  "conflictDraftCaseNumber": "Case No. {caseNo}",
+  "@conflictDraftCaseNumber": {
+    "placeholders": {
+      "caseNo": {
+        "type": "String"
+      }
+    }
+  },
   "conflictDraftPlaceholder": "Continue drafting legal argument here...",
   "conflictDraftWordCount": "Word count: {count} words",
   "@conflictDraftWordCount": {"placeholders": {"count": {"type": "int"}}},
