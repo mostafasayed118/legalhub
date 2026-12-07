@@ -61,5 +61,5 @@ flutter pub get
 flutter run --flavor development -t lib/main_development.dart
 ```
 
-Full verification commands are in [`docs/DEEP_DIVE.md`](docs/DEEP_DIVE.md).
-Screenshots are regenerated with the command in [`docs/media/README.md`](docs/media/README.md).
+Full verification commands are in [`docs/DEEP_DIVE.md`](DEEP_DIVE.md).
+Screenshots are regenerated with the command in [`docs/media/README.md`](media/README.md).

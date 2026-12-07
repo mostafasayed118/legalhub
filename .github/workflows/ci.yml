@@ -84,7 +84,7 @@ jobs:
         run: bash scripts/verify_policy_tests.sh --check
 
       # Pinned to the Flutter SDK the committed lockfile resolves against
-      # (pubspec.lock sdks: flutter ">=3.47.0"), which is 3.47.5 / Dart 3.13.4.
+      # (pubspec.lock sdks: flutter ">=3.47.0"), which is 3.50.0 / Dart 3.14.0.
       # The previous 3.44.4 pin was below the lockfile's own floor, so every
       # dependent job was one lockfile regeneration away from a pub-get failure.
       - name: Set up Flutter
