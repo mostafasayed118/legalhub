@@ -62,14 +62,19 @@ class _ConflictCheckSurfaceState extends State<_ConflictCheckSurface> {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final Session? session = context.read<AuthCubit>().state.session;
+    // The three links below open demo-only conflict surfaces (2026-12-07
+    // decision). A configured build must not offer them: those routes
+    // redirect back here, so the links would be dead ends.
+    final bool demoSurfaces = backendIsLocalOnly;
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.conflictsCheckTitle),
         actions: <Widget>[
-          TextButton(
-            onPressed: () => context.push(AppRoutes.conflictsWaivers),
-            child: Text(l10n.conflictWaiversLink),
-          ),
+          if (demoSurfaces)
+            TextButton(
+              onPressed: () => context.push(AppRoutes.conflictsWaivers),
+              child: Text(l10n.conflictWaiversLink),
+            ),
         ],
       ),
       body: SafeArea(
@@ -77,23 +82,27 @@ class _ConflictCheckSurfaceState extends State<_ConflictCheckSurface> {
           padding: const EdgeInsetsDirectional.all(LegalHubTheme.marginMobile),
           children: <Widget>[
             ..._buildSearchHeader(l10n),
-            const SizedBox(height: LegalHubTheme.spaceSm),
-            Wrap(
-              spacing: LegalHubTheme.spaceSm,
-              children: <Widget>[
-                TextButton.icon(
-                  onPressed: () => context.push(AppRoutes.conflictsResolution),
-                  icon: const Icon(Icons.account_tree_outlined),
-                  label: Text(l10n.conflictResolutionTitle),
-                ),
-                TextButton.icon(
-                  onPressed: () => context.push(AppRoutes.conflictsTakeAction),
-                  icon: const Icon(Icons.playlist_add_check_outlined),
-                  label: Text(l10n.conflictActionEntry),
-                ),
-              ],
-            ),
-            const SizedBox(height: LegalHubTheme.spaceMd),
+            if (demoSurfaces) ...<Widget>[
+              const SizedBox(height: LegalHubTheme.spaceSm),
+              Wrap(
+                spacing: LegalHubTheme.spaceSm,
+                children: <Widget>[
+                  TextButton.icon(
+                    onPressed: () =>
+                        context.push(AppRoutes.conflictsResolution),
+                    icon: const Icon(Icons.account_tree_outlined),
+                    label: Text(l10n.conflictResolutionTitle),
+                  ),
+                  TextButton.icon(
+                    onPressed: () =>
+                        context.push(AppRoutes.conflictsTakeAction),
+                    icon: const Icon(Icons.playlist_add_check_outlined),
+                    label: Text(l10n.conflictActionEntry),
+                  ),
+                ],
+              ),
+              const SizedBox(height: LegalHubTheme.spaceMd),
+            ],
             _buildResults(l10n, session),
             const SizedBox(height: LegalHubTheme.spaceLg),
             ..._buildWatchlist(l10n),

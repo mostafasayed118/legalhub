@@ -226,6 +226,42 @@ class AppRoutes {
   }
 }
 
+/// Conflict-governance surfaces served only by the credential-free demo
+/// gateways — 22 routes, recorded as demo-only by the 2026-12-07 decision
+/// (`docs/redesign/PHASE10_CANVAS_AND_GAP_PLAN_2026-12-01.md` §10).
+///
+/// `/conflicts/check` and `/conflicts/disclose` are absent on purpose: they
+/// read the app's own gateways and stay reachable in every build.
+const List<String> demoOnlyConflictPaths = <String>[
+  AppRoutes.conflictsWaivers,
+  AppRoutes.conflictsWaiverRequest,
+  AppRoutes.conflictsResolution,
+  AppRoutes.conflictsDashboard,
+  AppRoutes.conflictsTakeAction,
+  AppRoutes.conflictsEthicalWall,
+  AppRoutes.conflictsAnalytics,
+  AppRoutes.conflictsSummary,
+  AppRoutes.conflictsWallAudit,
+  AppRoutes.conflictsRisk,
+  AppRoutes.conflictsResearchBrowser,
+  AppRoutes.conflictsCitations,
+  AppRoutes.conflictsDraft,
+  AppRoutes.conflictsSharedCase,
+  AppRoutes.conflictsComplianceMap,
+  AppRoutes.conflictsFiling,
+  AppRoutes.conflictsFilings,
+  AppRoutes.conflictsAdvancedAnalytics,
+  AppRoutes.conflictsCaseDashboard,
+  AppRoutes.conflictsAuditTrail,
+  AppRoutes.conflictsPartnerNotifications,
+];
+
+/// True when [path] addresses a demo-only conflict surface, including the
+/// parameterised waiver-review path (`/conflicts/waivers/<id>/review`).
+bool isDemoOnlyConflictPath(String path) =>
+    demoOnlyConflictPaths.contains(path) ||
+    RegExp(r'^/conflicts/waivers/[^/]+/review$').hasMatch(path);
+
 /// Routes are navigation UX only. They do not authorize access to any future
 /// organization, matter, document, or other server-side resource.
 ///
@@ -490,6 +526,13 @@ GoRouter createAppRouter(
         pendingAcceptInvites.hasPendingToken &&
         path != AppRoutes.acceptInvitation) {
       return AppRoutes.acceptInvitation;
+    }
+    // Demo-only conflict governance (2026-12-07): the 22 demo surfaces keep
+    // their fake gateways registered even in a configured build, where the
+    // single "demo" note is hidden. Send them to the real check screen rather
+    // than render unlabeled synthetic data. Local-only builds keep the demo.
+    if (!backendIsLocalOnly && isDemoOnlyConflictPath(path)) {
+      return AppRoutes.conflictsCheck;
     }
     if (authenticated && onAuthRoute) {
       return AppRoutes.home;

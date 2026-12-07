@@ -475,3 +475,37 @@ device pass used the fake's demo URL); mention notifications/identity; the
 route-only entry (no Home/`/messages` action, unchanged from §7); end-to-end
 encryption (parked on owner key-management, threat-model and recovery
 decisions).
+
+---
+
+## 10. Conflict governance — demo-only decision + honesty guard (2026-12-07)
+
+**Status: LANDED (guard, hidden links, tests). Backend wiring not started.**
+
+The 24 conflict-governance surfaces split into 2 real routes
+(`/conflicts/check`, `/conflicts/disclose` — they read the app's own
+gateways) and 22 demo-only screens backed by 18 credential-free fake
+gateways. Wiring the 22 was considered and rejected for now: they span six
+domains (waivers 3, resolution/ethical walls 5, analytics 4, research/drafting
+4, filing/compliance 4, portfolio/notifications 2), no conflict-governance
+table, policy or RPC exists under `supabase/`, and the live migration pipeline
+is still blocked (the migration 37 apply returns 403). Reusing
+`approval_requests` (`kind='waiver'`) is not a permanent path: the table has no
+adverse-matter, safeguard, consent, document, expiry, practice-area or
+reference columns, while the waiver domain object already models all of them.
+A proper `conflict_waivers` table is required once the live pipeline works.
+
+The honesty defect: the 18 fakes are registered unconditionally, while every
+demo note is gated on `backendIsLocalOnly`, so a configured build rendered the
+demo screens unlabeled — and the real check screen linked straight into them.
+
+| Item | Record |
+|---|---|
+| Route guard | `demoOnlyConflictPaths` (21 literals) + `isDemoOnlyConflictPath` (waiver-review path) in `lib/app/router.dart`; a configured build redirects all 22 to `/conflicts/check`, while `/conflicts/check` and `/conflicts/disclose` stay reachable |
+| Entry links | `conflict_check_screen.dart` hides the three demo links (Waivers, Resolution Overview, Take action) when `!backendIsLocalOnly` |
+| Tests | `test/app/conflicts_demo_posture_test.dart` — 22-path set pin, configured redirect sweep for every demo route + link absence + real surfaces reachable, local-only positive control for the links |
+| Not changed | Fakes stay registered; no backend wiring; no migration; no demo screen deleted |
+
+**Wiring order when it is taken up:** waivers (3) → resolution + ethical walls
+(5) → filing/compliance (4) → analytics (4), each behind its own schema slice;
+research/drafting and portfolio/notifications need separate product decisions.
