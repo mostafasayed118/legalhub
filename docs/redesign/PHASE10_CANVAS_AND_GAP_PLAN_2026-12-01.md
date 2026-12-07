@@ -449,11 +449,12 @@ copy moved from "Tag a matter" to "Tag a participant" in en/ar/tr; 2 new keys.
 No notification producer, identity claim or mention persistence: highlights
 are derived from the body and roster, so they survive reloads without a schema.
 
-**Migration 37 is repo-only.** The current token cannot upgrade the cloud
-project (`DbConfigLoginRoleStatusError`, 403), so the migration and the 3-arg
-RPC are delivered in the repo for the owner to apply. Until then the live
-backend still serves the 2-arg function and the attachment picker's real-wire
-path is unproven by construction.
+**Migration 37 applied live 2026-12-07.** The earlier token could not upgrade
+the cloud project (`DbConfigLoginRoleStatusError`, 403), so the migration and
+the 3-arg RPC shipped in the repo first; the owner's new token applied both and
+the result was verified (§11). The attachment picker's real-wire path is now
+backed by the live 3-arg function; no device pass has exercised it against the
+real backend yet.
 
 **Tests added.** W2: fake-gateway corpus/picker/URL tests, adapter
 list/scope/not-found/fail-closed/URL/link-mapping tests, cubit attachment
@@ -470,7 +471,7 @@ caret `Ping please@Elena Rodriguez ` → sent post carries the exact text). No
 `E/flutter`, overflow or `RenderFlex` hits. Evidence:
 `docs/device_e2e_2026-12-05_7acd07a.md`.
 
-**Still not built.** Applying migration 37 live; a real signed-URL open (the
+**Still not built.** A real signed-URL open (the
 device pass used the fake's demo URL); mention notifications/identity; the
 route-only entry (no Home/`/messages` action, unchanged from §7); end-to-end
 encryption (parked on owner key-management, threat-model and recovery
@@ -489,7 +490,8 @@ gateways. Wiring the 22 was considered and rejected for now: they span six
 domains (waivers 3, resolution/ethical walls 5, analytics 4, research/drafting
 4, filing/compliance 4, portfolio/notifications 2), no conflict-governance
 table, policy or RPC exists under `supabase/`, and the live migration pipeline
-is still blocked (the migration 37 apply returns 403). Reusing
+was blocked when this decision was made (the migration 37 apply returned 403;
+the owner's 2026-12-07 token has since applied 37, see §11). Reusing
 `approval_requests` (`kind='waiver'`) is not a permanent path: the table has no
 adverse-matter, safeguard, consent, document, expiry, practice-area or
 reference columns, while the waiver domain object already models all of them.
@@ -509,3 +511,23 @@ demo screens unlabeled — and the real check screen linked straight into them.
 **Wiring order when it is taken up:** waivers (3) → resolution + ethical walls
 (5) → filing/compliance (4) → analytics (4), each behind its own schema slice;
 research/drafting and portfolio/notifications need separate product decisions.
+
+---
+
+## 11. Migration 37 + the 3-arg send_message applied live (2026-12-07)
+
+**Status: LANDED live and verified.** The owner supplied a working Supabase
+access token on 2026-12-07. The Management API query endpoint
+(`POST /v1/projects/eutmvevpskerzpqmwplv/database/query`) answered
+`select 1`, then applied, in order:
+
+| Step | File | Verified live |
+|---|---|---|
+| 1 | `supabase/migrations/37_message_attachments.sql` | `messages.attachment_file_id` column and `messages_attachment_file` index exist; the FK to `files` is `on delete set null` |
+| 2 | `supabase/rpc/send_message.sql` | one `send_message(uuid, text, uuid)` overload (the 2-arg is gone); the attachment gate is in the body; `messages_insert_assigned` dropped; INSERT on `messages` revoked from `authenticated`; EXECUTE granted to `authenticated` only (`anon` denied) |
+
+Not run: `37_message_attachments.down.sql` (backout stays the reverse order:
+restore the previous `rpc/send_message.sql`, then the down migration), and no
+device pass of the real wire yet. The policy battery's live half (09.15 /
+09.16) was not re-run against the cloud project; the static `--check` gate ran
+in CI, and the live probes above cover the same two properties.

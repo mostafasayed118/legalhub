@@ -63,11 +63,12 @@ applying it is an owner action. Its revokes were verified on a disposable local
 PostgreSQL 16 cluster (all four helpers went from EXECUTE-granted to revoked
 for public/anon/authenticated; a trigger path still inserted a row).
 
-Migration 37 (Matter Discussion W2) is also file-only and owner-gated for the
-same access reason. It MUST be applied **before** `rpc/send_message.sql` — the
-three-argument function writes `messages.attachment_file_id`. Backout order is
-the reverse: restore the previous `rpc/send_message.sql`, then apply
-`migrations/37_message_attachments.down.sql`.
+Migration 37 (Matter Discussion W2) was applied to the dev project on
+2026-12-07, **before** `rpc/send_message.sql` (the three-argument function
+writes `messages.attachment_file_id`), and both were verified live (column +
+index, one 3-arg overload, `messages_insert_assigned` dropped, direct INSERT
+revoked). Backout order is the reverse: restore the previous
+`rpc/send_message.sql`, then apply `migrations/37_message_attachments.down.sql`.
 
 `03_platform_config_seed.sql` is apply-time only (owner-token substitution);
 the harness seeds its own owner fixture. The exact executable order lives in
