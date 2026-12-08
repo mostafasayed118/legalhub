@@ -34,7 +34,15 @@ class _ConflictEthicalWallScreenState extends State<ConflictEthicalWallScreen> {
     final ColorScheme scheme = Theme.of(context).colorScheme;
     final TextTheme text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.conflictWallTitle)),
+      appBar: AppBar(
+        // Pass 3 Fix 3: the bare title ellipsized at phone width
+        // ("Configure information b..."); let it wrap instead.
+        title: Text(
+          l10n.conflictWallTitle,
+          maxLines: 2,
+          overflow: TextOverflow.visible,
+        ),
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsetsDirectional.all(LegalHubTheme.marginMobile),

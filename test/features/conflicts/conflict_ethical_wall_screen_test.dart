@@ -35,6 +35,27 @@ void main() {
       expect(find.textContaining('Valid & audit-ready'), findsOneWidget);
     });
 
+    testWidgets('title wraps instead of truncating at phone width', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        home: const ConflictEthicalWallScreen(),
+        size: const Size(360, 852),
+      );
+
+      final Text title = tester.widget<Text>(
+        find.text('Configure information barrier'),
+      );
+      expect(title.maxLines, 2);
+      expect(title.overflow, TextOverflow.visible);
+      // The body is static localized content (this screen has no data
+      // source); pin that it renders at phone width.
+      expect(find.text('Step 04: Ethical wall deployment'), findsOneWidget);
+      expect(find.textContaining('formal ethical wall'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('a practice area chip toggles', (tester) async {
       await pumpApp(
         tester,

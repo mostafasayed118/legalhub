@@ -391,6 +391,43 @@ void main() {
       expect(find.text('View audit trail'), findsOneWidget);
     });
 
+    testWidgets('keeps the audit entry below the top system inset (F1)', (
+      tester,
+    ) async {
+      tester.view.padding = const FakeViewPadding(top: 24);
+      addTearDown(() => tester.view.padding = FakeViewPadding.zero);
+      final AuthCubit authCubit = partnerHubCubit();
+      addTearDown(authCubit.close);
+      await authCubit.restore();
+
+      await tester.pumpWidget(
+        harness(
+          authCubit,
+          capabilities: const RoleCapability(
+            canViewHome: true,
+            canViewSettings: true,
+            canBookConsultation: true,
+            canViewAttorneyDiscovery: true,
+            canViewMatters: true,
+            canViewDocuments: true,
+            canViewMessages: true,
+            canViewFiles: true,
+            canViewAudit: true,
+            canViewNotifications: true,
+            canViewAlerts: true,
+            canViewTasks: true,
+            canViewApprovals: true,
+            canUseAiResearch: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final Finder tile = find.text('View audit trail');
+      expect(tile, findsOneWidget);
+      expect(tester.getTopLeft(tile).dy, greaterThanOrEqualTo(24));
+    });
+
     testWidgets('mirrors the audit chevron under RTL (U-1)', (tester) async {
       final AuthCubit authCubit = partnerHubCubit();
       addTearDown(authCubit.close);

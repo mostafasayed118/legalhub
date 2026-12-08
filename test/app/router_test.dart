@@ -191,6 +191,51 @@ void main() {
     );
   });
 
+  group('shell back behavior (device QA pass 3, F2)', () {
+    bool shellCanPop(WidgetTester tester) {
+      // The shell's PopScope wraps the Scaffold that hosts the bottom
+      // NavigationBar; other PopScopes in the tree (framework-internal)
+      // are excluded by anchoring on that ancestor.
+      final Finder scopeFinder = find.ancestor(
+        of: find.byType(NavigationBar),
+        matching: find.byWidgetPredicate((Widget widget) => widget is PopScope),
+      );
+      final PopScope<dynamic> scope =
+          tester.widgetList(scopeFinder).single as PopScope<dynamic>;
+      return scope.canPop;
+    }
+
+    testWidgets('back at the Settings root returns to Home instead of '
+        'exiting', (tester) async {
+      usePhoneViewport(tester);
+      await authCubit.startDemoSession();
+      await tester.pumpWidget(harness(child: const SizedBox.shrink()));
+      await tester.pumpAndSettle();
+
+      router.go(AppRoutes.settings);
+      await tester.pumpAndSettle();
+
+      expect(selectedIndex(tester), 1);
+      expect(shellCanPop(tester), isFalse);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(selectedIndex(tester), 0);
+      expect(topUri(router).path, AppRoutes.home);
+    });
+
+    testWidgets('back at the Home root is allowed to exit', (tester) async {
+      usePhoneViewport(tester);
+      await authCubit.startDemoSession();
+      await tester.pumpWidget(harness(child: const SizedBox.shrink()));
+      await tester.pumpAndSettle();
+
+      expect(selectedIndex(tester), 0);
+      expect(shellCanPop(tester), isTrue);
+    });
+  });
+
   group('router recovery deep link (Phase 4.1)', () {
     testWidgets('lands a recovery session on the reset step instead of home', (
       tester,
