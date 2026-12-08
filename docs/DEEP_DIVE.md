@@ -28,7 +28,7 @@ LegalHub is a legal-services client app: consultation booking, attorney
 discovery (with practice-area deep links), matter management, a document
 vault, messaging, approvals, task/compliance boards, organization +
 membership administration (create / roster / invites / roles), a
-platform-admin surface, and a demo-posture video-consultation room — 69
+platform-admin surface, and a demo-posture video-consultation room — 71
 screens behind an auth-aware GoRouter shell.
 
 The **Legal Library** (ADR-0009, ADR-0010) is the newest module and the only one
@@ -48,12 +48,12 @@ SELECT-only grant, RPC-only writes, and no platform-owner access at all.
   as the credential-free fakes, and env-configured builds flip per seam.
 - **Localization** — full EN / AR / TR with RTL layouts and generated
   localizations.
-- **Live backend** — migrations 01–37, the 22 public policies and the full
-  RPC surface are applied to the dev project (01–31 on 2026-10-28;
+- **Live backend** — migrations 01–37, the 32 public policy files (43 policies)
+  and the full RPC surface are applied to the dev project (01–31 on 2026-10-28;
   32–36 verified live on 2026-11-30, including migration 35's helper-function
   revokes; 37 and the 3-arg `send_message` applied 2026-12-07). RPC writes and
   the participant read gates are live
-  ([apply record](docs/live_apply_2026-10-28_audit_followups.md)). Live payment
+  ([apply record](live_apply_2026-10-28_audit_followups.md)). Live payment
   collection stays disabled until the Paymob secrets and a dated D-11 exception
   are in place. `research-analyze` and `video-token` are deployed but return
   `provider_not_configured` until `RIVER_*` / `LIVEKIT_*` are added.
@@ -94,7 +94,7 @@ recorded prerequisites are approved — see
   a dev fake mirroring the server's last-active-partner and existing-member
   guards, and typed failures — wired to the organization hub, roster, create
   form, invitation acceptance, and partner audit screens
-  ([spec](docs/p3_organization_membership_spec_2026-08-03.md)).
+  ([spec](p3_organization_membership_spec_2026-08-03.md)).
 - Redacted error-reporting boundary with no external observability SDK.
 - Auth and onboarding presentation: sign-in, sign-up, forgot-password
   (email/OTP/reset), onboarding carousel and success, home dashboard,
@@ -353,12 +353,12 @@ recorded prerequisites are approved — see
   clean. The coverage-gap list from the codebase audit (cubit emission
   streams, shared widgets, screen negative paths, router bypass, TR locale,
   reset success path) was closed by Batch 1 of
-  [`docs/codebase_audit_plan.md`](docs/codebase_audit_plan.md) and is no
+  [`docs/codebase_audit_plan.md`](codebase_audit_plan.md) and is no
   longer listed here. The P3 organization data layer (2026-08-03) added the
   Supabase org RPC adapter (provider error mapping pinned), the org gateway
   (role-surface validation, loud unknown-role handling, typed failures) and
   the dev fake (mirrored last-partner/existing-member guards) — see
-  [`docs/p3_organization_membership_spec_2026-08-03.md`](docs/p3_organization_membership_spec_2026-08-03.md).
+  [`docs/p3_organization_membership_spec_2026-08-03.md`](p3_organization_membership_spec_2026-08-03.md).
   The real password-recovery slice (2026-08-03, D1 revised) wired the
   Supabase-backed recovery gateway behind the `PasswordRecoveryGateway` seam
   (send OTP → verify OTP → change password, no deep links needed), flipped DI
@@ -379,7 +379,7 @@ recorded prerequisites are approved — see
   page now scrolls at compact heights and the no-session greeting fallback is
   a localized `homeFallbackName` key (`Guest`/`ضيف`/`Misafir`). D-T2 (domain
   VOs) was resolved earlier. All are recorded in
-  [`docs/tracked_deviations.md`](docs/tracked_deviations.md). The
+  [`docs/tracked_deviations.md`](tracked_deviations.md). The
   `primaryContainer` token was **reconciled to the code value `#1A2B3C` by
   ADR-0008** (supersedes ADR-0006); the spec table now matches the code.
   These are the standing references; this README does not duplicate their
@@ -512,11 +512,11 @@ demo/fake seams keep the app usable until then.
 ## Decision log
 
 Architecture and product decisions that are expensive to reverse or that
-deviate from the approved spec are recorded as ADRs in [`docs/adr/`](docs/adr/).
+deviate from the approved spec are recorded as ADRs in [`docs/adr/`](adr/).
 Notable entries: ADR-0001 (brand = LegalHub), ADR-0002 (dark theme approved),
 ADR-0003 (SignUpRequest redaction contract), ADR-0004 (enforce the shared/
 second-use rule; retain ViewStateView), ADR-0005 (canonical primary = #0b1d2e),
 ADR-0008 (primaryContainer = #1A2B3C, supersedes ADR-0006).
 Known deviations that are not architecture decisions (a deferred render bug,
 unwired-but-tested domain contracts, a hardcoded fixture string) live in
-[`docs/tracked_deviations.md`](docs/tracked_deviations.md).
+[`docs/tracked_deviations.md`](tracked_deviations.md).

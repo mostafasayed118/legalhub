@@ -59,7 +59,7 @@ flowchart LR
 
 | Concern | Choice |
 |---|---|
-| Framework | Flutter 3.47.5 / Dart 3.13.4 |
+| Framework | Flutter 3.50.0 / Dart 3.14.0 |
 | State and routing | `flutter_bloc` Cubits, `go_router` 17, `get_it` 9 |
 | Backend | `supabase_flutter` 2 (Postgres, Realtime, Storage, Functions) |
 | Storage | `flutter_secure_storage` 11 (session), `shared_preferences` 2 (preferences) |
@@ -99,7 +99,7 @@ Full verification commands and release notes are in [`docs/DEEP_DIVE.md`](docs/D
 ## Engineering docs
 
 - [`docs/DEEP_DIVE.md`](docs/DEEP_DIVE.md) — engineering record
-- [`docs/adr/`](docs/adr/) — 11 architecture decision records
+- [`docs/adr/`](docs/adr/) — 12 architecture decision records
 - [`docs/permission_matrix.md`](docs/permission_matrix.md) — roles versus capabilities
 - [`docs/accessibility_statement.md`](docs/accessibility_statement.md) — accessibility test scope
 - [`docs/legal/`](docs/legal/) — privacy and terms drafts
