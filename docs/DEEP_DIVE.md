@@ -48,11 +48,13 @@ SELECT-only grant, RPC-only writes, and no platform-owner access at all.
   as the credential-free fakes, and env-configured builds flip per seam.
 - **Localization** — full EN / AR / TR with RTL layouts and generated
   localizations.
-- **Live backend** — migrations 01–37, the 32 public policy files (43 policies)
-  and the full RPC surface are applied to the dev project (01–31 on 2026-10-28;
-  32–36 verified live on 2026-11-30, including migration 35's helper-function
-  revokes; 37 and the 3-arg `send_message` applied 2026-12-07). RPC writes and
-  the participant read gates are live
+- **Live backend** — migrations 01–37 and the full RPC surface are applied to
+  the dev project (01–31 on 2026-10-28; 32–36 verified live on 2026-11-30,
+  including migration 35's helper-function revokes; 37 and the 3-arg
+  `send_message` applied 2026-12-07). The repo holds 32 policy files (43 policy
+  definitions); 22 public policies are the pinned live count
+  (`scripts/verify_policy_tests.sh` asserts the `pg_policies` count, and the
+  apply record lists 22). RPC writes and the participant read gates are live
   ([apply record](live_apply_2026-10-28_audit_followups.md)). Live payment
   collection stays disabled until the Paymob secrets and a dated D-11 exception
   are in place. `research-analyze` and `video-token` are deployed but return
