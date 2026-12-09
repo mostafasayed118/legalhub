@@ -35,12 +35,16 @@ class _ConflictEthicalWallScreenState extends State<ConflictEthicalWallScreen> {
     final TextTheme text = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(
-        // Pass 3 Fix 3: the bare title ellipsized at phone width
-        // ("Configure information b..."); let it wrap instead.
+        // Pass 3 Fix 3 follow-up: AppBar forces softWrap false on its
+        // title subtree, so the earlier maxLines/overflow change never
+        // wrapped on device. Opt back into wrapping and give the two
+        // lines room (the 56dp default toolbar clips the second line).
+        toolbarHeight: 72,
         title: Text(
           l10n.conflictWallTitle,
           maxLines: 2,
           overflow: TextOverflow.visible,
+          softWrap: true,
         ),
       ),
       body: SafeArea(
@@ -265,6 +269,9 @@ class _ConflictEthicalWallScreenState extends State<ConflictEthicalWallScreen> {
             ),
           ),
           OutlinedButton(
+            // The outlined button theme minimumSize is Size.fromHeight(48)
+            // (infinite width), invalid inside this Row's unbounded width.
+            style: OutlinedButton.styleFrom(minimumSize: const Size(88, 48)),
             onPressed: () => setState(() {
               if (blocked) {
                 _blocked.remove(id);
