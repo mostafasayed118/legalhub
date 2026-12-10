@@ -257,6 +257,7 @@ class _ConflictEthicalWallScreenState extends State<ConflictEthicalWallScreen> {
             ),
           ),
           OutlinedButton(
+            style: OutlinedButton.styleFrom(minimumSize: const Size(88, 48)),
             onPressed: () => setState(() {
               if (blocked) {
                 _blocked.remove(id);
