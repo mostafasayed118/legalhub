@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/app/active_org_store.dart';
+import 'package:legalhub/app/legalhub_theme.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/backend_posture.dart';
 import 'package:legalhub/core/errors/app_error.dart';
@@ -19,6 +20,7 @@ import 'package:legalhub/features/research/domain/research_outcome.dart';
 import 'package:legalhub/features/research/domain/research_request.dart';
 import 'package:legalhub/features/research/domain/research_run.dart';
 import 'package:legalhub/features/research/presentation/ai_research_screen.dart';
+import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:legalhub/shared/demo/demo_corpus.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -102,12 +104,14 @@ class _StubAiGateway implements AiGateway {
     this.analyzeError,
     this.runs = const <ResearchRun>[],
     this.findings = const <AiFinding>[],
+    this.fetchRunsError,
   });
 
   final ResearchOutcome? outcome;
   final AppError? analyzeError;
   final List<ResearchRun> runs;
   final List<AiFinding> findings;
+  final AppError? fetchRunsError;
   ResearchRequest? lastRequest;
 
   @override
@@ -125,8 +129,13 @@ class _StubAiGateway implements AiGateway {
       Result<List<AiFinding>>.success(findings);
 
   @override
-  Future<Result<List<ResearchRun>>> fetchRuns({int limit = 20}) async =>
-      Result<List<ResearchRun>>.success(runs);
+  Future<Result<List<ResearchRun>>> fetchRuns({int limit = 20}) async {
+    final AppError? error = fetchRunsError;
+    if (error != null) {
+      return Result<List<ResearchRun>>.failure(error);
+    }
+    return Result<List<ResearchRun>>.success(runs);
+  }
 
   @override
   Future<Result<List<AiFinding>>> research(String query) async =>
@@ -204,6 +213,48 @@ void main() {
       }
     },
   );
+
+  // Same DI pattern as pumpResearch, but pumps with the app theme so
+  // theme-driven layout (button minimumSize) actually applies.
+  Future<void> pumpResearchThemed(
+    WidgetTester tester, {
+    AiGateway? aiGateway,
+  }) async {
+    if (aiGateway != null) {
+      serviceLocator.registerLazySingleton<AiGateway>(() => aiGateway);
+    }
+    configureDependencies();
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: LegalHubTheme.light,
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const AiResearchScreen(
+          capabilities: RoleCapability(
+            canViewHome: true,
+            canViewSettings: true,
+            canBookConsultation: true,
+            canViewAttorneyDiscovery: true,
+            canViewMatters: true,
+            canViewDocuments: true,
+            canViewMessages: true,
+            canViewFiles: true,
+            canViewAudit: false,
+            canViewNotifications: true,
+            canViewAlerts: true,
+            canViewTasks: true,
+            canViewApprovals: true,
+            canUseAiResearch: true,
+          ),
+        ),
+      ),
+    );
+  }
 
   group('AI research screen (AI research slice, plan 2026-09-02)', () {
     testWidgets('idle state renders the persistent advisory banner (AC-5)', (
@@ -360,6 +411,43 @@ void main() {
         expect(find.text('Server headline'), findsOneWidget);
       },
     );
+
+    testWidgets('failed lookup rows render with the app theme', (tester) async {
+      await resetServiceLocator();
+      serviceLocator.registerLazySingleton<DocumentGateway>(
+        _FailingDocumentGateway.new,
+      );
+      serviceLocator.registerLazySingleton<MatterGateway>(
+        _FailingMatterGateway.new,
+      );
+      await pumpResearchThemed(tester);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Unable to load matters.'), findsOneWidget);
+      expect(find.text('Unable to load documents.'), findsOneWidget);
+      expect(find.text('Reload'), findsNWidgets(2));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('run history error row renders with the app theme', (
+      tester,
+    ) async {
+      await _registerStub();
+      await pumpResearchThemed(
+        tester,
+        aiGateway: _StubAiGateway(
+          fetchRunsError: AppError(
+            code: 'runs-fail',
+            userMessage: 'run history unavailable',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Unable to load run history.'), findsOneWidget);
+      expect(find.text('Reload'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
 
     testWidgets('no save/apply/export affordance exists anywhere (AC-5 pin)', (
       tester,
