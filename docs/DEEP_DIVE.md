@@ -59,7 +59,7 @@ SELECT-only grant, RPC-only writes, and no platform-owner access at all.
   collection stays disabled until the Paymob secrets and a dated D-11 exception
   are in place. `research-analyze` and `video-token` are deployed but return
   `provider_not_configured` until `RIVER_*` / `LIVEKIT_*` are added.
-- **Quality gates** — 2706 test declarations (2734 at runtime, 12 skipped
+- **Quality gates** — 2710 test declarations (2738 at runtime, 12 skipped
   capture-only), analyzer-clean, `dart format` pinned to the
   CI toolchain, a hash-pinned governance ledger (`scripts/verify_ledger.sh`)
   reconciling docs claims against the git object database, and
@@ -125,7 +125,7 @@ recorded prerequisites are approved — see
   Wired into presentation via `SignUpCubit`/`SignUpGateway`; the redaction
   invariant is pinned by a failure-path `blocTest` in
   `test/features/auth/sign_up_cubit_test.dart`.
-- Tests (2706 total) — full suite green 2026-12-07 (2734 at runtime; 12 capture-only tests skipped by default; "total" counts tracked `test(`/`testWidgets(`/`blocTest(` declarations, "at runtime" counts executed cases after parameterisation): Result, AppError, UseCase, ViewState, AuthCubit (demo
+- Tests (2710 total) — full suite green 2026-12-11 (2738 at runtime; 12 capture-only tests skipped by default; "total" counts tracked `test(`/`testWidgets(`/`blocTest(` declarations, "at runtime" counts executed cases after parameterisation): Result, AppError, UseCase, ViewState, AuthCubit (demo
   session + gateway-failure error path), LocaleCubit (locale persistence +
   unsupported-code rejection), ThemeCubit (mode persistence + restart
   restore), Redactor (password/OTP/email/Bearer redaction with leak guards),
@@ -478,8 +478,8 @@ HTTP layer and lock the exact postgrest await shape the app depends on —
 (2: `from().select()` plain + chained `.eq()` → raw row list). A future
 postgrest upgrade that changes the await contract fails loudly in CI, not on
 a device (the on-device create-org crash this class caused is recorded in
-`docs/current_applied_surface_2026-08-08.md` §1d). Current suite: **2706 tests**
-(2706 tracked `test(`/`testWidgets(`/`blocTest(` declarations, 2734 executed
+`docs/current_applied_surface_2026-08-08.md` §1d). Current suite: **2710 tests**
+(2710 tracked `test(`/`testWidgets(`/`blocTest(` declarations, 2738 executed
 cases at runtime; 12 capture-only tests skipped by default; ledger
 `verify_ledger.sh` PASS).
 
