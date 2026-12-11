@@ -354,10 +354,14 @@ class _PipelineCard extends StatelessWidget {
         children: <Widget>[
           Text(entry.count.toString().padLeft(2, '0'), style: text.titleMedium),
           const SizedBox(height: LegalHubTheme.space2xs),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              textAlign: TextAlign.center,
+              style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
           ),
         ],
       ),
