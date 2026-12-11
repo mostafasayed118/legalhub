@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:legalhub/app/legalhub_theme.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,8 +39,19 @@ Future<void> pumpApp(
   }
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  final Locale effectiveLocale = locale ?? const Locale('en');
   await tester.pumpWidget(
     MaterialApp(
+      // Mirror the production wiring in main.dart so theme-driven layout
+      // (e.g. button minimumSize) actually applies in widget tests.
+      theme: LegalHubTheme.forBrightness(
+        Brightness.light,
+        locale: effectiveLocale,
+      ),
+      darkTheme: LegalHubTheme.forBrightness(
+        Brightness.dark,
+        locale: effectiveLocale,
+      ),
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

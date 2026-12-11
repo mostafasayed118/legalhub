@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:legalhub/app/legalhub_theme.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_ethical_wall_screen.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
@@ -177,6 +178,29 @@ void main() {
 
       expect(find.text('Ethical wall deployed (demo).'), findsOneWidget);
       expect(find.text('Configure information barrier'), findsNothing);
+    });
+
+    testWidgets('body person rows render with the app theme', (tester) async {
+      tester.view.physicalSize = const Size(360, 2400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: LegalHubTheme.light,
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ConflictEthicalWallScreen(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Step 04: Ethical wall deployment'), findsOneWidget);
+      expect(find.text('Jonathan Thorne'), findsOneWidget);
+      expect(find.text('Elena Rodriguez'), findsOneWidget);
+      expect(find.text('Block'), findsNWidgets(2));
+      expect(tester.takeException(), isNull);
     });
   });
 }
