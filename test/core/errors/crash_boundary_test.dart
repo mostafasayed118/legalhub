@@ -166,15 +166,22 @@ void main() {
 
 class _ThrowingReporter implements ErrorReporter {
   @override
-  Future<void> report(AppError error) {
+  Future<void> report(
+    AppError error, {
+    StackTrace? stackTrace,
+    String? contextTag,
+  }) {
     throw StateError('sink is down');
   }
 }
 
 class _FailingReporter implements ErrorReporter {
   @override
-  Future<void> report(AppError error) =>
-      Future<void>.error(StateError('sink is down'));
+  Future<void> report(
+    AppError error, {
+    StackTrace? stackTrace,
+    String? contextTag,
+  }) => Future<void>.error(StateError('sink is down'));
 }
 
 class _BrokenToStringError {

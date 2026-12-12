@@ -1097,7 +1097,11 @@ class _FailingAuthGateway implements AuthGateway {
 /// gate the authenticated emission (Task 8 review fix).
 class _ThrowingErrorReporter implements ErrorReporter {
   @override
-  Future<void> report(AppError error) async {
+  Future<void> report(
+    AppError error, {
+    StackTrace? stackTrace,
+    String? contextTag,
+  }) async {
     throw StateError('reporter boom');
   }
 }

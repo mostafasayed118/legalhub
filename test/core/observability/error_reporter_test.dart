@@ -229,11 +229,205 @@ void main() {
       expect(printed.single, isNot(contains('super-secret-123')));
     });
   });
+
+  group('stack + context tag (LH-AUD-001)', () {
+    test('InMemory stores context_tag and redacted clipped stack', () async {
+      final InMemoryErrorReporter reporter = InMemoryErrorReporter();
+      final StackTrace stack = StackTrace.fromString(
+        '#0      main (file.dart:1:1)\ncontact person@example.com',
+      );
+
+      await reporter.report(
+        const AppError(code: 'x', userMessage: 'm'),
+        stackTrace: stack,
+        contextTag: 'LH-AUD-011 tasks.boardWrite',
+      );
+
+      final Map<String, Object?> stored = reporter.reports.single;
+      expect(stored['context_tag'], 'LH-AUD-011 tasks.boardWrite');
+      expect(stored['stack'], contains('#0'));
+      expect(stored['stack'], contains('[REDACTED_EMAIL]'));
+      expect(stored['stack'], isNot(contains('person@example.com')));
+    });
+
+    test('InMemory omits tag/stack keys when not provided', () async {
+      final InMemoryErrorReporter reporter = InMemoryErrorReporter();
+
+      await reporter.report(const AppError(code: 'x', userMessage: 'm'));
+
+      expect(reporter.reports.single.containsKey('context_tag'), isFalse);
+      expect(reporter.reports.single.containsKey('stack'), isFalse);
+    });
+
+    test('Console keeps the legacy line when tag/stack absent', () async {
+      final List<String?> lines = <String?>[];
+      final ConsoleErrorReporter reporter = ConsoleErrorReporter(
+        sink: (String? message, {int? wrapWidth}) => lines.add(message),
+      );
+
+      await reporter.report(
+        const AppError(code: 'auth_failed', userMessage: 'Sign-in failed'),
+      );
+
+      expect(lines, hasLength(1));
+      expect(
+        lines.single,
+        'LegalHub error: {code: auth_failed, message: Sign-in failed}',
+      );
+    });
+
+    test('Console appends tag and stack when provided', () async {
+      final List<String?> lines = <String?>[];
+      final ConsoleErrorReporter reporter = ConsoleErrorReporter(
+        sink: (String? message, {int? wrapWidth}) => lines.add(message),
+      );
+
+      await reporter.report(
+        const AppError(code: 'x', userMessage: 'm'),
+        stackTrace: StackTrace.fromString('#0      main (file.dart:1:1)'),
+        contextTag: 'LH-AUD-011 billing.initiatePayment',
+      );
+
+      expect(lines.single, contains('[LH-AUD-011 billing.initiatePayment]'));
+      expect(lines.single, contains('#0'));
+    });
+
+    test('Composite forwards tag and stack to delegates', () async {
+      final InMemoryErrorReporter inner = InMemoryErrorReporter();
+
+      await CompositeErrorReporter(<ErrorReporter>[inner]).report(
+        const AppError(code: 'x', userMessage: 'm'),
+        stackTrace: StackTrace.fromString('#0      main (file.dart:1:1)'),
+        contextTag: 'LH-AUD-001 test',
+      );
+
+      expect(inner.reports.single['context_tag'], 'LH-AUD-001 test');
+      expect(inner.reports.single['stack'], contains('#0'));
+    });
+  });
+
+  group('RemoteErrorReporter (LH-AUD-001)', () {
+    test('posts the redacted payload to the configured endpoint', () async {
+      Uri? seenEndpoint;
+      Map<String, Object?>? seenPayload;
+      final RemoteErrorReporter reporter = RemoteErrorReporter(
+        endpoint: Uri.parse('https://errors.example.invalid/ingest'),
+        transport: (Uri endpoint, Map<String, Object?> payload) async {
+          seenEndpoint = endpoint;
+          seenPayload = payload;
+        },
+      );
+
+      await reporter.report(
+        const AppError(
+          code: 'x',
+          userMessage: 'm',
+          context: <String, Object?>{'password': 'super-secret-123'},
+        ),
+        stackTrace: StackTrace.fromString('#0      main (file.dart:1:1)'),
+        contextTag: 'LH-AUD-011 tasks.boardWrite',
+      );
+
+      expect(seenEndpoint.toString(), 'https://errors.example.invalid/ingest');
+      expect(seenPayload!['code'], 'x');
+      expect(seenPayload!['context_tag'], 'LH-AUD-011 tasks.boardWrite');
+      expect(seenPayload!['stack'], contains('#0'));
+      final Map<String, Object?> context =
+          seenPayload!['context']! as Map<String, Object?>;
+      expect(context['password'], '[REDACTED]');
+      expect(seenPayload.toString(), isNot(contains('super-secret-123')));
+    });
+
+    test('a throwing transport never escapes report', () async {
+      final RemoteErrorReporter reporter = RemoteErrorReporter(
+        endpoint: Uri.parse('https://errors.example.invalid/ingest'),
+        transport: (Uri endpoint, Map<String, Object?> payload) async {
+          throw StateError('transport down');
+        },
+      );
+
+      await reporter.report(const AppError(code: 'x', userMessage: 'm'));
+    });
+  });
+
+  group('buildErrorReporter (LH-AUD-001)', () {
+    test('empty endpoint resolves to the console reporter only', () {
+      expect(buildErrorReporter(), isA<ConsoleErrorReporter>());
+    });
+
+    test('configured endpoint wraps console + remote in a composite', () async {
+      final List<String?> lines = <String?>[];
+      Map<String, Object?>? seenPayload;
+      final ErrorReporter reporter = buildErrorReporter(
+        endpoint: 'https://errors.example.invalid/ingest',
+        transport: (Uri endpoint, Map<String, Object?> payload) async {
+          seenPayload = payload;
+        },
+        consoleSink: (String? message, {int? wrapWidth}) => lines.add(message),
+      );
+
+      await reporter.report(const AppError(code: 'x', userMessage: 'm'));
+
+      expect(reporter, isA<CompositeErrorReporter>());
+      expect(lines, hasLength(1));
+      expect(seenPayload!['code'], 'x');
+    });
+  });
+
+  group('reportCaughtError (LH-AUD-011 helper)', () {
+    test('null reporter is a no-op', () {
+      reportCaughtError(
+        null,
+        StateError('boom'),
+        StackTrace.current,
+        code: 'x_failed',
+        userMessage: 'Failed.',
+        contextTag: 'LH-AUD-011 test',
+      );
+    });
+
+    test('carries the original exception, stack and tag', () async {
+      final InMemoryErrorReporter reporter = InMemoryErrorReporter();
+
+      reportCaughtError(
+        reporter,
+        StateError('gateway exploded'),
+        StackTrace.fromString('#0      main (file.dart:1:1)'),
+        code: 'task_write_failed',
+        userMessage: 'The task could not be saved.',
+        contextTag: 'LH-AUD-011 tasks.boardWrite',
+      );
+      await pumpEventQueue();
+
+      expect(reporter.reports, hasLength(1));
+      final Map<String, Object?> stored = reporter.reports.single;
+      expect(stored['code'], 'task_write_failed');
+      expect(stored['technical_message'], contains('gateway exploded'));
+      expect(stored['context_tag'], 'LH-AUD-011 tasks.boardWrite');
+      expect(stored['stack'], contains('#0'));
+    });
+
+    test('a throwing reporter never escapes the helper', () async {
+      reportCaughtError(
+        _ThrowingReporter(),
+        StateError('boom'),
+        StackTrace.current,
+        code: 'x_failed',
+        userMessage: 'Failed.',
+        contextTag: 'LH-AUD-011 test',
+      );
+      await pumpEventQueue();
+    });
+  });
 }
 
 class _ThrowingReporter implements ErrorReporter {
   @override
-  Future<void> report(AppError error) async {
+  Future<void> report(
+    AppError error, {
+    StackTrace? stackTrace,
+    String? contextTag,
+  }) async {
     throw StateError('sink down');
   }
 }

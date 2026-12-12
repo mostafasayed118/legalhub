@@ -2,10 +2,26 @@ part of 'service_locator.dart';
 
 /// Core stateless seams + app-scoped store/cubit singletons (error
 /// reporting, locale, onboarding, notification prefs, org selection, theme).
+/// The registered [ErrorReporter], or null when DI has not run (a test
+/// pumping a sheet without configuring dependencies). Resolution never
+/// throws, so presentation catch-blocks can report best-effort through
+/// `reportCaughtError` (LH-AUD-011) without a hard DI dependency.
+ErrorReporter? get registeredErrorReporter =>
+    serviceLocator.isRegistered<ErrorReporter>()
+    ? serviceLocator<ErrorReporter>()
+    : null;
+
 void _registerCoreServices({SharedPreferences? preferences}) {
   if (!serviceLocator.isRegistered<ErrorReporter>()) {
+    // Config-gated remote sink (LH-AUD-001): the endpoint comes from the
+    // existing build-time env configuration (`ERROR_REPORTING_URL`, same
+    // dart-define family as `SUPABASE_URL`). Empty keeps the historical
+    // console-only reporter; non-empty adds the remote slot. No endpoint
+    // or credential is invented in source.
     serviceLocator.registerLazySingleton<ErrorReporter>(
-      ConsoleErrorReporter.new,
+      () => buildErrorReporter(
+        endpoint: const String.fromEnvironment('ERROR_REPORTING_URL'),
+      ),
     );
   }
   if (!serviceLocator.isRegistered<LocaleStore>()) {
