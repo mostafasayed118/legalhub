@@ -1504,6 +1504,7 @@
   "librarySearchError": "Kütüphanede arama yapılamadı.",
   "libraryEmpty": "Kullanılabilir belge yok.",
   "libraryError": "Kütüphane yüklenemedi.",
+  "libraryArticleError": "Kitaplığınız güncellenemedi. Lütfen tekrar deneyin.",
   "libraryLocalOnlyNote": "Demo modu — yalnızca örnek belgeler. Resmî hukuki metin değildir.",
   "libraryCategoryAll": "Tümü",
   "libraryCategoryCivil": "Medeni",
@@ -1616,6 +1617,10 @@
   "@accountSaved": {
     "description": "[REVIEW] machine-drafted; human review required before release"
   },
+  "accountSaveError": "Profiliniz kaydedilemedi. Lütfen tekrar deneyin.",
+  "@accountSaveError": {
+    "description": "[REVIEW] machine-drafted; human review required before release"
+  },
   "accountPasswordTitle": "Şifre değiştir",
   "@accountPasswordTitle": {
     "description": "[REVIEW] machine-drafted; human review required before release"
@@ -1642,6 +1647,10 @@
   },
   "accountPasswordReauth": "Şifrenizi değiştirmeden önce tekrar oturum açın.",
   "@accountPasswordReauth": {
+    "description": "[REVIEW] machine-drafted; human review required before release"
+  },
+  "accountPasswordError": "Şifreniz değiştirilemedi. Lütfen tekrar deneyin.",
+  "@accountPasswordError": {
     "description": "[REVIEW] machine-drafted; human review required before release"
   },
   "accountDangerTitle": "Tehlikeli bölge",

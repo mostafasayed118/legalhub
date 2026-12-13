@@ -43,7 +43,13 @@ class ProfileScreen extends StatelessWidget {
           // expired session, so the expired branch offers no Retry loop.
           child: ViewStateView<Session>(
             state: viewState,
-            errorFallback: viewState is ViewError<Session>
+            // Only the expired-session arm carries already-localized copy in
+            // its userMessage (built from l10n in _map); every other error
+            // falls back to the localized generic copy, never raw seam text
+            // (LH-AUD-005).
+            errorFallback:
+                viewState is ViewError<Session> &&
+                    viewState.error.code == 'sessionExpired'
                 ? viewState.error.userMessage
                 : null,
             onRetry:

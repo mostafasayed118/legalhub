@@ -85,7 +85,9 @@ class _LibraryArticleBodyState extends State<_LibraryArticleBody> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(appErrorLabel(l10n, error, fallback: error.userMessage)),
+        content: Text(
+          appErrorLabel(l10n, error, fallback: l10n.libraryArticleError),
+        ),
       ),
     );
     context.read<ArticleUserDataCubit>().acknowledgeError();

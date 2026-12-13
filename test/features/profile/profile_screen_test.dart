@@ -223,7 +223,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Backend unavailable'), findsOneWidget);
+    expect(
+      find.text('Something went wrong. Please try again.'),
+      findsOneWidget,
+    );
     expect(find.text('Retry'), findsOneWidget);
     expect(find.text('Demo user'), findsNothing);
 
@@ -231,7 +234,10 @@ void main() {
     // surface must persist (no stale identity, no crash).
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
-    expect(find.text('Backend unavailable'), findsOneWidget);
+    expect(
+      find.text('Something went wrong. Please try again.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets(
@@ -274,6 +280,29 @@ void main() {
       expect(find.text('Retry'), findsNothing);
     },
   );
+
+  testWidgets('a raw auth failure renders the localized generic copy in Arabic '
+      '(LH-AUD-005)', (tester) async {
+    final FailingAuthGateway failingGateway = FailingAuthGateway();
+    final AuthCubit failingCubit = AuthCubit(
+      failingGateway,
+      InMemoryErrorReporter(),
+      FakeMembershipRepository(),
+      orgGateway,
+    );
+    addTearDown(failingCubit.close);
+
+    await failingCubit.restore();
+    expect(failingCubit.state.status, AuthStatus.error);
+
+    await tester.pumpWidget(
+      pumpScreen(locale: const Locale('ar'), cubit: failingCubit),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('حدث خطأ ما. يرجى المحاولة مرة أخرى.'), findsOneWidget);
+    expect(find.text('Backend unavailable'), findsNothing);
+  });
 
   testWidgets('resolves Arabic localization', (tester) async {
     await authCubit.startDemoSession();

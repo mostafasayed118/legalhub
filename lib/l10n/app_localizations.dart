@@ -5406,6 +5406,12 @@ abstract class AppLocalizations {
   /// **'Unable to load the library.'**
   String get libraryError;
 
+  /// No description provided for @libraryArticleError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to update your library. Please try again.'**
+  String get libraryArticleError;
+
   /// No description provided for @libraryLocalOnlyNote.
   ///
   /// In en, this message translates to:
@@ -5808,6 +5814,12 @@ abstract class AppLocalizations {
   /// **'Profile saved.'**
   String get accountSaved;
 
+  /// No description provided for @accountSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save your profile. Please try again.'**
+  String get accountSaveError;
+
   /// No description provided for @accountPasswordTitle.
   ///
   /// In en, this message translates to:
@@ -5849,6 +5861,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in again before changing your password.'**
   String get accountPasswordReauth;
+
+  /// No description provided for @accountPasswordError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to change your password. Please try again.'**
+  String get accountPasswordError;
 
   /// No description provided for @accountDangerTitle.
   ///
