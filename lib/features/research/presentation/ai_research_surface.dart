@@ -395,6 +395,7 @@ class _LookupError extends StatelessWidget {
           ),
         ),
         OutlinedButton(
+          style: OutlinedButton.styleFrom(minimumSize: const Size(88, 48)),
           onPressed: onReload,
           child: Text(AppLocalizations.of(context).aiResearchReload),
         ),

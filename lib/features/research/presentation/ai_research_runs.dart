@@ -43,6 +43,9 @@ class _RunsHistory extends StatelessWidget {
                 ),
               ),
               OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(88, 48),
+                ),
                 onPressed: onRetry,
                 child: Text(l10n.aiResearchReload),
               ),
