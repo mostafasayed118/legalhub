@@ -125,7 +125,7 @@ recorded prerequisites are approved — see
   Wired into presentation via `SignUpCubit`/`SignUpGateway`; the redaction
   invariant is pinned by a failure-path `blocTest` in
   `test/features/auth/sign_up_cubit_test.dart`.
-- Tests (2716 total) — full suite green 2026-12-09 (2744 at runtime; 12 capture-only tests skipped by default; "total" counts tracked `test(`/`testWidgets(`/`blocTest(` declarations, "at runtime" counts executed cases after parameterisation): Result, AppError, UseCase, ViewState, AuthCubit (demo
+- Tests (2716 total) — full suite green 2026-12-13 (2744 at runtime; 12 capture-only tests skipped by default; "total" counts tracked `test(`/`testWidgets(`/`blocTest(` declarations, "at runtime" counts executed cases after parameterisation): Result, AppError, UseCase, ViewState, AuthCubit (demo
   session + gateway-failure error path), LocaleCubit (locale persistence +
   unsupported-code rejection), ThemeCubit (mode persistence + restart
   restore), Redactor (password/OTP/email/Bearer redaction with leak guards),
