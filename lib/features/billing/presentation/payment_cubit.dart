@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/features/billing/domain/billing_timing.dart';
 import 'package:legalhub/features/billing/domain/payment_gateway.dart';
 import 'package:legalhub/features/billing/domain/payment_session.dart';
@@ -21,11 +22,14 @@ import 'payment_state.dart';
 class PaymentCubit extends Cubit<PaymentState> {
   PaymentCubit(
     this._gateway, {
+    ErrorReporter? reporter,
     this.pollInterval = kPaymentPollInterval,
     this.pollTimeout = kPaymentPollTimeout,
-  }) : super(const PaymentState());
+  }) : _reporter = reporter,
+       super(const PaymentState());
 
   final PaymentGateway _gateway;
+  final ErrorReporter? _reporter;
   final Duration pollInterval;
   final Duration pollTimeout;
 
@@ -56,7 +60,15 @@ class PaymentCubit extends Cubit<PaymentState> {
     final Result<PaymentSession> result;
     try {
       result = await _gateway.initiate(invoiceId);
-    } catch (_) {
+    } catch (caughtError, caughtStackTrace) {
+      reportCaughtError(
+        _reporter,
+        caughtError,
+        caughtStackTrace,
+        code: 'payment_initiate_failed',
+        userMessage: 'Unable to start the payment. Please try again.',
+        contextTag: 'LH-AUD-011 billing.initiatePayment',
+      );
       // The initiating phase is itself an in-flight guard, so a thrown
       // gateway has to land on the failure phase — otherwise every retry
       // would be refused by the phase check below.

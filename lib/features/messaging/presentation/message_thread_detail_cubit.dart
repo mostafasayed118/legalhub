@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/app_message_key.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/messaging/domain/message.dart';
 import 'package:legalhub/features/messaging/domain/message_gateway.dart';
@@ -26,10 +27,12 @@ import 'message_thread_detail_state.dart';
 /// shows the error inline. Widgets render [MessageThreadDetailState] and
 /// dispatch intents; they never call the gateway directly.
 class MessageThreadDetailCubit extends Cubit<MessageThreadDetailState> {
-  MessageThreadDetailCubit(this._gateway)
-    : super(const MessageThreadDetailState());
+  MessageThreadDetailCubit(this._gateway, {ErrorReporter? reporter})
+    : _reporter = reporter,
+      super(const MessageThreadDetailState());
 
   final MessageGateway _gateway;
+  final ErrorReporter? _reporter;
 
   /// The server-mirrored body cap (`send_message` validation).
   static const int maxMessageLength = 2000;
@@ -242,7 +245,15 @@ class MessageThreadDetailCubit extends Cubit<MessageThreadDetailState> {
         trimmed,
         authorDisplayName: authorDisplayName,
       );
-    } catch (_) {
+    } catch (caughtError, caughtStackTrace) {
+      reportCaughtError(
+        _reporter,
+        caughtError,
+        caughtStackTrace,
+        code: 'message_send_failed',
+        userMessage: 'Unable to send the message. Please try again.',
+        contextTag: 'LH-AUD-011 messaging.sendMessage',
+      );
       // `sending` is itself the composer's in-flight guard; a thrown gateway
       // must land on the existing failure arm or the send button stays dead.
       if (!isClosed) {

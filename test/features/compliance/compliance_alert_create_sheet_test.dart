@@ -3,6 +3,7 @@ import 'package:legalhub/app/active_org_store.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/features/compliance/domain/compliance_alert.dart';
 import 'package:legalhub/features/compliance/domain/compliance_gateway.dart';
 import 'package:legalhub/features/compliance/presentation/compliance_alert_create_sheet.dart';
@@ -13,15 +14,20 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   late _StubComplianceGateway gateway;
   late ComplianceAlertsCubit cubit;
+  late InMemoryErrorReporter reporter;
   bool? sheetResult;
 
   setUp(() async {
     await resetServiceLocator();
     gateway = _StubComplianceGateway();
+    reporter = InMemoryErrorReporter();
     sheetResult = null;
     serviceLocator.registerLazySingleton<ComplianceAlertsGateway>(
       () => gateway,
     );
+    // Pre-register so the DI guard keeps this reporter for sheet catches
+    // (LH-AUD-011) instead of the production console sink.
+    serviceLocator.registerLazySingleton<ErrorReporter>(() => reporter);
     configureDependencies();
     cubit = ComplianceAlertsCubit(gateway);
   });
@@ -197,6 +203,41 @@ void main() {
       expect(find.text('New compliance alert'), findsNothing);
       expect(sheetResult, isTrue);
     });
+
+    testWidgets(
+      'a thrown create is reported with tag/stack and re-enables submit '
+      '(LH-AUD-011)',
+      (tester) async {
+        gateway.throwNextCreate = true;
+        await openSheet(tester);
+
+        await enterTitle(tester, 'Filing deadline review');
+        await tapSubmit(tester);
+
+        expect(gateway.createAttempts, 1);
+        expect(
+          find.text('Something went wrong. Please try again.'),
+          findsOneWidget,
+        );
+        expect(find.byType(CircularProgressIndicator), findsNothing);
+        final FilledButton submit = tester.widget<FilledButton>(
+          find.widgetWithText(FilledButton, 'Create alert'),
+        );
+        expect(submit.onPressed, isNotNull);
+        expect(reporter.reports, hasLength(1));
+        final Map<String, Object?> stored = reporter.reports.single;
+        expect(stored['context_tag'], 'LH-AUD-011 compliance.createSubmit');
+        expect(stored['code'], 'compliance_alert_create_failed');
+        expect(
+          stored['technical_message'] as String,
+          contains('create blew up'),
+        );
+        expect(
+          stored['stack'] as String,
+          contains('compliance_alert_create_sheet.dart'),
+        );
+      },
+    );
   });
 }
 

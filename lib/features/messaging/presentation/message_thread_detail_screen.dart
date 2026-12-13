@@ -55,8 +55,10 @@ class MessageThreadDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<MessageThreadDetailCubit>(
-      create: (BuildContext context) =>
-          MessageThreadDetailCubit(serviceLocator<MessageGateway>()),
+      create: (BuildContext context) => MessageThreadDetailCubit(
+        serviceLocator<MessageGateway>(),
+        reporter: registeredErrorReporter,
+      ),
       child: _DetailSurface(
         threadId: threadId,
         threadTitle: threadTitle,

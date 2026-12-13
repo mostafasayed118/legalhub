@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
+import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/features/billing/domain/checkout_launcher.dart';
 import 'package:legalhub/features/billing/domain/invoice.dart';
 import 'package:legalhub/features/billing/domain/payment_gateway.dart';
@@ -26,7 +27,10 @@ Future<void> showInvoicePaymentSheet({
   required CheckoutLauncher launcher,
   required Future<void> Function() onSettled,
 }) async {
-  final PaymentCubit cubit = PaymentCubit(gateway);
+  final PaymentCubit cubit = PaymentCubit(
+    gateway,
+    reporter: registeredErrorReporter,
+  );
   try {
     await showAppSheet<void>(
       context: context,

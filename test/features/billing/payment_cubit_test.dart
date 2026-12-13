@@ -4,6 +4,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/features/billing/domain/payment_gateway.dart';
 import 'package:legalhub/features/billing/domain/payment_session.dart';
 import 'package:legalhub/features/billing/domain/payment_status.dart';
@@ -163,6 +164,28 @@ void main() {
         expect(cubit.state.phase, PaymentPhase.pending);
       },
     );
+
+    test('a thrown initiation is reported with tag/stack and keeps the failed '
+        'phase (LH-AUD-011)', () async {
+      gateway.initiateThrows = true;
+      final InMemoryErrorReporter reporter = InMemoryErrorReporter();
+      final PaymentCubit cubit = PaymentCubit(gateway, reporter: reporter);
+      addTearDown(cubit.close);
+
+      await cubit.pay('invoice-1');
+
+      expect(cubit.state.phase, PaymentPhase.failed);
+      expect(cubit.state.error?.code, 'payment_initiate_failed');
+      expect(reporter.reports, hasLength(1));
+      final Map<String, Object?> stored = reporter.reports.single;
+      expect(stored['context_tag'], 'LH-AUD-011 billing.initiatePayment');
+      expect(stored['code'], 'payment_initiate_failed');
+      expect(
+        stored['technical_message'] as String,
+        contains('payment initiate gateway blew up'),
+      );
+      expect(stored['stack'] as String, contains('payment_cubit.dart'));
+    });
 
     blocTest<PaymentCubit, PaymentState>(
       'duplicate pay while initiating is ignored',

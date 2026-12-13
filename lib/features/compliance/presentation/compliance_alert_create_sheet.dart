@@ -4,6 +4,7 @@ import 'package:legalhub/app/legalhub_theme.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/contracts/server_limits.dart';
 import 'package:legalhub/core/errors/app_error.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/features/compliance/domain/compliance_alert.dart';
 import 'package:legalhub/features/compliance/domain/compliance_gateway.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
@@ -100,7 +101,15 @@ class _ComplianceAlertCreateSheetState
         return;
       }
       setState(() => _submitError = error);
-    } catch (_) {
+    } catch (caughtError, caughtStackTrace) {
+      reportCaughtError(
+        registeredErrorReporter,
+        caughtError,
+        caughtStackTrace,
+        code: 'compliance_alert_create_failed',
+        userMessage: 'Unable to create the alert. Please try again.',
+        contextTag: 'LH-AUD-011 compliance.createSubmit',
+      );
       // A thrown write must re-enable the button, not leave it spinning.
       if (!mounted) {
         return;

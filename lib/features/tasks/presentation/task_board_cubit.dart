@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/list_load_mixin.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/core/list_read_cache.dart';
 import 'package:legalhub/core/organizations/organization_gateway.dart';
 import 'package:legalhub/core/state/view_state.dart';
@@ -32,12 +33,18 @@ import 'task_board_state.dart';
 /// their loading/error presentation).
 class TaskBoardCubit extends Cubit<TaskBoardState>
     with ListLoadMixin<TaskItem, TaskBoardState> {
-  TaskBoardCubit(this._gateway, this._matterGateway, this._organizationGateway)
-    : super(const TaskBoardState());
+  TaskBoardCubit(
+    this._gateway,
+    this._matterGateway,
+    this._organizationGateway, {
+    ErrorReporter? reporter,
+  }) : _reporter = reporter,
+       super(const TaskBoardState());
 
   final TaskBoardGateway _gateway;
   final MatterGateway _matterGateway;
   final OrganizationGateway _organizationGateway;
+  final ErrorReporter? _reporter;
 
   final WriteGate _writeGate = WriteGate();
 
@@ -153,7 +160,15 @@ class TaskBoardCubit extends Cubit<TaskBoardState>
           }
         },
       );
-    } catch (_) {
+    } catch (caughtError, caughtStackTrace) {
+      reportCaughtError(
+        _reporter,
+        caughtError,
+        caughtStackTrace,
+        code: 'task_write_failed',
+        userMessage: 'The task could not be saved. Please try again.',
+        contextTag: 'LH-AUD-011 tasks.boardWrite',
+      );
       // A thrown gateway bypasses both arms above; the row spinner is a
       // state-level in-flight flag and must still clear so the tile is
       // tappable again. Mapped to the write's existing failure presentation.
