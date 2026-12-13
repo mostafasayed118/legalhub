@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/core/list_load_mixin.dart';
-import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/core/list_read_cache.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/core/organizations/organization_gateway.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/matters/domain/matter.dart';
@@ -37,14 +37,13 @@ class TaskBoardCubit extends Cubit<TaskBoardState>
     this._gateway,
     this._matterGateway,
     this._organizationGateway, {
-    ErrorReporter? reporter,
-  }) : _reporter = reporter,
-       super(const TaskBoardState());
+    this.reporter,
+  }) : super(const TaskBoardState());
 
   final TaskBoardGateway _gateway;
   final MatterGateway _matterGateway;
   final OrganizationGateway _organizationGateway;
-  final ErrorReporter? _reporter;
+  final ErrorReporter? reporter;
 
   final WriteGate _writeGate = WriteGate();
 
@@ -162,7 +161,7 @@ class TaskBoardCubit extends Cubit<TaskBoardState>
       );
     } catch (caughtError, caughtStackTrace) {
       reportCaughtError(
-        _reporter,
+        reporter,
         caughtError,
         caughtStackTrace,
         code: 'task_write_failed',

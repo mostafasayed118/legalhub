@@ -22,14 +22,13 @@ import 'payment_state.dart';
 class PaymentCubit extends Cubit<PaymentState> {
   PaymentCubit(
     this._gateway, {
-    ErrorReporter? reporter,
+    this.reporter,
     this.pollInterval = kPaymentPollInterval,
     this.pollTimeout = kPaymentPollTimeout,
-  }) : _reporter = reporter,
-       super(const PaymentState());
+  }) : super(const PaymentState());
 
   final PaymentGateway _gateway;
-  final ErrorReporter? _reporter;
+  final ErrorReporter? reporter;
   final Duration pollInterval;
   final Duration pollTimeout;
 
@@ -62,7 +61,7 @@ class PaymentCubit extends Cubit<PaymentState> {
       result = await _gateway.initiate(invoiceId);
     } catch (caughtError, caughtStackTrace) {
       reportCaughtError(
-        _reporter,
+        reporter,
         caughtError,
         caughtStackTrace,
         code: 'payment_initiate_failed',

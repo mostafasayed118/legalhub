@@ -27,12 +27,11 @@ import 'discussion_thread_state.dart';
 /// short-lived signed URL. Widgets render [DiscussionThreadState] and
 /// dispatch intents; they never call the gateway directly.
 class DiscussionThreadCubit extends Cubit<DiscussionThreadState> {
-  DiscussionThreadCubit(this._gateway, {ErrorReporter? reporter})
-    : _reporter = reporter,
-      super(const DiscussionThreadState());
+  DiscussionThreadCubit(this._gateway, {this.reporter})
+    : super(const DiscussionThreadState());
 
   final DiscussionGateway _gateway;
-  final ErrorReporter? _reporter;
+  final ErrorReporter? reporter;
 
   /// The server-mirrored body cap (`send_message` validation). The
   /// discussion projection writes through the same RPC, so the client guard
@@ -224,7 +223,7 @@ class DiscussionThreadCubit extends Cubit<DiscussionThreadState> {
       result = await _gateway.fetchAttachments(threadId);
     } catch (caughtError, caughtStackTrace) {
       reportCaughtError(
-        _reporter,
+        reporter,
         caughtError,
         caughtStackTrace,
         code: 'attachment_load_failed',
@@ -331,7 +330,7 @@ class DiscussionThreadCubit extends Cubit<DiscussionThreadState> {
       );
     } catch (caughtError, caughtStackTrace) {
       reportCaughtError(
-        _reporter,
+        reporter,
         caughtError,
         caughtStackTrace,
         code: 'message_send_failed',

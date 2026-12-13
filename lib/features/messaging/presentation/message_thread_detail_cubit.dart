@@ -27,12 +27,11 @@ import 'message_thread_detail_state.dart';
 /// shows the error inline. Widgets render [MessageThreadDetailState] and
 /// dispatch intents; they never call the gateway directly.
 class MessageThreadDetailCubit extends Cubit<MessageThreadDetailState> {
-  MessageThreadDetailCubit(this._gateway, {ErrorReporter? reporter})
-    : _reporter = reporter,
-      super(const MessageThreadDetailState());
+  MessageThreadDetailCubit(this._gateway, {this.reporter})
+    : super(const MessageThreadDetailState());
 
   final MessageGateway _gateway;
-  final ErrorReporter? _reporter;
+  final ErrorReporter? reporter;
 
   /// The server-mirrored body cap (`send_message` validation).
   static const int maxMessageLength = 2000;
@@ -247,7 +246,7 @@ class MessageThreadDetailCubit extends Cubit<MessageThreadDetailState> {
       );
     } catch (caughtError, caughtStackTrace) {
       reportCaughtError(
-        _reporter,
+        reporter,
         caughtError,
         caughtStackTrace,
         code: 'message_send_failed',
