@@ -1,5 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/app/service_locator.dart';
+import 'package:legalhub/core/errors/app_error.dart';
+import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/features/profile/domain/account_gateway.dart';
+import 'package:legalhub/features/profile/domain/password_gateway.dart';
 import 'package:legalhub/features/profile/presentation/account_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -71,5 +75,85 @@ void main() {
       expect(find.text('Type DELETE to confirm'), findsOneWidget);
       expect(find.text('Permanently delete my account'), findsOneWidget);
     });
+    testWidgets('a failed save renders the localized fallback in Arabic '
+        '(LH-AUD-005)', (tester) async {
+      await pumpApp(
+        tester,
+        size: const Size(800, 1600),
+        locale: const Locale('ar'),
+        home: const AccountScreen(initialDisplayName: 'Demo user'),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<AccountGateway>(
+            () => _FailingAccountGateway(),
+          );
+        },
+      );
+
+      await tester.enterText(find.byType(TextField).first, 'Nour Hassan');
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, 'حفظ'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('تعذّر حفظ ملفك الشخصي. حاول مرة أخرى.'),
+        findsOneWidget,
+      );
+      expect(find.text('Raw save failure'), findsNothing);
+    });
+
+    testWidgets('a failed password change renders the localized fallback in '
+        'Arabic (LH-AUD-005)', (tester) async {
+      await pumpApp(
+        tester,
+        size: const Size(800, 1600),
+        locale: const Locale('ar'),
+        home: const AccountScreen(initialDisplayName: 'Demo user'),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<PasswordGateway>(
+            () => _FailingPasswordGateway(),
+          );
+        },
+      );
+
+      await tester.enterText(find.byType(TextField).at(1), 'Str0ng!Passw0rd');
+      await tester.enterText(find.byType(TextField).at(2), 'Str0ng!Passw0rd');
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, 'تغيير كلمة المرور'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('تعذّر تغيير كلمة المرور. حاول مرة أخرى.'),
+        findsOneWidget,
+      );
+      expect(find.text('Raw password failure'), findsNothing);
+    });
   });
+}
+
+class _FailingAccountGateway implements AccountGateway {
+  @override
+  Future<Result<void>> updateDisplayName(String displayName) async {
+    return const Result<void>.failure(
+      AppError(code: 'account_save_failed', userMessage: 'Raw save failure'),
+    );
+  }
+
+  @override
+  Future<Result<void>> deleteAccount() async {
+    return const Result<void>.failure(
+      AppError(code: 'account_save_failed', userMessage: 'Raw save failure'),
+    );
+  }
+}
+
+class _FailingPasswordGateway implements PasswordGateway {
+  @override
+  Future<Result<void>> changePassword(String newPassword) async {
+    return const Result<void>.failure(
+      AppError(
+        code: 'password_change_failed',
+        userMessage: 'Raw password failure',
+      ),
+    );
+  }
 }

@@ -24,8 +24,9 @@ import 'package:legalhub/core/observability/error_reporter.dart';
 ///   ([_markReported]);
 /// * nothing thrown by a handler or a sink ever escapes.
 ///
-/// [ConsoleErrorReporter] stays the sink until the owner signs off on a
-/// remote one (Sentry/Firebase) — see [CompositeErrorReporter] for that seam.
+/// [ConsoleErrorReporter] stays the default sink; the config-gated remote
+/// slot (LH-AUD-001) joins it via [CompositeErrorReporter] only when the
+/// owner sets `ERROR_REPORTING_URL` — see [buildErrorReporter].
 class CrashBoundary {
   CrashBoundary(
     ErrorReporter reporter, {
@@ -42,7 +43,6 @@ class CrashBoundary {
   static const int _dedupeWindow = 32;
 
   static const int _maxTechnicalLength = 500;
-  static const int _maxStackLength = 2000;
 
   final void Function(FlutterErrorDetails details) _presenter;
 
@@ -129,16 +129,17 @@ class CrashBoundary {
         code: source,
         userMessage: 'Something went wrong. Please try again.',
         technicalMessage: _describe(error),
-        context: <String, Object?>{
-          'source': source,
-          'library': ?library,
-          if (stackTrace != null)
-            'stack': _clip(stackTrace.toString(), _maxStackLength),
-        },
+        context: <String, Object?>{'source': source, 'library': ?library},
       );
       // Sinks are async; a failure (sync throw or failed future) must never
       // escalate into a second uncaught error — that would loop forever.
-      final Future<void> pending = _reporter.report(appError);
+      // The stack + source tag travel as report parameters (LH-AUD-001);
+      // every sink clips/redacts the stack on its own write path.
+      final Future<void> pending = _reporter.report(
+        appError,
+        stackTrace: stackTrace,
+        contextTag: source,
+      );
       unawaited(pending.catchError((Object _) {}));
     } on Object {
       // Last line of defense: a handler is never allowed to throw — not even

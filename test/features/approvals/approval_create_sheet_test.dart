@@ -3,6 +3,7 @@ import 'package:legalhub/app/active_org_store.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/features/approvals/domain/approvals_gateway.dart';
 import 'package:legalhub/features/approvals/domain/pending_approval.dart';
 import 'package:legalhub/features/approvals/presentation/approval_create_sheet.dart';
@@ -16,14 +17,19 @@ void main() {
   late _StubApprovalsGateway gateway;
   late _StubMatterGateway matterGateway;
   late ApprovalsCubit cubit;
+  late InMemoryErrorReporter reporter;
   bool? sheetResult;
 
   setUp(() async {
     await resetServiceLocator();
     gateway = _StubApprovalsGateway();
     matterGateway = _StubMatterGateway();
+    reporter = InMemoryErrorReporter();
     sheetResult = null;
     serviceLocator.registerLazySingleton<ApprovalsGateway>(() => gateway);
+    // Pre-register so the DI guard keeps this reporter for sheet catches
+    // (LH-AUD-011) instead of the production console sink.
+    serviceLocator.registerLazySingleton<ErrorReporter>(() => reporter);
     configureDependencies();
     cubit = ApprovalsCubit(gateway, matterGateway);
   });
@@ -236,6 +242,36 @@ void main() {
       );
       expect(find.text('Retry'), findsOneWidget);
     });
+
+    testWidgets(
+      'a thrown matter read is reported with tag/stack and keeps the retry '
+      'arm (LH-AUD-011)',
+      (tester) async {
+        matterGateway.throwNext = true;
+        await openSheet(tester);
+
+        expect(find.byType(LinearProgressIndicator), findsNothing);
+        expect(
+          find.text(
+            'Unable to load matters. You can still submit without a matter.',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('Retry'), findsOneWidget);
+        expect(reporter.reports, hasLength(1));
+        final Map<String, Object?> stored = reporter.reports.single;
+        expect(stored['context_tag'], 'LH-AUD-011 approvals.loadMatters');
+        expect(stored['code'], 'matters_failed');
+        expect(
+          stored['technical_message'] as String,
+          contains('matters gateway blew up'),
+        );
+        expect(
+          stored['stack'] as String,
+          contains('approval_create_sheet.dart'),
+        );
+      },
+    );
   });
 }
 

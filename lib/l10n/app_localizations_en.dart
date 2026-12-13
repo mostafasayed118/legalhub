@@ -3031,6 +3031,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryError => 'Unable to load the library.';
 
   @override
+  String get libraryArticleError =>
+      'Unable to update your library. Please try again.';
+
+  @override
   String get libraryLocalOnlyNote =>
       'Demo mode — sample documents only. Not official legal text.';
 
@@ -3250,6 +3254,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountSaved => 'Profile saved.';
 
   @override
+  String get accountSaveError =>
+      'Unable to save your profile. Please try again.';
+
+  @override
   String get accountPasswordTitle => 'Change password';
 
   @override
@@ -3270,6 +3278,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountPasswordReauth =>
       'Sign in again before changing your password.';
+
+  @override
+  String get accountPasswordError =>
+      'Unable to change your password. Please try again.';
 
   @override
   String get accountDangerTitle => 'Danger zone';

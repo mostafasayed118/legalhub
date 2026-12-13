@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/app_message_key.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/messaging/domain/message.dart';
 import 'package:legalhub/features/messaging/domain/message_gateway.dart';
@@ -428,6 +429,35 @@ void main() {
       ],
       verify: (_) => expect(gateway.sendCalls, 1),
     );
+
+    test('a thrown send is reported with tag/stack and keeps the failure state '
+        '(LH-AUD-011)', () async {
+      gateway.throwOnSend = true;
+      final InMemoryErrorReporter reporter = InMemoryErrorReporter();
+      final MessageThreadDetailCubit cubit = MessageThreadDetailCubit(
+        gateway,
+        reporter: reporter,
+      );
+      addTearDown(cubit.close);
+      await cubit.load('thread-1');
+
+      await cubit.send('thread-1', 'A demo send');
+
+      expect(cubit.state.sending, isFalse);
+      expect(cubit.state.sendError?.code, 'message_send_failed');
+      expect(reporter.reports, hasLength(1));
+      final Map<String, Object?> stored = reporter.reports.single;
+      expect(stored['context_tag'], 'LH-AUD-011 messaging.sendMessage');
+      expect(stored['code'], 'message_send_failed');
+      expect(
+        stored['technical_message'] as String,
+        contains('send gateway blew up'),
+      );
+      expect(
+        stored['stack'] as String,
+        contains('message_thread_detail_cubit.dart'),
+      );
+    });
 
     blocTest<MessageThreadDetailCubit, MessageThreadDetailState>(
       'a whitespace-only send never hits the gateway',

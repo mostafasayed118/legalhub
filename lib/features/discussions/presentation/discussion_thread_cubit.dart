@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/core/state/view_state.dart';
 
 import '../domain/discussion.dart';
@@ -26,9 +27,11 @@ import 'discussion_thread_state.dart';
 /// short-lived signed URL. Widgets render [DiscussionThreadState] and
 /// dispatch intents; they never call the gateway directly.
 class DiscussionThreadCubit extends Cubit<DiscussionThreadState> {
-  DiscussionThreadCubit(this._gateway) : super(const DiscussionThreadState());
+  DiscussionThreadCubit(this._gateway, {this.reporter})
+    : super(const DiscussionThreadState());
 
   final DiscussionGateway _gateway;
+  final ErrorReporter? reporter;
 
   /// The server-mirrored body cap (`send_message` validation). The
   /// discussion projection writes through the same RPC, so the client guard
@@ -218,7 +221,15 @@ class DiscussionThreadCubit extends Cubit<DiscussionThreadState> {
     final Result<List<DiscussionAttachment>> result;
     try {
       result = await _gateway.fetchAttachments(threadId);
-    } catch (_) {
+    } catch (caughtError, caughtStackTrace) {
+      reportCaughtError(
+        reporter,
+        caughtError,
+        caughtStackTrace,
+        code: 'attachment_load_failed',
+        userMessage: 'Unable to load the matter files. Please try again.',
+        contextTag: 'LH-AUD-011 discussions.loadAttachments',
+      );
       if (!isClosed) {
         emit(
           state.copyWith(
@@ -317,7 +328,15 @@ class DiscussionThreadCubit extends Cubit<DiscussionThreadState> {
         authorDisplayName: authorDisplayName,
         attachmentFileId: attachment?.fileId,
       );
-    } catch (_) {
+    } catch (caughtError, caughtStackTrace) {
+      reportCaughtError(
+        reporter,
+        caughtError,
+        caughtStackTrace,
+        code: 'message_send_failed',
+        userMessage: 'Unable to send the message. Please try again.',
+        contextTag: 'LH-AUD-011 discussions.sendPost',
+      );
       // `sending` is itself the composer's in-flight guard; a thrown gateway
       // must land on the existing failure arm or the send button stays dead.
       if (!isClosed) {

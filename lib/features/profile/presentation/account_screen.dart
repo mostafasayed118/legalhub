@@ -11,6 +11,7 @@ import 'package:legalhub/features/profile/presentation/password_change_cubit.dar
 import 'package:legalhub/features/profile/presentation/password_change_state.dart';
 import 'package:legalhub/features/profile/presentation/profile_edit_cubit.dart';
 import 'package:legalhub/features/profile/presentation/profile_edit_state.dart';
+import 'package:legalhub/l10n/app_error_label.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:legalhub/shared/forms/validators.dart';
 import 'package:legalhub/shared/widgets/widgets.dart';
@@ -138,7 +139,14 @@ class _ProfileEdit extends StatelessWidget {
           (b.saved && !a.saved),
       listener: (BuildContext context, ProfileEditState state) {
         if (state.lastError != null) {
-          onError(context, state.lastError!.userMessage);
+          onError(
+            context,
+            appErrorLabel(
+              l10n,
+              state.lastError!,
+              fallback: l10n.accountSaveError,
+            ),
+          );
           context.read<ProfileEditCubit>().acknowledgeError();
         } else if (state.saved) {
           onError(context, l10n.accountSaved);
@@ -209,7 +217,11 @@ class _PasswordChangeState extends State<_PasswordChange> {
             context,
             state.needsReauth
                 ? l10n.accountPasswordReauth
-                : state.lastError!.userMessage,
+                : appErrorLabel(
+                    l10n,
+                    state.lastError!,
+                    fallback: l10n.accountPasswordError,
+                  ),
           );
           context.read<PasswordChangeCubit>().acknowledgeError();
         } else if (state.changed) {

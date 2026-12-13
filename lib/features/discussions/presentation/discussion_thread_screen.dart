@@ -52,8 +52,10 @@ class DiscussionThreadScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<DiscussionThreadCubit>(
-      create: (BuildContext context) =>
-          DiscussionThreadCubit(serviceLocator<DiscussionGateway>()),
+      create: (BuildContext context) => DiscussionThreadCubit(
+        serviceLocator<DiscussionGateway>(),
+        reporter: registeredErrorReporter,
+      ),
       child: _ThreadSurface(
         threadId: threadId,
         threadTitle: threadTitle,

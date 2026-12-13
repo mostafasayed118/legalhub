@@ -42,6 +42,7 @@ class TaskBoardScreen extends StatelessWidget {
           serviceLocator<TaskBoardGateway>(),
           serviceLocator<MatterGateway>(),
           serviceLocator<OrganizationGateway>(),
+          reporter: registeredErrorReporter,
         ),
         project: (TaskBoardState state) => state.tasks,
         load: (TaskBoardCubit cubit) => cubit.load(),

@@ -116,6 +116,7 @@ class ComplianceTakeActionSheet extends StatelessWidget {
       serviceLocator<TaskBoardGateway>(),
       serviceLocator<MatterGateway>(),
       serviceLocator<OrganizationGateway>(),
+      reporter: registeredErrorReporter,
     );
     try {
       await showTaskCreateSheet(

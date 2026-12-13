@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
+import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/errors/app_error.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/core/organizations/organization_gateway.dart';
 import 'package:legalhub/features/tasks/domain/task_item.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
@@ -75,7 +77,15 @@ class _TaskAssignSheetState extends State<TaskAssignSheet> {
       outcome = await context.read<TaskBoardCubit>().loadAssignableMembers(
         widget.task.matterId,
       );
-    } catch (_) {
+    } catch (caughtError, caughtStackTrace) {
+      reportCaughtError(
+        registeredErrorReporter,
+        caughtError,
+        caughtStackTrace,
+        code: 'members_load_failed',
+        userMessage: 'Unable to load members.',
+        contextTag: 'LH-AUD-011 tasks.loadAssignableMembers',
+      );
       // A thrown roster read lands on the existing failure + retry arm
       // instead of leaving the sheet on its spinner forever.
       outcome = const OrgOutcome<List<AssignableMember>>.failure(
@@ -109,7 +119,15 @@ class _TaskAssignSheetState extends State<TaskAssignSheet> {
         return;
       }
       setState(() => _submitError = error);
-    } catch (_) {
+    } catch (caughtError, caughtStackTrace) {
+      reportCaughtError(
+        registeredErrorReporter,
+        caughtError,
+        caughtStackTrace,
+        code: 'task_assign_failed',
+        userMessage: 'Unable to save the assignment. Please try again.',
+        contextTag: 'LH-AUD-011 tasks.assignSubmit',
+      );
       // A thrown write must re-enable the button, not leave it spinning.
       if (!mounted) {
         return;

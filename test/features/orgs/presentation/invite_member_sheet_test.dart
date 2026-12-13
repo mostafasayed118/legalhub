@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/app/service_locator.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/core/organizations/organization_gateway.dart';
 import 'package:legalhub/core/roles/user_role.dart';
 import 'package:legalhub/data/orgs/fake_organization_gateway.dart';
@@ -11,9 +12,14 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   bool? sheetResult;
+  late InMemoryErrorReporter reporter;
 
   setUp(() async {
     await resetServiceLocator();
+    reporter = InMemoryErrorReporter();
+    // Pre-register so the DI guard keeps this reporter for the clipboard
+    // wipe catch (LH-AUD-011) instead of the production console sink.
+    serviceLocator.registerLazySingleton<ErrorReporter>(() => reporter);
     configureDependencies();
     sheetResult = null;
   });
@@ -294,6 +300,43 @@ void main() {
     // Dispose fires before the 30s timer: the token never outlives the sheet.
     expect(clipboardText, '');
   });
+
+  testWidgets(
+    'a clipboard wipe failure is reported with tag/stack and never throws '
+    '(LH-AUD-011)',
+    (tester) async {
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (MethodCall call) async {
+          if (call.method == 'Clipboard.getData') {
+            return <String, Object?>{'text': 'demo-invite-token-1'};
+          }
+          throw PlatformException(
+            code: 'unavailable',
+            message: 'clipboard unavailable',
+          );
+        },
+      );
+      addTearDown(() {
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          null,
+        );
+      });
+
+      await ClipboardAutoClear.clearIfCurrent('demo-invite-token-1');
+
+      expect(reporter.reports, hasLength(1));
+      final Map<String, Object?> stored = reporter.reports.single;
+      expect(stored['context_tag'], 'LH-AUD-011 orgs.clipboardClear');
+      expect(stored['code'], 'clipboard_clear_failed');
+      expect(
+        stored['technical_message'] as String,
+        contains('clipboard unavailable'),
+      );
+      expect(stored['stack'] as String, contains('invite_member_sheet.dart'));
+    },
+  );
 
   testWidgets(
     'link and token buttons copy distinct payloads with distinct snackbars',

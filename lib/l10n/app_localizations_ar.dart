@@ -3005,6 +3005,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get libraryError => 'تعذّر تحميل المكتبة.';
 
   @override
+  String get libraryArticleError => 'تعذّر تحديث مكتبتك. حاول مرة أخرى.';
+
+  @override
   String get libraryLocalOnlyNote =>
       'وضع تجريبي — وثائق تجريبية فقط. ليست نصوصاً قانونية رسمية.';
 
@@ -3222,6 +3225,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accountSaved => 'تم حفظ الملف الشخصي.';
 
   @override
+  String get accountSaveError => 'تعذّر حفظ ملفك الشخصي. حاول مرة أخرى.';
+
+  @override
   String get accountPasswordTitle => 'تغيير كلمة المرور';
 
   @override
@@ -3242,6 +3248,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get accountPasswordReauth =>
       'سجّل الدخول مرة أخرى قبل تغيير كلمة المرور.';
+
+  @override
+  String get accountPasswordError => 'تعذّر تغيير كلمة المرور. حاول مرة أخرى.';
 
   @override
   String get accountDangerTitle => 'منطقة الخطر';

@@ -4,6 +4,7 @@ import 'package:legalhub/app/legalhub_theme.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/features/matters/domain/matter.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:legalhub/shared/demo_labels.dart';
@@ -77,7 +78,15 @@ class _VideoCreateSheetState extends State<VideoCreateSheet> {
     Result<List<Matter>>? result;
     try {
       result = await context.read<VideoCubit>().loadMatters();
-    } catch (_) {
+    } catch (caughtError, caughtStackTrace) {
+      reportCaughtError(
+        registeredErrorReporter,
+        caughtError,
+        caughtStackTrace,
+        code: 'matters_failed',
+        userMessage: 'Unable to load matters.',
+        contextTag: 'LH-AUD-011 video.loadMatters',
+      );
       // A thrown picker read lands on the existing failure + retry arm
       // instead of leaving the sheet on its spinner forever.
       result = const Result<List<Matter>>.failure(
@@ -162,7 +171,15 @@ class _VideoCreateSheetState extends State<VideoCreateSheet> {
         return;
       }
       setState(() => _submitError = error);
-    } catch (_) {
+    } catch (caughtError, caughtStackTrace) {
+      reportCaughtError(
+        registeredErrorReporter,
+        caughtError,
+        caughtStackTrace,
+        code: 'video_create_failed',
+        userMessage: 'Unable to schedule the session. Please try again.',
+        contextTag: 'LH-AUD-011 video.createSubmit',
+      );
       // A thrown write must re-enable the button, not leave it spinning.
       if (!mounted) {
         return;

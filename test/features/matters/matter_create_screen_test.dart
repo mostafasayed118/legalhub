@@ -1,7 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/app/active_org_store.dart';
 import 'package:legalhub/app/service_locator.dart';
+import 'package:legalhub/core/errors/app_error.dart';
+import 'package:legalhub/core/errors/result.dart';
 import 'package:legalhub/features/matters/data/fake_matter_write_gateway.dart';
+import 'package:legalhub/features/matters/domain/matter_write_gateway.dart';
 import 'package:legalhub/features/matters/presentation/matter_create_screen.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -91,5 +94,45 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Demo user'), findsOneWidget);
     });
+    testWidgets('an unknown write failure renders the localized generic copy '
+        'in Arabic (LH-AUD-005)', (tester) async {
+      await pumpApp(
+        tester,
+        size: const Size(800, 1400),
+        locale: const Locale('ar'),
+        home: const MatterCreateScreen(),
+        setUp: () async {
+          serviceLocator.registerLazySingleton<MatterWriteGateway>(
+            () => _FailingMatterWriteGateway(),
+          );
+        },
+        afterConfigure: () async {
+          serviceLocator<ActiveOrgStore>().select(
+            FakeMatterWriteGateway.demoOrganizationId,
+          );
+        },
+      );
+
+      await tester.enterText(find.byType(TextFormField).first, 'قضية تجريبية');
+      await tester.tap(find.widgetWithText(FilledButton, 'إنشاء القضية'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('تعذّر إنشاء القضية. حاول مرة أخرى.'), findsOneWidget);
+      expect(find.text('Raw mystery failure'), findsNothing);
+    });
   });
+}
+
+class _FailingMatterWriteGateway implements MatterWriteGateway {
+  @override
+  Future<Result<CreatedMatter>> createMatter(
+    CreateMatterRequest request,
+  ) async {
+    return const Result<CreatedMatter>.failure(
+      AppError(
+        code: 'matter_write_mystery',
+        userMessage: 'Raw mystery failure',
+      ),
+    );
+  }
 }

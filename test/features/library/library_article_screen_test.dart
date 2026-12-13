@@ -74,6 +74,38 @@ void main() {
       );
     });
 
+    testWidgets(
+      'a failed bookmark write renders the localized fallback in Arabic '
+      '(LH-AUD-005)',
+      (tester) async {
+        await pumpApp(
+          tester,
+          configure: false,
+          size: const Size(900, 2400),
+          locale: const Locale('ar'),
+          home: LibraryArticleScreen(articleId: 'legal-art-1-3'),
+          setUp: () async {
+            await resetServiceLocator();
+            serviceLocator.registerLazySingleton<LibraryGateway>(
+              () => StubLibraryGateway(
+                articleDetail: Success<LegalArticleDetail>(detailAt()),
+              ),
+            );
+            serviceLocator.registerLazySingleton<LibraryUserDataGateway>(
+              () => _FailingBookmarkGateway(),
+            );
+          },
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byIcon(Icons.bookmark_border));
+        await tester.pumpAndSettle();
+
+        expect(find.text('تعذّر تحديث مكتبتك. حاول مرة أخرى.'), findsOneWidget);
+        expect(find.text('Raw bookmark failure'), findsNothing);
+      },
+    );
+
     testWidgets('both neighbour controls are enabled in the middle', (
       WidgetTester tester,
     ) async {
@@ -188,4 +220,16 @@ void main() {
       expect(find.text('Offline'), findsOneWidget);
     });
   });
+}
+
+class _FailingBookmarkGateway extends FakeLibraryUserDataGateway {
+  @override
+  Future<Result<bool>> toggleBookmark(String articleId, {String? note}) async {
+    return const Result<bool>.failure(
+      AppError(
+        code: 'library_bookmark_failed',
+        userMessage: 'Raw bookmark failure',
+      ),
+    );
+  }
 }

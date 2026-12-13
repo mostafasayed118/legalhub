@@ -4,6 +4,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/core/organizations/organization_gateway.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/data/orgs/fake_organization_gateway.dart';
@@ -322,6 +323,37 @@ void main() {
         expect(error?.code, 'task_write_failed');
         expect(cubit.state.actionError?.code, 'task_write_failed');
         expect(cubit.state.actingTaskId, isNull);
+      },
+    );
+
+    test(
+      'a thrown write is reported with tag/stack and keeps the typed failure '
+      '(LH-AUD-011)',
+      () async {
+        gateway = _StubTaskBoardGateway(throwOnAssign: true);
+        final InMemoryErrorReporter reporter = InMemoryErrorReporter();
+        final TaskBoardCubit cubit = TaskBoardCubit(
+          gateway,
+          matterGateway,
+          organizationGateway,
+          reporter: reporter,
+        );
+        addTearDown(cubit.close);
+
+        final AppError? error = await cubit.assignTask('task-1', 'user-2');
+
+        expect(error?.code, 'task_write_failed');
+        expect(cubit.state.actionError?.code, 'task_write_failed');
+        expect(cubit.state.actingTaskId, isNull);
+        expect(reporter.reports, hasLength(1));
+        final Map<String, Object?> stored = reporter.reports.single;
+        expect(stored['context_tag'], 'LH-AUD-011 tasks.boardWrite');
+        expect(stored['code'], 'task_write_failed');
+        expect(
+          stored['technical_message'] as String,
+          contains('task write gateway blew up'),
+        );
+        expect(stored['stack'] as String, contains('task_board_cubit.dart'));
       },
     );
   });

@@ -3032,6 +3032,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get libraryError => 'Kütüphane yüklenemedi.';
 
   @override
+  String get libraryArticleError =>
+      'Kitaplığınız güncellenemedi. Lütfen tekrar deneyin.';
+
+  @override
   String get libraryLocalOnlyNote =>
       'Demo modu — yalnızca örnek belgeler. Resmî hukuki metin değildir.';
 
@@ -3251,6 +3255,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get accountSaved => 'Profil kaydedildi.';
 
   @override
+  String get accountSaveError =>
+      'Profiliniz kaydedilemedi. Lütfen tekrar deneyin.';
+
+  @override
   String get accountPasswordTitle => 'Şifre değiştir';
 
   @override
@@ -3271,6 +3279,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get accountPasswordReauth =>
       'Şifrenizi değiştirmeden önce tekrar oturum açın.';
+
+  @override
+  String get accountPasswordError =>
+      'Şifreniz değiştirilemedi. Lütfen tekrar deneyin.';
 
   @override
   String get accountDangerTitle => 'Tehlikeli bölge';

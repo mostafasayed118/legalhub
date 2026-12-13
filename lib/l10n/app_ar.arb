@@ -1504,6 +1504,8 @@
   "librarySearchError": "تعذّر البحث في المكتبة.",
   "libraryEmpty": "لا توجد وثائق متاحة.",
   "libraryError": "تعذّر تحميل المكتبة.",
+  "libraryArticleError": "تعذّر تحديث مكتبتك. حاول مرة أخرى.",
+  "@libraryArticleError": { "description": "[REVIEW] machine-drafted; human review required before release" },
   "libraryLocalOnlyNote": "وضع تجريبي — وثائق تجريبية فقط. ليست نصوصاً قانونية رسمية.",
   "libraryCategoryAll": "الكل",
   "libraryCategoryCivil": "مدني",
@@ -1616,6 +1618,10 @@
   "@accountSaved": {
     "description": "[REVIEW] machine-drafted; human review required before release"
   },
+  "accountSaveError": "تعذّر حفظ ملفك الشخصي. حاول مرة أخرى.",
+  "@accountSaveError": {
+    "description": "[REVIEW] machine-drafted; human review required before release"
+  },
   "accountPasswordTitle": "تغيير كلمة المرور",
   "@accountPasswordTitle": {
     "description": "[REVIEW] machine-drafted; human review required before release"
@@ -1642,6 +1648,10 @@
   },
   "accountPasswordReauth": "سجّل الدخول مرة أخرى قبل تغيير كلمة المرور.",
   "@accountPasswordReauth": {
+    "description": "[REVIEW] machine-drafted; human review required before release"
+  },
+  "accountPasswordError": "تعذّر تغيير كلمة المرور. حاول مرة أخرى.",
+  "@accountPasswordError": {
     "description": "[REVIEW] machine-drafted; human review required before release"
   },
   "accountDangerTitle": "منطقة الخطر",

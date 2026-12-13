@@ -1,9 +1,33 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:legalhub/core/errors/app_error.dart';
 
+import 'error_transport_stub.dart'
+    if (dart.library.io) 'error_transport_io.dart'
+    as transport_impl;
+
+/// Transports one redacted diagnostics payload to a remote endpoint.
+///
+/// Implementations throw on failure; [RemoteErrorReporter] swallows every
+/// throw, so a transport can stay deliberately simple.
+typedef ErrorTransport =
+    Future<void> Function(Uri endpoint, Map<String, Object?> payload);
+
 abstract interface class ErrorReporter {
-  Future<void> report(AppError error);
+  /// Reports [error] to this sink.
+  ///
+  /// [stackTrace] and [contextTag] are optional diagnostics carried
+  /// alongside the error (LH-AUD-001): callers that only have an
+  /// [AppError] keep the original one-argument call. [contextTag] is a
+  /// stable, never-localized site label (finding ID + feature), so a
+  /// remote sink can group reports without parsing messages.
+  Future<void> report(
+    AppError error, {
+    StackTrace? stackTrace,
+    String? contextTag,
+  });
 }
 
 /// Removes common credential/PII-shaped values before diagnostics are stored.
@@ -97,6 +121,44 @@ class Redactor {
   }
 }
 
+const int _maxStackLength = 2000;
+const int _maxTechnicalLength = 500;
+
+String _clip(String value, int limit) =>
+    value.length <= limit ? value : '${value.substring(0, limit)}…';
+
+String _describe(Object error) {
+  try {
+    return error.toString();
+  } on Object {
+    return error.runtimeType.toString();
+  }
+}
+
+/// The clipped, pattern-redacted stack rendering carried by every sink.
+String _redactedStack(StackTrace stackTrace) {
+  final String clipped = _clip(stackTrace.toString(), _maxStackLength);
+  return Redactor.map(<String, Object?>{'stack': clipped})['stack']! as String;
+}
+
+/// The redacted payload every sink stores/sends: the [AppError] log map
+/// plus the optional tag/stack fields (absent when not provided, so the
+/// legacy shapes stay byte-identical for existing consumers).
+Map<String, Object?> _payloadFor(
+  AppError error, {
+  StackTrace? stackTrace,
+  String? contextTag,
+}) {
+  final Map<String, Object?> payload = Redactor.map(error.toLogMap());
+  if (contextTag != null) {
+    payload['context_tag'] = contextTag;
+  }
+  if (stackTrace != null) {
+    payload['stack'] = _redactedStack(stackTrace);
+  }
+  return payload;
+}
+
 class ConsoleErrorReporter implements ErrorReporter {
   ConsoleErrorReporter({void Function(String? message, {int? wrapWidth})? sink})
     : sink = sink ?? debugPrint;
@@ -104,32 +166,54 @@ class ConsoleErrorReporter implements ErrorReporter {
   final void Function(String? message, {int? wrapWidth}) sink;
 
   @override
-  Future<void> report(AppError error) async {
-    // Keep diagnostics limited to the sanitized map. Sentry/Supabase are
-    // future integrations and must not be wired into the Flutter client here.
-    sink('LegalHub error: ${Redactor.map(error.toLogMap())}');
+  Future<void> report(
+    AppError error, {
+    StackTrace? stackTrace,
+    String? contextTag,
+  }) async {
+    // Keep diagnostics limited to the sanitized map. When no tag/stack is
+    // supplied the line is exactly the historical one (LH-AUD-001 seam);
+    // otherwise the tag and clipped stack are appended for triage.
+    final StringBuffer line = StringBuffer(
+      'LegalHub error: ${Redactor.map(error.toLogMap())}',
+    );
+    if (contextTag != null) {
+      line.write(' [$contextTag]');
+    }
+    if (stackTrace != null) {
+      line.write('\n${_redactedStack(stackTrace)}');
+    }
+    sink(line.toString());
   }
 }
 
 /// Fans one report out to several delegates (R7, 2026-09-24).
 ///
 /// The remote-sink seam for launch: production injects
-/// `CompositeErrorReporter([ConsoleErrorReporter(), SentryReporter()])`
-/// (or OTel) without touching call sites. Every delegate MUST keep
-/// [Redactor] on its own write path (as [ConsoleErrorReporter] and
-/// [InMemoryErrorReporter] do) — a delegate that logs `error.toLogMap()`
-/// raw violates the redaction contract. Best-effort fan-out: one
-/// delegate's failure never blocks the others.
+/// `CompositeErrorReporter([ConsoleErrorReporter(), RemoteErrorReporter(...)])`
+/// (see [buildErrorReporter]) without touching call sites. Every delegate
+/// MUST keep [Redactor] on its own write path (as [ConsoleErrorReporter]
+/// and [InMemoryErrorReporter] do) — a delegate that logs
+/// `error.toLogMap()` raw violates the redaction contract. Best-effort
+/// fan-out: one delegate's failure never blocks the others.
 class CompositeErrorReporter implements ErrorReporter {
   CompositeErrorReporter(this._delegates);
 
   final List<ErrorReporter> _delegates;
 
   @override
-  Future<void> report(AppError error) async {
+  Future<void> report(
+    AppError error, {
+    StackTrace? stackTrace,
+    String? contextTag,
+  }) async {
     for (final ErrorReporter delegate in _delegates) {
       try {
-        await delegate.report(error);
+        await delegate.report(
+          error,
+          stackTrace: stackTrace,
+          contextTag: contextTag,
+        );
       } on Object {
         // Best-effort: a failing sink must not break error reporting.
       }
@@ -141,7 +225,114 @@ class InMemoryErrorReporter implements ErrorReporter {
   final List<Map<String, Object?>> reports = <Map<String, Object?>>[];
 
   @override
-  Future<void> report(AppError error) async {
-    reports.add(Redactor.map(error.toLogMap()));
+  Future<void> report(
+    AppError error, {
+    StackTrace? stackTrace,
+    String? contextTag,
+  }) async {
+    reports.add(
+      _payloadFor(error, stackTrace: stackTrace, contextTag: contextTag),
+    );
+  }
+}
+
+/// Config-gated remote diagnostics sink (LH-AUD-001).
+///
+/// Sends the redacted payload as a JSON POST to the owner-supplied
+/// [endpoint] via [transport]. The endpoint comes from the existing
+/// build-time env configuration (`ERROR_REPORTING_URL`, read in
+/// `service_locator_core.dart`); no endpoint, account or credential is
+/// invented in source, and no auth header is fabricated — the owner's
+/// ingestion endpoint decides its own contract. DI only constructs this
+/// reporter when the env value is non-empty (see [buildErrorReporter]),
+/// so unconfigured builds stay console-only and fail closed. Every
+/// transport failure is swallowed: reporting must never break the caller.
+///
+/// Full closure still needs the owner's provider/DSN decision (see
+/// `crash_boundary.dart`); this is the provider-agnostic slot the chosen
+/// sink plugs into.
+class RemoteErrorReporter implements ErrorReporter {
+  RemoteErrorReporter({required this.endpoint, required this.transport});
+
+  /// Owner-configured ingestion URL (never hardcoded).
+  final Uri endpoint;
+
+  /// Sends one redacted payload; throws on failure (swallowed here).
+  final ErrorTransport transport;
+
+  @override
+  Future<void> report(
+    AppError error, {
+    StackTrace? stackTrace,
+    String? contextTag,
+  }) async {
+    try {
+      await transport(
+        endpoint,
+        _payloadFor(error, stackTrace: stackTrace, contextTag: contextTag),
+      );
+    } on Object {
+      // Best-effort: a diagnostics failure must never break the caller.
+    }
+  }
+}
+
+/// Builds the production [ErrorReporter] for the configured [endpoint].
+///
+/// Empty endpoint (the default in source, tests and env-less runs) keeps
+/// today's console-only behavior. A non-empty endpoint wraps the console
+/// reporter with a [RemoteErrorReporter]; [transport] defaults to the
+/// platform HTTP transport (inert on web — see `error_transport_stub.dart`).
+ErrorReporter buildErrorReporter({
+  String endpoint = '',
+  ErrorTransport? transport,
+  void Function(String? message, {int? wrapWidth})? consoleSink,
+}) {
+  final ConsoleErrorReporter console = ConsoleErrorReporter(sink: consoleSink);
+  if (endpoint.isEmpty) {
+    return console;
+  }
+  return CompositeErrorReporter(<ErrorReporter>[
+    console,
+    RemoteErrorReporter(
+      endpoint: Uri.parse(endpoint),
+      transport: transport ?? transport_impl.defaultErrorTransport,
+    ),
+  ]);
+}
+
+/// Reports a caught [error] with its original [stackTrace] (LH-AUD-011).
+///
+/// The best-effort funnel for `catch` sites that already land on a
+/// declared failure arm: the user-facing state those sites build is
+/// untouched, while the original exception (as a clipped, sink-redacted
+/// `technicalMessage`), its stack and the stable [contextTag] reach the
+/// reporter. Null reporter (DI not configured) is a no-op, and every
+/// reporter failure — sync throw or failed future — is swallowed, so
+/// reporting can never break the failure arm that called it.
+void reportCaughtError(
+  ErrorReporter? reporter,
+  Object error,
+  StackTrace stackTrace, {
+  required String code,
+  required String userMessage,
+  required String contextTag,
+}) {
+  if (reporter == null) {
+    return;
+  }
+  try {
+    final AppError appError = AppError(
+      code: code,
+      userMessage: userMessage,
+      technicalMessage: _clip(_describe(error), _maxTechnicalLength),
+    );
+    unawaited(
+      reporter
+          .report(appError, stackTrace: stackTrace, contextTag: contextTag)
+          .catchError((Object _) {}),
+    );
+  } on Object {
+    // Reporting is best-effort; the caller's failure arm still runs.
   }
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/core/state/view_state.dart';
 import 'package:legalhub/features/discussions/data/fake_discussion_gateway.dart';
 import 'package:legalhub/features/discussions/domain/discussion.dart';
@@ -60,6 +61,8 @@ class _StubDiscussionGateway implements DiscussionGateway {
   String? watchedThreadId;
   Result<List<DiscussionAttachment>>? attachmentsResult;
   Result<Uri>? attachmentUrlResult;
+  bool throwOnSend = false;
+  bool throwOnAttachments = false;
   int attachmentsCalls = 0;
   String? downloadedThreadId;
   String? downloadedFileId;
@@ -79,6 +82,9 @@ class _StubDiscussionGateway implements DiscussionGateway {
     String threadId,
   ) async {
     attachmentsCalls++;
+    if (throwOnAttachments) {
+      throw StateError('discussion attachments gateway blew up');
+    }
     return attachmentsResult ??
         Result<List<DiscussionAttachment>>.success(
           const <DiscussionAttachment>[],
@@ -108,6 +114,9 @@ class _StubDiscussionGateway implements DiscussionGateway {
     sentBody = body;
     sentAuthor = authorDisplayName;
     sentAttachmentFileId = attachmentFileId;
+    if (throwOnSend) {
+      throw StateError('discussion send gateway blew up');
+    }
     return sendResult ??
         Result<DiscussionPost>.failure(
           const AppError(code: 'unused', userMessage: 'unused'),
@@ -206,6 +215,39 @@ void main() {
       final DiscussionThreadDetail detail =
           (cubit.state.view as ViewSuccess<DiscussionThreadDetail>).data;
       expect(detail.posts, hasLength(3));
+    });
+
+    test('a thrown send is reported with tag/stack and keeps the failure state '
+        '(LH-AUD-011)', () async {
+      final _StubDiscussionGateway gateway = _StubDiscussionGateway()
+        ..throwOnSend = true;
+      final InMemoryErrorReporter reporter = InMemoryErrorReporter();
+      final DiscussionThreadCubit cubit = DiscussionThreadCubit(
+        gateway,
+        reporter: reporter,
+      );
+      addTearDown(cubit.close);
+      await cubit.load('discussion-1');
+
+      await cubit.send('discussion-1', 'Hello');
+
+      expect(cubit.state.sending, isFalse);
+      expect(cubit.state.sendError?.code, 'message_send_failed');
+      final DiscussionThreadDetail detail =
+          (cubit.state.view as ViewSuccess<DiscussionThreadDetail>).data;
+      expect(detail.posts, hasLength(3));
+      expect(reporter.reports, hasLength(1));
+      final Map<String, Object?> stored = reporter.reports.single;
+      expect(stored['context_tag'], 'LH-AUD-011 discussions.sendPost');
+      expect(stored['code'], 'message_send_failed');
+      expect(
+        stored['technical_message'] as String,
+        contains('discussion send gateway blew up'),
+      );
+      expect(
+        stored['stack'] as String,
+        contains('discussion_thread_cubit.dart'),
+      );
     });
 
     test(

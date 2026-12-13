@@ -5,6 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:legalhub/app/deep_link/deep_link_config.dart';
 import 'package:legalhub/app/flavor.dart';
 import 'package:legalhub/app/legalhub_theme.dart';
+import 'package:legalhub/app/service_locator.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/core/organizations/organization_gateway.dart';
 import 'package:legalhub/core/roles/user_role.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
@@ -38,7 +40,15 @@ class ClipboardAutoClear {
       if (current?.text == expected) {
         await Clipboard.setData(const ClipboardData(text: ''));
       }
-    } catch (_) {
+    } catch (caughtError, caughtStackTrace) {
+      reportCaughtError(
+        registeredErrorReporter,
+        caughtError,
+        caughtStackTrace,
+        code: 'clipboard_clear_failed',
+        userMessage: 'Clipboard unavailable.',
+        contextTag: 'LH-AUD-011 orgs.clipboardClear',
+      );
       // Clipboard unavailable — nothing to clear.
     }
   }

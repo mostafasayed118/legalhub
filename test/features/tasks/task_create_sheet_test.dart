@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/core/errors/app_error.dart';
 import 'package:legalhub/core/errors/result.dart';
+import 'package:legalhub/core/observability/error_reporter.dart';
 import 'package:legalhub/data/orgs/fake_organization_gateway.dart';
 import 'package:legalhub/features/matters/data/fake_matter_gateway.dart';
 import 'package:legalhub/features/matters/domain/matter.dart';
@@ -15,8 +17,13 @@ void main() {
   late _StubTaskGateway taskGateway;
   late _StubMatterGateway matterGateway;
   late TaskBoardCubit cubit;
+  late InMemoryErrorReporter reporter;
 
-  setUp(() {
+  setUp(() async {
+    await resetServiceLocator();
+    reporter = InMemoryErrorReporter();
+    // The sheet resolves its catch reporter through DI (LH-AUD-011).
+    serviceLocator.registerLazySingleton<ErrorReporter>(() => reporter);
     taskGateway = _StubTaskGateway();
     matterGateway = _StubMatterGateway();
     cubit = TaskBoardCubit(
@@ -26,7 +33,10 @@ void main() {
     );
   });
 
-  tearDown(() => cubit.close());
+  tearDown(() async {
+    await cubit.close();
+    await resetServiceLocator();
+  });
 
   Future<void> openSheet(WidgetTester tester) async {
     await tester.pumpWidget(
@@ -148,6 +158,31 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('Retry'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'a thrown matter read is reported with tag/stack and keeps the retry '
+      'arm (LH-AUD-011)',
+      (tester) async {
+        matterGateway.throws = true;
+        await openSheet(tester);
+
+        expect(find.byType(LinearProgressIndicator), findsNothing);
+        expect(
+          find.text('Unable to load matters. Please try again.'),
+          findsOneWidget,
+        );
+        expect(find.text('Retry'), findsOneWidget);
+        expect(reporter.reports, hasLength(1));
+        final Map<String, Object?> stored = reporter.reports.single;
+        expect(stored['context_tag'], 'LH-AUD-011 tasks.loadMatters');
+        expect(stored['code'], 'matters_failed');
+        expect(
+          stored['technical_message'] as String,
+          contains('matters gateway blew up'),
+        );
+        expect(stored['stack'] as String, contains('task_create_sheet.dart'));
       },
     );
   });
