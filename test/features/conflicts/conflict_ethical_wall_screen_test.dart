@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:legalhub/app/legalhub_theme.dart';
 import 'package:legalhub/app/service_locator.dart';
 import 'package:legalhub/features/conflicts/presentation/conflict_ethical_wall_screen.dart';
 import 'package:legalhub/l10n/app_localizations.dart';
@@ -9,6 +10,23 @@ import '../../support/pump_app.dart';
 
 void main() {
   tearDown(resetServiceLocator);
+
+  // The default pumpApp theme does not reproduce the device failures:
+  // the app theme sets button minimumSize widths and the title style.
+  Future<void> pumpWithAppTheme(WidgetTester tester, Size size) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: LegalHubTheme.forBrightness(Brightness.light),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const ConflictEthicalWallScreen(),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
 
   group('ConflictEthicalWallScreen (W1)', () {
     testWidgets('renders the matter, scope, protocols and workflow', (
@@ -33,6 +51,61 @@ void main() {
       expect(find.text('Physical office separation'), findsOneWidget);
       expect(find.text('Workflow status'), findsOneWidget);
       expect(find.textContaining('Valid & audit-ready'), findsOneWidget);
+    });
+
+    testWidgets('title wraps instead of truncating at phone width', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        home: const ConflictEthicalWallScreen(),
+        size: const Size(360, 852),
+      );
+
+      final Text title = tester.widget<Text>(
+        find.text('Configure information barrier'),
+      );
+      expect(title.maxLines, 2);
+      expect(title.overflow, TextOverflow.visible);
+      // The body is static localized content (this screen has no data
+      // source); pin that it renders at phone width.
+      expect(find.text('Step 04: Ethical wall deployment'), findsOneWidget);
+      expect(find.textContaining('formal ethical wall'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('title wraps inside the taller toolbar with the app theme', (
+      tester,
+    ) async {
+      await pumpWithAppTheme(tester, const Size(360, 852));
+
+      final Finder title = find.text('Configure information barrier');
+      final AppBar appBar = tester.widget<AppBar>(find.byType(AppBar));
+      expect(appBar.toolbarHeight, 72);
+      final Text titleWidget = tester.widget<Text>(title);
+      expect(titleWidget.softWrap, isTrue);
+      final RichText richText = tester.widget<RichText>(
+        find.descendant(of: title, matching: find.byType(RichText)),
+      );
+      expect(richText.softWrap, isTrue);
+      // Two wrapped lines must fit vertically inside the toolbar.
+      expect(tester.getSize(title).height, greaterThan(28));
+      expect(
+        tester.getBottomRight(title).dy,
+        lessThanOrEqualTo(tester.getBottomRight(find.byType(AppBar)).dy),
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('body person rows render with the app theme', (tester) async {
+      await pumpWithAppTheme(tester, const Size(360, 2400));
+
+      expect(find.text('Step 04: Ethical wall deployment'), findsOneWidget);
+      expect(find.text('MTR-9921-ALPHA'), findsOneWidget);
+      expect(find.text('Jonathan Thorne'), findsOneWidget);
+      expect(find.text('Elena Rodriguez'), findsOneWidget);
+      expect(find.text('Block'), findsNWidgets(2));
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('a practice area chip toggles', (tester) async {

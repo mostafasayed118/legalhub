@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -189,6 +191,78 @@ void main() {
         expect(authCubit.state.status, AuthStatus.unauthenticated);
       },
     );
+  });
+
+  group('shell back behavior (device QA pass 3, F2)', () {
+    bool shellCanPop(WidgetTester tester) {
+      // The shell's PopScope wraps the Scaffold that hosts the bottom
+      // NavigationBar; other PopScopes in the tree (framework-internal)
+      // are excluded by anchoring on that ancestor.
+      final Finder scopeFinder = find.ancestor(
+        of: find.byType(NavigationBar),
+        matching: find.byWidgetPredicate((Widget widget) => widget is PopScope),
+      );
+      final PopScope<dynamic> scope =
+          tester.widgetList(scopeFinder).single as PopScope<dynamic>;
+      return scope.canPop;
+    }
+
+    testWidgets('back at the Settings root returns to Home instead of '
+        'exiting', (tester) async {
+      usePhoneViewport(tester);
+      await authCubit.startDemoSession();
+      await tester.pumpWidget(harness(child: const SizedBox.shrink()));
+      await tester.pumpAndSettle();
+
+      router.go(AppRoutes.settings);
+      await tester.pumpAndSettle();
+
+      expect(selectedIndex(tester), 1);
+      expect(shellCanPop(tester), isFalse);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(selectedIndex(tester), 0);
+      expect(topUri(router).path, AppRoutes.home);
+    });
+
+    testWidgets('back at the Home root is allowed to exit', (tester) async {
+      usePhoneViewport(tester);
+      await authCubit.startDemoSession();
+      await tester.pumpWidget(harness(child: const SizedBox.shrink()));
+      await tester.pumpAndSettle();
+
+      expect(selectedIndex(tester), 0);
+      expect(shellCanPop(tester), isTrue);
+    });
+
+    testWidgets('back on a pushed page pops the page instead of going Home', (
+      tester,
+    ) async {
+      usePhoneViewport(tester);
+      await authCubit.startDemoSession();
+      await tester.pumpWidget(harness(child: const SizedBox.shrink()));
+      await tester.pumpAndSettle();
+
+      router.go(AppRoutes.settings);
+      await tester.pumpAndSettle();
+      expect(selectedIndex(tester), 1);
+
+      unawaited(router.push(AppRoutes.profile));
+      await tester.pumpAndSettle();
+
+      expect(topUri(router).path, AppRoutes.profile);
+      // The pushed-page branch of the shell PopScope: the router stack is
+      // non-empty, so system back pops this page instead of going Home.
+      expect(router.canPop(), isTrue);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(topUri(router).path, AppRoutes.settings);
+      expect(selectedIndex(tester), 1);
+    });
   });
 
   group('router recovery deep link (Phase 4.1)', () {

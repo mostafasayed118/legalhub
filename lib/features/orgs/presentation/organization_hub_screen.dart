@@ -106,23 +106,29 @@ class _OrganizationHubScreenState extends State<OrganizationHubScreen> {
                 context.read<AuthCubit>().hydrate();
               },
             )
-          : Column(
-              children: <Widget>[
-                if (showSwitcher)
-                  _OrgSwitcher(
-                    memberships: memberships,
-                    selectedOrganizationId: organizationId,
-                    onChanged: _activeOrgStore.select,
+          : SafeArea(
+              // Pass 3 F1: the hub has no AppBar of its own, so without this
+              // its first tile sat under the status bar / display cutout.
+              // The shell's bottom bar already owns the bottom inset.
+              bottom: false,
+              child: Column(
+                children: <Widget>[
+                  if (showSwitcher)
+                    _OrgSwitcher(
+                      memberships: memberships,
+                      selectedOrganizationId: organizationId,
+                      onChanged: _activeOrgStore.select,
+                    ),
+                  if (widget.capabilities?.canViewAudit ?? false)
+                    // E2E BUG-1 fix: hub → audit trail is a forward nav.
+                    _AuditEntryTile(
+                      onTap: () => context.push(AppRoutes.orgAudit),
+                    ),
+                  Expanded(
+                    child: MemberRosterScreen(organizationId: organizationId),
                   ),
-                if (widget.capabilities?.canViewAudit ?? false)
-                  // E2E BUG-1 fix: hub → audit trail is a forward nav.
-                  _AuditEntryTile(
-                    onTap: () => context.push(AppRoutes.orgAudit),
-                  ),
-                Expanded(
-                  child: MemberRosterScreen(organizationId: organizationId),
-                ),
-              ],
+                ],
+              ),
             ),
     );
   }

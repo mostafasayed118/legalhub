@@ -120,28 +120,44 @@ class _AppShell extends StatelessWidget {
 
     final Widget content = ResponsiveContent(child: child);
 
-    return Scaffold(
-      // Responsive content shell: every screen nested under the ShellRoute
-      // (home, matters, documents, messaging, orgs, admin, settings, …) has
-      // its body centered and capped at 840px on medium/expanded widths
-      // instead of stretching full-bleed. On compact widths the constraint
-      // is a no-op, so phone layouts are unchanged.
-      body: _buildBody(
-        content: content,
-        useRail: useRail,
-        showNavigation: showNavigation,
-        safeIndex: safeIndex,
-        destinations: destinations,
-        onDestinationSelected: selectDestination,
-        railTextScale: railTextScale,
-      ),
-      bottomNavigationBar: _buildBottomBar(
-        context: context,
-        destinations: destinations,
-        safeIndex: safeIndex,
-        onDestinationSelected: selectDestination,
-        showNavigation: showNavigation,
-        useRail: useRail,
+    // Back behavior (device QA pass 3, F2; owner decision 2026-12-08):
+    // a system back at a non-Home tab root returns to Home instead of
+    // finishing the app; back from the Home root still exits. While the
+    // router stack is non-empty, a pushed page is on top and keeps its
+    // normal pop.
+    final bool allowSystemPop =
+        targetRoute == AppRoutes.home || GoRouter.of(context).canPop();
+
+    return PopScope(
+      canPop: allowSystemPop,
+      onPopInvokedWithResult: (bool didPop, Object? result) {
+        if (!didPop) {
+          context.go(AppRoutes.home);
+        }
+      },
+      child: Scaffold(
+        // Responsive content shell: every screen nested under the ShellRoute
+        // (home, matters, documents, messaging, orgs, admin, settings, …) has
+        // its body centered and capped at 840px on medium/expanded widths
+        // instead of stretching full-bleed. On compact widths the constraint
+        // is a no-op, so phone layouts are unchanged.
+        body: _buildBody(
+          content: content,
+          useRail: useRail,
+          showNavigation: showNavigation,
+          safeIndex: safeIndex,
+          destinations: destinations,
+          onDestinationSelected: selectDestination,
+          railTextScale: railTextScale,
+        ),
+        bottomNavigationBar: _buildBottomBar(
+          context: context,
+          destinations: destinations,
+          safeIndex: safeIndex,
+          onDestinationSelected: selectDestination,
+          showNavigation: showNavigation,
+          useRail: useRail,
+        ),
       ),
     );
   }
