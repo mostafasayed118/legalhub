@@ -42,9 +42,28 @@ class SupabasePlatformAdminApiImpl implements SupabasePlatformAdminApi {
   final PlatformAdminRpcCaller _rpcCaller;
 
   /// The RPCs' server-side default page (they clamp to 1..500). Sent
-  /// explicitly so the client stops relying on the SQL default and can page
-  /// by offset next; 200/0 is behaviour-identical to the old zero-arg call.
+  /// explicitly so the client stops relying on the SQL default. Lists page
+  /// by offset until a short page returns (LH-AUD-003): returning only the
+  /// first 200 rows silently truncated every admin list past the cap.
   static const int _pageSize = 200;
+
+  /// Fetches every page of a `p_limit`/`p_offset` list RPC: requests pages
+  /// at offsets 0, 200, 400, … until a page returns fewer than [_pageSize]
+  /// rows (the last page), accumulating all rows in server order.
+  Future<List<Map<String, dynamic>>> _fetchAllPages(
+    Future<PostgrestResponse<dynamic>> Function(int offset) call,
+  ) async {
+    final List<Map<String, dynamic>> rows = <Map<String, dynamic>>[];
+    int offset = 0;
+    while (true) {
+      final List<Map<String, dynamic>> page = _rowsFrom(await call(offset));
+      rows.addAll(page);
+      if (page.length < _pageSize) {
+        return rows;
+      }
+      offset += _pageSize;
+    }
+  }
 
   /// Every RPC goes through here so the shared seam deadline
   /// ([SupabaseSeam.boundRpc]) can never cross this boundary as a raw
@@ -68,15 +87,12 @@ class SupabasePlatformAdminApiImpl implements SupabasePlatformAdminApi {
   @override
   Future<List<Map<String, dynamic>>> listOrganizations() async {
     try {
-      final PostgrestResponse<dynamic> response = await _rpc(
-        SupabaseRpcs.listOrganizationsMetadata,
-        const <String, dynamic>{'p_limit': _pageSize, 'p_offset': 0},
+      return await _fetchAllPages(
+        (int offset) => _rpc(
+          SupabaseRpcs.listOrganizationsMetadata,
+          <String, dynamic>{'p_limit': _pageSize, 'p_offset': offset},
+        ),
       );
-      final Object? data = response.data;
-      if (data is! List<dynamic>) {
-        return const <Map<String, dynamic>>[];
-      }
-      return data.whereType<Map<String, dynamic>>().toList(growable: false);
     } on PostgrestException catch (e) {
       throw SupabasePlatformAdminException(
         kind: _kindFor(e),
@@ -88,15 +104,12 @@ class SupabasePlatformAdminApiImpl implements SupabasePlatformAdminApi {
   @override
   Future<List<Map<String, dynamic>>> listMembers() async {
     try {
-      final PostgrestResponse<dynamic> response = await _rpc(
-        SupabaseRpcs.listMembersMetadata,
-        const <String, dynamic>{'p_limit': _pageSize, 'p_offset': 0},
+      return await _fetchAllPages(
+        (int offset) => _rpc(
+          SupabaseRpcs.listMembersMetadata,
+          <String, dynamic>{'p_limit': _pageSize, 'p_offset': offset},
+        ),
       );
-      final Object? data = response.data;
-      if (data is! List<dynamic>) {
-        return const <Map<String, dynamic>>[];
-      }
-      return data.whereType<Map<String, dynamic>>().toList(growable: false);
     } on PostgrestException catch (e) {
       throw SupabasePlatformAdminException(
         kind: _kindFor(e),
@@ -132,10 +145,10 @@ class SupabasePlatformAdminApiImpl implements SupabasePlatformAdminApi {
   @override
   Future<List<Map<String, dynamic>>> readPlatformAudit() async {
     try {
-      return _rowsFrom(
-        await _rpc(SupabaseRpcs.readPlatformAudit, const <String, dynamic>{
+      return await _fetchAllPages(
+        (int offset) => _rpc(SupabaseRpcs.readPlatformAudit, <String, dynamic>{
           'p_limit': _pageSize,
-          'p_offset': 0,
+          'p_offset': offset,
         }),
       );
     } on PostgrestException catch (e) {
@@ -157,7 +170,20 @@ class SupabasePlatformAdminApiImpl implements SupabasePlatformAdminApi {
   @override
   Future<List<Map<String, dynamic>>> readOrgAudit(String organizationId) async {
     try {
-      return _rowsFrom(await _readOrgAuditRpc(organizationId));
+      try {
+        return await _fetchAllPages(
+          (int offset) => _readOrgAuditRpc(organizationId, offset),
+        );
+      } on PostgrestException catch (e) {
+        if (!_isFunctionNotFound(e)) {
+          rethrow;
+        }
+        // Legacy live zero-argument signature (pre-P1.3): it returns the
+        // full org trail in one call, so the fallback needs no paging.
+        return _rowsFrom(
+          await _rpc(SupabaseRpcs.readOrgAudit, const <String, dynamic>{}),
+        );
+      }
     } on PostgrestException catch (e) {
       throw SupabasePlatformAdminException(
         kind: _kindFor(e),
@@ -171,25 +197,18 @@ class SupabasePlatformAdminApiImpl implements SupabasePlatformAdminApi {
     }
   }
 
-  /// Calls the parameterized `read_org_audit` and falls back to the live
-  /// zero-argument signature when the former is not installed yet
-  /// (`PGRST202` / `42883` / an explicit function-or-signature-not-found
-  /// message). Any other failure propagates to the caller's typed mapping.
+  /// One parameterized `read_org_audit` page. The zero-argument fallback
+  /// for a not-yet-migrated live DB lives in [readOrgAudit] (it returns the
+  /// full trail, so it must not sit inside the paging loop).
   Future<PostgrestResponse<dynamic>> _readOrgAuditRpc(
     String organizationId,
+    int offset,
   ) async {
-    try {
-      return await _rpc(SupabaseRpcs.readOrgAudit, <String, dynamic>{
-        'p_organization_id': organizationId,
-        'p_limit': _pageSize,
-        'p_offset': 0,
-      });
-    } on PostgrestException catch (e) {
-      if (!_isFunctionNotFound(e)) {
-        rethrow;
-      }
-      return _rpc(SupabaseRpcs.readOrgAudit, const <String, dynamic>{});
-    }
+    return _rpc(SupabaseRpcs.readOrgAudit, <String, dynamic>{
+      'p_organization_id': organizationId,
+      'p_limit': _pageSize,
+      'p_offset': offset,
+    });
   }
 
   /// True when PostgREST reports that the called function (or that exact
