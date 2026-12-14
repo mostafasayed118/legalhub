@@ -1779,9 +1779,10 @@ void main() {
       await tester.tap(find.text('Platform admin'));
       await tester.pumpAndSettle();
       expect(topUri(router).path, AppRoutes.platformAdmin);
-      expect(find.text('Organizations'), findsOneWidget);
+      // LH-AUD-003: section headers carry the visible row count.
+      expect(find.text('Organizations (1)'), findsOneWidget);
       expect(find.text('Demo Firm'), findsOneWidget);
-      expect(find.text('Members'), findsOneWidget);
+      expect(find.text('Members (1)'), findsOneWidget);
       // The settings destination stays highlighted on the descendant route.
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
