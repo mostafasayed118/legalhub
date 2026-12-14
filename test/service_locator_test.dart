@@ -29,6 +29,8 @@ import 'package:legalhub/data/billing/supabase_payment_api.dart';
 import 'package:legalhub/data/billing/supabase_payment_gateway.dart';
 import 'package:legalhub/data/billing/url_launcher_checkout_launcher.dart';
 import 'package:legalhub/data/booking/supabase_booking_api.dart';
+import 'package:legalhub/data/conflicts/supabase_conflict_waiver_api.dart';
+import 'package:legalhub/data/conflicts/supabase_conflict_waiver_gateway.dart';
 import 'package:legalhub/data/discovery/supabase_attorney_api_impl.dart';
 import 'package:legalhub/data/discussions/supabase_discussion_gateway.dart';
 import 'package:legalhub/data/documents/supabase_document_api.dart';
@@ -69,6 +71,8 @@ import 'package:legalhub/features/booking/data/fake_booking_gateway.dart';
 import 'package:legalhub/features/booking/data/supabase_booking_gateway.dart';
 import 'package:legalhub/features/booking/domain/booking_gateway.dart';
 import 'package:legalhub/features/booking/domain/booking_prefill.dart';
+import 'package:legalhub/features/conflicts/data/fake_conflict_waiver_gateway.dart';
+import 'package:legalhub/features/conflicts/domain/conflict_waiver.dart';
 import 'package:legalhub/features/discovery/data/fake_attorney_admin_gateway.dart';
 import 'package:legalhub/features/discovery/data/fake_attorney_gateway.dart';
 import 'package:legalhub/features/discovery/data/supabase_attorney_gateway.dart';
@@ -145,6 +149,32 @@ class _FakeSupabaseAuthApi implements SupabaseAuthApi {
 }
 
 /// Hand-rolled fake of the [SupabaseOrgApi] seam for the DI flip test.
+/// Hand-rolled fake of the waiver API seam for the DI flip test.
+class _StubConflictWaiverApi implements SupabaseConflictWaiverApi {
+  @override
+  Future<List<Map<String, dynamic>>> listWaivers({
+    required String organizationId,
+    int limit = 200,
+    int offset = 0,
+  }) async => const <Map<String, dynamic>>[];
+
+  @override
+  Future<List<Map<String, dynamic>>> createWaiver({
+    required String organizationId,
+    required String entityName,
+    required String reference,
+    required String practiceArea,
+    required String justification,
+    required bool urgent,
+  }) async => const <Map<String, dynamic>>[];
+
+  @override
+  Future<List<Map<String, dynamic>>> decideWaiver({
+    required String waiverId,
+    required bool approve,
+  }) async => const <Map<String, dynamic>>[];
+}
+
 class _FakeSupabaseOrgApi implements SupabaseOrgApi {
   @override
   Future<String> createOrganization({required String name}) async => 'org-1';
@@ -655,6 +685,33 @@ void main() {
       expect(
         serviceLocator<AttorneyAdminGateway>(),
         isA<SupabaseAttorneyGateway>(),
+      );
+    });
+
+    test('wires the conflict waiver gateway to the fake in env-less runs', () {
+      configureDependencies();
+
+      // LH-AUD-004: demo mode keeps the fake; the flip below is the seam.
+      expect(
+        serviceLocator<ConflictWaiverGateway>(),
+        isA<FakeConflictWaiverGateway>(),
+      );
+    });
+
+    test('flips ConflictWaiverGateway when env carries an anon key', () {
+      configureDependencies(
+        supabaseEnv: SupabaseEnv(
+          url: 'https://example.supabase.co',
+          anonKey: _anonJwt(),
+        ),
+        factories: DependencyFactories(
+          conflictWaiver: _StubConflictWaiverApi.new,
+        ),
+      );
+
+      expect(
+        serviceLocator<ConflictWaiverGateway>(),
+        isA<SupabaseConflictWaiverGateway>(),
       );
     });
 

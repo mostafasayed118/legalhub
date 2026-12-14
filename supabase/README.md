@@ -42,6 +42,8 @@
 | `migrations/33_library_user_data.sql` | **Library slice 2** (ADR-0010): per-user `legal_bookmarks` / `legal_highlights` / `legal_reading_history` + 9 RPCs. RLS on; own rows only, SELECT-only grant, RPC-only writes, caps in `legal_cap()` | `migrations/33_library_user_data.down.sql` |
 | `migrations/35_helper_function_revokes.sql` | Explicit `REVOKE ... FROM public, anon, authenticated` for the four internal helpers `legal_normalize_ar`, `legal_cap`, `legal_library_touch`, `legal_user_data_touch` (F-T4-02). File only — not applied to any live project | `migrations/35_helper_function_revokes.down.sql` |
 | `migrations/37_message_attachments.sql` | **Matter Discussion W2**: nullable `messages.attachment_file_id` FK to `public.files` (`on delete set null`) + reverse index. No new grants/policies; writes ride `send_message`, reads ride the existing messages/files assignment policies. File only — not applied to any live project (owner token 403) | `migrations/37_message_attachments.down.sql` |
+| `migrations/38_conflict_waivers.sql` | **LH-AUD-004 first slice**: org-scoped `conflict_waivers` (RLS on, default-deny, narrow SELECT grant; participant reads requester-or-partner; RPC-only writes audited). File only — not applied to any live project | `migrations/38_conflict_waivers.down.sql` |
+| `policies/conflict_waivers.sql` | Participant-scoped waiver read policy (requester or partner of the waiver's org) | `git revert` of the policy commit |
 | `policies/*.sql` | Per-table RLS policies (versioned in git, never edited in dashboard) | `git revert` of the policy commit (design §7) |
 | `rpc/*.sql` | Narrow RPC surface (security definer, each audited) | `rpc/_down.sql` (drops the whole surface) |
 

@@ -197,6 +197,31 @@ void _registerResearchSeams(
   );
 }
 
+/// Registers the conflict-waiver slice seam (LH-AUD-004 first slice).
+void _registerConflictWaiverSeams(
+  SupabaseEnv env, {
+  SupabaseConflictWaiverApi Function()? supabaseConflictWaiverApiFactory,
+}) {
+  // The waiver LEFT the demo-only group in the wave-2 slice: the flip swaps
+  // the in-memory demo for the Supabase RPC path when the build is
+  // configured (Batch 3.3 env pattern); env-less runs and ALL tests keep
+  // the fake, and demo-route gating is unchanged. Reads need the active
+  // organization, resolved lazily through the app-scoped [ActiveOrgStore]
+  // so the data layer never imports the app layer; the server re-derives
+  // membership per request. The migration is repo-side only until the
+  // owner applies it.
+  _registerSeam<ConflictWaiverGateway>(
+    env,
+    supabase: () => SupabaseConflictWaiverGateway(
+      (supabaseConflictWaiverApiFactory ??
+          SupabaseConflictWaiverApiImpl.bind)(),
+      organizationId: () =>
+          serviceLocator<ActiveOrgStore>().activeOrganizationId,
+    ),
+    fake: FakeConflictWaiverGateway.new,
+  );
+}
+
 /// Registers the video slice seams (design §6).
 void _registerVideoSeams(
   SupabaseEnv env, {

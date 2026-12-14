@@ -6,6 +6,7 @@ import 'package:legalhub/data/billing/supabase_billing_api.dart';
 import 'package:legalhub/data/billing/supabase_payment_api.dart';
 import 'package:legalhub/data/booking/supabase_booking_api.dart';
 import 'package:legalhub/data/compliance/supabase_compliance_api.dart';
+import 'package:legalhub/data/conflicts/supabase_conflict_waiver_api.dart';
 import 'package:legalhub/data/discovery/supabase_attorney_api.dart';
 import 'package:legalhub/data/documents/supabase_document_api.dart';
 import 'package:legalhub/data/library/supabase_library_api.dart';
@@ -24,7 +25,7 @@ import 'package:legalhub/data/video/supabase_video_api.dart';
 
 /// The per-feature provider-API factory overrides injected by tests.
 ///
-/// Groups the 23 factory parameters that used to sit directly on
+/// Groups the 24 factory parameters that used to sit directly on
 /// [configureDependencies] (audit Fix 1, 26-parameter lockpoint). Adding a new
 /// provider seam now adds one field here plus its registration, instead of
 /// widening the entry-point signature every caller must compile against.
@@ -53,6 +54,7 @@ class DependencyFactories {
     this.libraryUserData,
     this.account,
     this.password,
+    this.conflictWaiver,
   });
 
   final SupabaseAuthApi Function()? auth;
@@ -78,4 +80,5 @@ class DependencyFactories {
   final SupabaseLibraryUserDataApi Function()? libraryUserData;
   final AccountApi Function()? account;
   final PasswordApi Function()? password;
+  final SupabaseConflictWaiverApi Function()? conflictWaiver;
 }

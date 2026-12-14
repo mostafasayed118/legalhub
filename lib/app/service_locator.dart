@@ -31,6 +31,9 @@ import 'package:legalhub/data/booking/supabase_booking_api.dart';
 import 'package:legalhub/data/booking/supabase_booking_api_impl.dart';
 import 'package:legalhub/data/compliance/supabase_compliance_api.dart';
 import 'package:legalhub/data/compliance/supabase_compliance_api_impl.dart';
+import 'package:legalhub/data/conflicts/supabase_conflict_waiver_api.dart';
+import 'package:legalhub/data/conflicts/supabase_conflict_waiver_api_impl.dart';
+import 'package:legalhub/data/conflicts/supabase_conflict_waiver_gateway.dart';
 import 'package:legalhub/data/discovery/supabase_attorney_api.dart';
 import 'package:legalhub/data/discovery/supabase_attorney_api_impl.dart';
 import 'package:legalhub/data/discussions/supabase_discussion_gateway.dart';
@@ -264,6 +267,10 @@ void configureDependencies({
     supabaseComplianceApiFactory: factories.compliance,
   );
   _registerResearchSeams(env, supabaseResearchApiFactory: factories.research);
+  _registerConflictWaiverSeams(
+    env,
+    supabaseConflictWaiverApiFactory: factories.conflictWaiver,
+  );
   _registerVideoSeams(env, supabaseVideoApiFactory: factories.video);
   _registerLibrarySeams(env, supabaseLibraryApiFactory: factories.library);
   _registerLibraryUserDataSeams(

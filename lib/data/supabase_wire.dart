@@ -93,6 +93,10 @@ abstract final class SupabaseRpcs {
   static const String recordLegalReading = 'record_legal_reading';
   static const String listMyLegalHistory = 'list_my_legal_history';
   static const String clearMyLegalHistory = 'clear_my_legal_history';
+  // conflict waivers (LH-AUD-004 first slice, migration 38 — repo-side only)
+  static const String listConflictWaivers = 'list_conflict_waivers';
+  static const String createConflictWaiver = 'create_conflict_waiver';
+  static const String decideConflictWaiver = 'decide_conflict_waiver';
 }
 
 abstract final class SupabaseEdgeFunctions {
