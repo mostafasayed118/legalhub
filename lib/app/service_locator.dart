@@ -68,6 +68,7 @@ import 'package:legalhub/data/messaging/supabase_message_api_impl.dart';
 import 'package:legalhub/data/messaging/supabase_message_gateway.dart';
 import 'package:legalhub/data/messaging/supabase_message_realtime_api.dart';
 import 'package:legalhub/data/messaging/supabase_message_realtime_api_impl.dart';
+import 'package:legalhub/data/notifications/remote_push_delivery.dart';
 import 'package:legalhub/data/notifications/supabase_notification_api.dart';
 import 'package:legalhub/data/notifications/supabase_notification_api_impl.dart';
 import 'package:legalhub/data/notifications/supabase_notification_gateway.dart';
@@ -173,6 +174,7 @@ import 'package:legalhub/features/notifications/data/in_memory_notification_pref
 import 'package:legalhub/features/notifications/data/shared_preferences_notification_prefs_store.dart';
 import 'package:legalhub/features/notifications/domain/notification_gateway.dart';
 import 'package:legalhub/features/notifications/domain/notification_prefs_store.dart';
+import 'package:legalhub/features/notifications/domain/push_delivery.dart';
 import 'package:legalhub/features/onboarding/presentation/onboarding_cubit.dart';
 import 'package:legalhub/features/profile/data/fake_account_gateway.dart';
 import 'package:legalhub/features/profile/data/fake_password_gateway.dart';

@@ -88,6 +88,7 @@ import 'package:legalhub/features/matters/domain/matter_gateway.dart';
 import 'package:legalhub/features/matters/domain/matter_write_gateway.dart';
 import 'package:legalhub/features/messaging/data/fake_message_gateway.dart';
 import 'package:legalhub/features/messaging/domain/message_gateway.dart';
+import 'package:legalhub/features/notifications/domain/push_delivery.dart';
 import 'package:legalhub/features/research/data/synthetic_ai_gateway.dart';
 import 'package:legalhub/features/research/domain/ai_gateway.dart';
 import 'package:legalhub/features/storage/data/fake_storage_gateway.dart';
@@ -713,6 +714,16 @@ void main() {
         serviceLocator<ConflictWaiverGateway>(),
         isA<SupabaseConflictWaiverGateway>(),
       );
+    });
+
+    test('registers an inert push delivery in env-less runs (LH-AUD-002)', () {
+      configureDependencies();
+
+      // Unconfigured PUSH_DELIVERY_URL: the no-op slot, exactly today's
+      // behavior (no push delivery anywhere in the app).
+      final PushDelivery delivery = serviceLocator<PushDelivery>();
+      expect(delivery, isA<NoopPushDelivery>());
+      expect(delivery.isConfigured, isFalse);
     });
 
     test('wires the matter gateway to the fake dev implementation', () {

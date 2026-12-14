@@ -425,6 +425,20 @@ void _registerContentSeams(
     ),
     fake: FakeNotificationGateway.new,
   );
+  // Config-gated push-delivery slot (LH-AUD-002, mirrors the LH-AUD-001
+  // diagnostics slot): the endpoint comes from the existing build-time env
+  // configuration (`PUSH_DELIVERY_URL`, same dart-define family as
+  // `ERROR_REPORTING_URL`). Empty keeps the inert no-op — exactly today's
+  // behavior; non-empty adds the remote delivery. No provider, credential
+  // or endpoint is invented in source; the owner's provider decision
+  // plugs into this slot.
+  if (!serviceLocator.isRegistered<PushDelivery>()) {
+    serviceLocator.registerLazySingleton<PushDelivery>(
+      () => buildPushDelivery(
+        endpoint: const String.fromEnvironment('PUSH_DELIVERY_URL'),
+      ),
+    );
+  }
   // Stateless service: lazy singleton. The task-board Cubit is
   // feature-scoped and created per screen via BlocProvider, so it is NOT
   // registered here. Like NotificationGateway, the flip swaps the dev fake
