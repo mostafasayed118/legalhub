@@ -195,9 +195,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Platform admin'), findsOneWidget);
-      expect(find.text('Organizations'), findsOneWidget);
+      expect(find.text('Organizations (1)'), findsOneWidget);
       expect(find.text('Demo Firm'), findsOneWidget);
-      expect(find.text('Members'), findsOneWidget);
+      expect(find.text('Members (1)'), findsOneWidget);
       // Member row: identity + org · status + the platform actions.
       expect(find.text('Demo user'), findsOneWidget);
       expect(find.text('Demo Firm · ACTIVE'), findsOneWidget);
@@ -229,7 +229,7 @@ void main() {
       await tester.pumpWidget(harness(gateway));
       await tester.pumpAndSettle();
 
-      expect(find.text('Audit log'), findsOneWidget);
+      expect(find.text('Audit log (1)'), findsOneWidget);
       // The scope selector defaults to the platform trail.
       expect(find.text('Platform activity'), findsOneWidget);
       // The redacted row renders action metadata + summary, read-only.
@@ -292,7 +292,7 @@ void main() {
       await tester.pumpWidget(harness(gateway));
       await tester.pumpAndSettle();
 
-      expect(find.text('Audit log'), findsOneWidget);
+      expect(find.text('Audit log (0)'), findsOneWidget);
       expect(find.text('Nothing to show'), findsWidgets);
     });
 
@@ -581,12 +581,12 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('إدارة المنصة'), findsOneWidget);
-      expect(find.text('المؤسسات'), findsOneWidget);
-      expect(find.text('الأعضاء'), findsOneWidget);
+      expect(find.text('المؤسسات (1)'), findsOneWidget);
+      expect(find.text('الأعضاء (1)'), findsOneWidget);
       // The member status chip is localized too.
       expect(find.text('Demo Firm · نشط'), findsOneWidget);
       // The audit section headers are localized.
-      expect(find.text('سجل التدقيق'), findsOneWidget);
+      expect(find.text('سجل التدقيق (0)'), findsOneWidget);
       expect(find.text('نشاط المنصة'), findsOneWidget);
     });
 
@@ -599,10 +599,10 @@ void main() {
       await tester.pumpWidget(harness(gateway, locale: const Locale('tr')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Kuruluşlar'), findsOneWidget);
-      expect(find.text('Üyeler'), findsOneWidget);
+      expect(find.text('Kuruluşlar (1)'), findsOneWidget);
+      expect(find.text('Üyeler (1)'), findsOneWidget);
       expect(find.text('Demo Firm · AKTİF'), findsOneWidget);
-      expect(find.text('Denetim günlüğü'), findsOneWidget);
+      expect(find.text('Denetim günlüğü (0)'), findsOneWidget);
       expect(find.text('Platform etkinliği'), findsOneWidget);
     });
 

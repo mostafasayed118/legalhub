@@ -31,6 +31,9 @@ import 'package:legalhub/data/booking/supabase_booking_api.dart';
 import 'package:legalhub/data/booking/supabase_booking_api_impl.dart';
 import 'package:legalhub/data/compliance/supabase_compliance_api.dart';
 import 'package:legalhub/data/compliance/supabase_compliance_api_impl.dart';
+import 'package:legalhub/data/conflicts/supabase_conflict_waiver_api.dart';
+import 'package:legalhub/data/conflicts/supabase_conflict_waiver_api_impl.dart';
+import 'package:legalhub/data/conflicts/supabase_conflict_waiver_gateway.dart';
 import 'package:legalhub/data/discovery/supabase_attorney_api.dart';
 import 'package:legalhub/data/discovery/supabase_attorney_api_impl.dart';
 import 'package:legalhub/data/discussions/supabase_discussion_gateway.dart';
@@ -65,6 +68,7 @@ import 'package:legalhub/data/messaging/supabase_message_api_impl.dart';
 import 'package:legalhub/data/messaging/supabase_message_gateway.dart';
 import 'package:legalhub/data/messaging/supabase_message_realtime_api.dart';
 import 'package:legalhub/data/messaging/supabase_message_realtime_api_impl.dart';
+import 'package:legalhub/data/notifications/remote_push_delivery.dart';
 import 'package:legalhub/data/notifications/supabase_notification_api.dart';
 import 'package:legalhub/data/notifications/supabase_notification_api_impl.dart';
 import 'package:legalhub/data/notifications/supabase_notification_gateway.dart';
@@ -170,6 +174,7 @@ import 'package:legalhub/features/notifications/data/in_memory_notification_pref
 import 'package:legalhub/features/notifications/data/shared_preferences_notification_prefs_store.dart';
 import 'package:legalhub/features/notifications/domain/notification_gateway.dart';
 import 'package:legalhub/features/notifications/domain/notification_prefs_store.dart';
+import 'package:legalhub/features/notifications/domain/push_delivery.dart';
 import 'package:legalhub/features/onboarding/presentation/onboarding_cubit.dart';
 import 'package:legalhub/features/profile/data/fake_account_gateway.dart';
 import 'package:legalhub/features/profile/data/fake_password_gateway.dart';
@@ -264,6 +269,10 @@ void configureDependencies({
     supabaseComplianceApiFactory: factories.compliance,
   );
   _registerResearchSeams(env, supabaseResearchApiFactory: factories.research);
+  _registerConflictWaiverSeams(
+    env,
+    supabaseConflictWaiverApiFactory: factories.conflictWaiver,
+  );
   _registerVideoSeams(env, supabaseVideoApiFactory: factories.video);
   _registerLibrarySeams(env, supabaseLibraryApiFactory: factories.library);
   _registerLibraryUserDataSeams(

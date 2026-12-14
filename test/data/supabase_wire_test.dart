@@ -80,6 +80,9 @@ void main() {
       SupabaseRpcs.advanceTaskStatus,
       SupabaseRpcs.assignTask,
       SupabaseRpcs.acknowledgeTask,
+      SupabaseRpcs.listConflictWaivers,
+      SupabaseRpcs.createConflictWaiver,
+      SupabaseRpcs.decideConflictWaiver,
     ];
     expect(rpcs, <String>[
       'list_approval_requests',
@@ -130,6 +133,9 @@ void main() {
       'advance_task_status',
       'assign_task',
       'acknowledge_task',
+      'list_conflict_waivers',
+      'create_conflict_waiver',
+      'decide_conflict_waiver',
     ]);
 
     const edgeFunctions = <String>[

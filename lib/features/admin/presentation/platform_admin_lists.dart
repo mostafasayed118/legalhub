@@ -61,7 +61,11 @@ class _AdminLists extends StatelessWidget {
           return const SizedBox(height: LegalHubTheme.spaceLg);
         }
         if (index == 2) {
-          return _sectionHeader(context, l10n.platformAdminOrganizations);
+          return _sectionHeader(
+            context,
+            l10n.platformAdminOrganizations,
+            organizations.length,
+          );
         }
         if (index == 3) {
           return const SizedBox(height: LegalHubTheme.spaceSm);
@@ -76,7 +80,11 @@ class _AdminLists extends StatelessWidget {
           return const SizedBox(height: LegalHubTheme.spaceXl);
         }
         if (index == membersHeader) {
-          return _sectionHeader(context, l10n.platformAdminMembers);
+          return _sectionHeader(
+            context,
+            l10n.platformAdminMembers,
+            members.length,
+          );
         }
         if (index == membersHeader + 1) {
           return const SizedBox(height: LegalHubTheme.spaceSm);
@@ -97,7 +105,11 @@ class _AdminLists extends StatelessWidget {
           return const SizedBox(height: LegalHubTheme.spaceXl);
         }
         if (tail == 1) {
-          return _sectionHeader(context, l10n.platformAdminAudit);
+          return _sectionHeader(
+            context,
+            l10n.platformAdminAudit,
+            selectedAuditOrgId == null ? platformAudit.length : orgAudit.length,
+          );
         }
         if (tail == 2) {
           return const SizedBox(height: LegalHubTheme.spaceSm);
@@ -122,8 +134,14 @@ class _AdminLists extends StatelessWidget {
     );
   }
 
-  Widget _sectionHeader(BuildContext context, String label) {
-    return Text(label, style: Theme.of(context).textTheme.headlineSmall);
+  /// Section header with its total row count (LH-AUD-003): the count is
+  /// surfaced so a list can never read as silently truncated — the number
+  /// shown is exactly the number of rows the section renders.
+  Widget _sectionHeader(BuildContext context, String label, int count) {
+    return Text(
+      '$label ($count)',
+      style: Theme.of(context).textTheme.headlineSmall,
+    );
   }
 
   Widget _buildAuditSection() {
